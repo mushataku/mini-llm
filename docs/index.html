@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>小さいAIの中をのぞくノート</title>
+<style>
+/* 色・字・余白は実験ページ(page.html)と同じ値 */
+:root{color-scheme:light;--bg:#f7f8f9;--card:#fff;--ink:#1d1f22;--sub:#50555c;--line:#d9dde2;--ctl:#757c86;--s1:#257de0;--btn:#1a5fb0;--onbtn:#fff}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#121315;--card:#191919;--ink:#e6e6e6;--sub:#b3b8bf;--line:#34383e;--ctl:#8a919b;--s1:#338ced;--btn:#8cc0f7;--onbtn:#10151b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.8 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","YuGothic",Meiryo,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:8px 16px;font-size:.875rem;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{max-width:720px;margin:0 auto;padding:24px 16px 80px}
+h1,h2,h3{line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+@supports (word-break:auto-phrase){main > :is(h1,h2){word-break:auto-phrase;text-wrap:balance}}
+h1{font-size:1.75rem;margin:16px 0}
+h2{font-size:1.375rem;margin:64px 0 12px;scroll-margin-top:56px}
+h3{font-size:1.125rem;margin:0 0 12px}
+p{max-width:40em;margin:0 0 1.1em;text-wrap:pretty;overflow-wrap:anywhere}
+.card{margin:20px 0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+dl{margin:0}
+dt{font-weight:700;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+dt:first-child{margin-top:0}
+dd{margin:4px 0 0}
+dd p{margin:0}
+.empty{max-width:none;color:var(--sub);border:1px dashed var(--ctl);border-radius:8px;padding:8px 12px}
+a.open{display:inline-block;min-height:44px;margin-top:12px;padding:10px 16px;line-height:1.4;border-radius:8px;background:var(--btn);color:var(--onbtn);font-weight:700;text-decoration:none}
+a:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="bar" data-chrome><b>小さいAIの中をのぞくノート</b><span id="sec"></span></div>
+<main>
+<h1>小さいAIの<wbr>中を<wbr>のぞく<wbr>ノート</h1>
+<p>AIは「なぜ・いつ」賢くなるのか。小さいAI<span style="white-space:nowrap">「トケイ（仮）」</span>を大きくしないまま、中をのぞいて確かめている人の実験ノートです。</p>
+
+<h2>実験の<wbr>一覧</h2>
+
+<!-- 実験1件ぶん。次の実験は、ここから「ここまで」を複製して下に足す -->
+<article class="card">
+<h3>1. 時計の<wbr>足し算</h3>
+<dl>
+<dt>やったこと</dt>
+<dd>
+<p>足し算を、1周113時間の時計で解かせました。</p>
+<a class="open" href="clock-1.html">実験のページを開く</a>
+</dd>
+<dt>予想</dt>
+<dd><p class="empty">これから書く</p></dd>
+<dt>分かったこと</dt>
+<dd><p class="empty">これから書く</p></dd>
+<dt>うまくいかなかったこと</dt>
+<dd><p class="empty">これから書く</p></dd>
+</dl>
+</article>
+<!-- ここまで -->
+
+<h2>次に<wbr>やること</h2>
+<div class="card"><p class="empty" style="margin:0">これから書く</p></div>
+</main>
+<script>
+// 上の帯に、いま読んでいる節の名前を出す
+addEventListener('scroll',()=>{let n='';document.querySelectorAll('h2').forEach(h=>{if(h.getBoundingClientRect().top<80)n=h.textContent});document.getElementById('sec').textContent=n?'｜'+n:''},{passive:true});
+</script>
+</body>
+</html>

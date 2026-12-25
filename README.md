@@ -5,6 +5,7 @@
 - 1体目: 時計の足し算 `(a + b) mod 113`。1周が113時間の時計で「a時のb時間後は何時?」を解く
 - `clock.py` モデルと学習 / `sweep.sh` 教える量の実験 / `look.py` 頭の中の解析と輪の抜き取り / `test_clock.py` 検算
 - `page.html`（雛形）→ `build.py` → `docs/clock-1.html`（完成ページ） / `press.py` ページの操作試験
+- `docs/index.html` 実験ノートの表紙（手で書き直す。実験を足すときは、目印のコメントの間を複製する）
 - 主役は `runs/main` の種2。対照は `runs/pair`（`clock.py --seeds 2 --wds 0 --out runs/pair`）。重み（.pt）は git に入れない＝同じコマンドで作り直す
 - 約束: 他の人のコードは、見せてもらった物も含めてここに入れない・参考にしない。出典は公開の論文だけ
 - 出典: Power et al. 2022 (Grokking) / Nanda et al. 2023 (Progress measures for grokking via mechanistic interpretability)
