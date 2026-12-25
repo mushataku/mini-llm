@@ -10,6 +10,7 @@ drawAll();
 
 // 隠れているあいだは字の幅を測れないので、開いたら描き直す
 let due=0;for(const d of folds)d.addEventListener('toggle',()=>{keep();allLabel();if(d.open&&!due)due=requestAnimationFrame(()=>{due=0;drawAll()})});
+addEventListener('pagehide',keep);  // toggle の知らせは少し遅れて来るので、閉じてすぐ離れたときのために
 // 先に開いてからブラウザに飛ばせると、位置がずれない
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;
   if(a.className==='shut'){e.preventDefault();const d=a.closest('details'),s=d.querySelector('summary');d.open=false;s.focus({preventScroll:true});s.scrollIntoView({block:'center'})}else reveal(a.hash)});

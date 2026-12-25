@@ -58,7 +58,7 @@ def pair(title, rows):
     names = [x.split(':', 1) for r in rows[2:] for x in r.split(' | ')]
     at = sorted((lets.index(k.strip()), v.strip()) for k, v in names)
     n = len(lets)
-    down, up = [x for x in at if x[0] < n / 2], [x for x in at if x[0] >= n / 2]
+    down, up = [x for x in at if x[0] < (n - 1) / 2], [x for x in at if x[0] >= (n - 1) / 2]
     top = len(up)
     out = []
 

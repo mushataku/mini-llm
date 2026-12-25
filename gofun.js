@@ -18,5 +18,5 @@ Object.assign(F,{
   k8:b=>{waves(b,3,'3つを重ねると','0時')},
   k9:b=>{b.textContent='';for(const[t,q,e]of[['そのまま',D.cut.whole,0],['輪を消す',D.cut.no_ring,2],['輪だけ残す',D.cut.only_ring,1]]){const r=document.createElement('div');r.className='trial';r.innerHTML=`<canvas aria-hidden="true"></canvas><div><p>${t}</p><div class="hb"><i class="o" style="width:${q*100}%"></i><span>${pct(q)}</span></div></div>`;b.append(r);ring(r.firstChild,D.cutE[e][0],0)}},
   k10:b=>growth(b,null,{top:20,to:10000,xt:XT,lines:[[C.share,BLUE],[C.test,ORANGE]],label:'4000回で、正解率は9.6%、輪の割合は22%。正解率が急に上がる前から、輪の割合は増えている',
-    pts:[[4000,C.share,'4,000回で '+at(C.share,4000),0,-12],[4000,C.test,at(C.test,4000),0,18]],tags:[[5500,.72,'正解率','end'],[8900,.58,'輪の割合']]}),
+    pts:[[4000,C.share,'4,000回で '+at(C.share,4000),8,-12,'end'],[4000,C.test,at(C.test,4000),0,18]],tags:[[5500,.72,'正解率','end'],[8900,.58,'輪の割合']]}),
 });

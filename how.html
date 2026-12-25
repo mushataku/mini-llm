@@ -55,6 +55,7 @@ summary{padding:10px 0;cursor:pointer;line-height:1.6}summary:focus-visible{outl
 @media (max-width:359px){.calc,.pair{padding:12px 8px;font-size:.9375rem}.ln{grid-template-columns:1.1em minmax(max-content,1fr)}.pg .nu,.pg .le{padding-left:1px;padding-right:1px}}
 .scroll+p,.scroll+.more,.scroll+.calc,.scroll+figure{margin-top:1.1em}td.now,tr.now td{font-weight:700}
 /* 名前の幅が列の幅を広げると、線が文字の中央から外れる。幅0で数えさせて、場所いっぱいに広げる */
+.pg :is(.up,.dn) span{word-break:keep-all;overflow-wrap:anywhere}.nb{white-space:nowrap}
 .pg :is(.up,.dn){width:0;min-width:100%;text-wrap:balance}
 figure{max-width:40em}.map p{margin-bottom:8px}
 @media (min-width:640px){.ln{grid-template-columns:1.4em minmax(15em,max-content) minmax(0,1fr)}.ln .why{text-align:left}}

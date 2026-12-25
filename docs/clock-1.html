@@ -159,7 +159,7 @@ function ring(c,pts,i,hi=[]){
   g.strokeStyle=cs.getPropertyValue('--s1');g.globalAlpha=.55;g.lineWidth=1;g.beginPath();order[i].forEach((n,j)=>g[j?'lineTo':'moveTo'](...p[n]));g.closePath();g.stroke();
   g.globalAlpha=1;g.fillStyle=cs.getPropertyValue('--s1');for(const q of p){g.beginPath();g.arc(q[0],q[1],1.8,0,7);g.fill()}
   g.font='700 14px sans-serif';g.textAlign='center';g.textBaseline='middle';
-  for(const n of hi){const [x,y]=p[n];g.fillStyle=cs.getPropertyValue('--s2');g.beginPath();g.arc(x,y,6,0,7);g.fill();g.fillStyle=cs.getPropertyValue('--ink');g.fillText(n,S/2+(x-S/2)*.78,S/2+(y-S/2)*.78)}
+  for(const n of hi){const [x,y]=p[n];g.fillStyle=cs.getPropertyValue('--s2');g.beginPath();g.arc(x,y,6,0,7);g.fill();g.fillStyle=cs.getPropertyValue('--ink');const d=Math.hypot(x-S/2,y-S/2)||1,q=d*.22<14?1+16/d:.78;g.fillText(n,S/2+(x-S/2)*q,S/2+(y-S/2)*q)}  // 真ん中に近い点の名札は、印に重なるので外側へ出す
 }
 function rings(){
   const a=Math.floor(pos),b=Math.min(a+1,D.steps.length-1),w=pos-a;

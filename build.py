@@ -103,7 +103,9 @@ def manuscript(facts):
     facts = facts | dict(minutes=round(letters / 400 / 10) * 10, n_step=len(all_steps), n_ch=body.count('<details class="ch">'))  # 式を追いながら1分に400字読むとして、10分きざみ
     print('5分コース', len(re.sub(r'<[^>]+>|\s', '', course)), '字、本文', letters, '字', len(all_steps), 'ステップ')
     page = put(text('how.html'), facts).replace('<!--COURSE-->', course).replace('<!--STEPS-->', body)
-    return mathml.convert(page).replace('/*FIGURES*/', '\n'.join(text(p).rstrip() for p in ('how.js', 'gofun.js', 'fold.js')))
+    # 式のすぐあとの句読点が、次の行の頭へ落ちないようにする
+    page = re.sub(r'(<math>(?:(?!</math>).)*</math>)([、。）」]+)', r'<span class="nb">\1\2</span>', mathml.convert(page), flags=re.S)
+    return page.replace('/*FIGURES*/', '\n'.join(text(p).rstrip() for p in ('how.js', 'gofun.js', 'fold.js')))
 
 
 def fill(html, out, data):
