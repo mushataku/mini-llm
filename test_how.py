@@ -9,7 +9,8 @@ import numpy as np
 import pytest
 
 PAGE = pathlib.Path('docs/how-it-works.html').read_text(encoding='utf-8')
-BODY = PAGE[PAGE.index('<main>'):PAGE.index('<h2 id="words">')]
+COURSE, REST = PAGE[PAGE.index('<div class="course">'):].split('<h2 id="list">')
+BODY = REST[REST.index('<details class="ch">'):REST.index('id="words"')]
 OPS = {'×': '*', '·': '@', '÷': '/', '−': '-', '⁡': '', '°': '*DEG', '=': '==', '|': ''}
 MANY = ('かっこをほどく', '並べ替えた', '同じ位置どうしを足す形にする', '1つ1つに0.5をかける形にする', '同じ位置どうしをかける形にする')  # 1つの操作で、式の何か所もが変わる行
 
@@ -116,7 +117,7 @@ def test_numbers_and_letters_line_up():
     print(f'上下の式 {len(PAIRS)}組のうち、数字の式 {checked}組を計算し直した')
 
 
-# 言葉・記号 -> それを説明する歩。これより前の歩に出ていたら落ちる
+# 言葉・記号 -> それを説明するステップ。これより前のステップに出ていたら落ちる
 FIRST = {'mod': 'amari', 'つまみ': 'tumami', '誤差': 'gosa', '2乗': 'gosa', '微分': 'bibun', '傾き': 'bibun', 'η': 'haba', 'ベクトル': 'narabi', '内積': 'naiseki', '行列': 'gyoretu',
          'ReLU': 'relu', 'max': 'relu', '≒': 'marume', '隠した問題': 'kakusu', '正解率': 'seikai', '当てずっぽう': 'atezuppo', 'cos': 'cos', 'sin': 'sin', '埋め込み': 'umekomi',
          '128個': 'hyakunijuhachi', '名札': 'nafuda', '探し物': 'sagasi', 'softmax': 'softmax', 'α': 'softmax', 'Attention': 'mazeru', '加法定理': 'tate', 'MLP': 'oreme', '確率': 'kakuritu', 'ln': 'log',
@@ -124,18 +125,40 @@ FIRST = {'mod': 'amari', 'つまみ': 'tumami', '誤差': 'gosa', '2乗': 'gosa'
 
 
 def test_no_word_before_its_step():
-    body = re.sub(r'<p class="gain">.*?</p>|<div class="map".*?</ol></div>|<h2.*?</h2>', '', BODY, flags=re.S)
+    body = re.sub(r'<p class="gain">.*?</p>|<div class="map".*?</ol></div>|<h2.*?</h2>|<p class="ends".*?</p>', '', BODY, flags=re.S)
     parts = re.split(r'<h3 id="(\w+)">', body)
     order = parts[1::2]
     assert set(FIRST.values()) <= set(order), set(FIRST.values()) - set(order)
     plain = [re.sub(r'\s+', ' ', re.sub(r'<annotation.*?</annotation>|<[^>]+>', '', x)) for x in parts[2::2]]
     for word, step in FIRST.items():
         k = next(i for i, x in enumerate(plain) if (re.search(rf'(?<![a-zA-Z]){word}(?![a-zA-Z])', x) if word.isascii() else word in x))
-        assert k >= order.index(step), f'「{word}」が、説明する歩{order.index(step) + 1}より前の歩{k + 1}に出ている: {plain[k][max(0, plain[k].find(word) - 30):][:80]}'
+        assert k >= order.index(step), f'「{word}」が、説明するステップ{order.index(step) + 1}より前のステップ{k + 1}に出ている: {plain[k][max(0, plain[k].find(word) - 30):][:80]}'
+
+
+def test_course_stands_alone():
+    """5分コースは、図10枚・1枚につき3文まで。正式な用語と文字の式は、最後のまとめまで出さない。"""
+    cards = re.split(r'<h3>', COURSE)[1:]
+    assert len(cards) == 11 and '<math' not in COURSE and '\\(' not in COURSE
+    for x in cards[:-1]:
+        lead = re.sub('<[^>]+>', '', re.search(r'<p>(.*?)</p>', x, re.S)[1])
+        assert x.count('<figure>') == 1 and x.count('class="to"') == 1 and lead.count('。') <= 3, lead
+    names = re.findall(r'<li>.*?<b>(.*?)</b>', cards[-1])
+    assert len(names) == 5
+    plain = re.sub('<[^>]+>', '', re.sub(r'<p class="to">.*?</p>', '', COURSE))  # リンクの文字は、飛び先の題
+    assert all(plain.count(n) == 1 for n in names), names
+    early = re.sub('<[^>]+>', '', re.sub(r'<p class="to">.*?</p>', '', ''.join(cards[:-1])))
+    assert not [w for w in FIRST if w not in ('つまみ', '隠した問題', '正解率', '干渉', '128個') and re.search(rf'(?<![a-zA-Z]){w}(?![a-zA-Z])', early)]
+    for word, k in (('つまみ', 1), ('隠した問題', 2), ('輪', 5), ('回転', 7), ('割合', 9)):  # はじめて出てよいカード
+        first = next(i for i, x in enumerate(cards) if word in re.sub('<[^>]+>', '', re.sub(r'<p class="to">.*?</p>', '', x)))
+        assert first == k, (word, first)
+
+
+def test_no_old_unit():
+    assert not re.search('歩(?!幅|く)', PAGE), '「歩」が残っている'
 
 
 def test_every_step_has_its_parts():
-    """どの歩にも、たとえと「ここまでで分かったこと」が1つずつあり、式は手計算より後に来る。"""
+    """どのステップにも、たとえと「ここまでで分かったこと」が1つずつあり、式は手計算より後に来る。"""
     parts = re.split(r'<h3 id="(\w+)">', BODY)
     for name, x in zip(parts[1::2], parts[2::2]):
         assert x.count('class="tatoe"') == 1 and x.count('class="owari"') == 1, name

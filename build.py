@@ -1,7 +1,7 @@
 """runs/ の結果を雛形に流し込み、1枚で完結する HTML を2つ作る。数字は全部 runs/ から計算する。
 
 python build.py [出力先のフォルダ。既定は docs]
-  page.html -> clock-1.html（実験ページ） / how.html（枠）・how/*.txt（原稿）・how.js（図） -> how-it-works.html（解説ページ）
+  page.html -> clock-1.html（実験ページ） / how.html（枠）・how/*.txt（原稿）・how.js・gofun.js（図）・fold.js（章の開け閉め） -> how-it-works.html（解説ページ）
   parts.css・parts.js は両方のページに入る
 """
 import glob
@@ -88,22 +88,22 @@ def numbers():
 
 
 def manuscript(facts):
-    """解説ページ: 原稿に数字を入れ、式と歩を組み立てて、雛形にはめる。"""
+    """解説ページ: 原稿に数字を入れ、式とステップを組み立てて、雛形にはめる。"""
     src = '\n'.join(text(p) for p in sorted(glob.glob('how/*.txt')))
     used = set(re.findall(r'\{\{(\w+)\}\}', src + text('how.html')))
-    assert used <= set(facts) | {'minutes', 'n_ho'}, f'計算していない数字: {used - set(facts)}'
+    assert used <= set(facts) | {'minutes', 'n_step', 'n_ch'}, f'計算していない数字: {used - set(facts)}'
     if set(facts) - used:
         print('使っていない数字:', sorted(set(facts) - used))
 
     def put(s, table):
         return re.sub(r'\{\{(\w+)\}\}', lambda m: str(table[m[1]]), s)
 
-    nav, body, hos = steps.render(put(src, facts))
+    course, body, all_steps = steps.render(put(src, facts))
     letters = len(re.sub(r'<[^>]+>|\s|\\[A-Za-z]+', '', body))
-    facts = facts | dict(minutes=round(letters / 400 / 10) * 10, n_ho=len(hos))  # 式を追いながら1分に400字読むとして、10分きざみ
-    print(letters, '字', len(hos), '歩')
-    page = put(text('how.html'), facts).replace('<!--NAV-->', nav).replace('<!--STEPS-->', body)
-    return mathml.convert(page).replace('/*FIGURES*/', text('how.js').rstrip())
+    facts = facts | dict(minutes=round(letters / 400 / 10) * 10, n_step=len(all_steps), n_ch=body.count('<details class="ch">'))  # 式を追いながら1分に400字読むとして、10分きざみ
+    print('5分コース', len(re.sub(r'<[^>]+>|\s', '', course)), '字、本文', letters, '字', len(all_steps), 'ステップ')
+    page = put(text('how.html'), facts).replace('<!--COURSE-->', course).replace('<!--STEPS-->', body)
+    return mathml.convert(page).replace('/*FIGURES*/', '\n'.join(text(p).rstrip() for p in ('how.js', 'gofun.js', 'fold.js')))
 
 
 def fill(html, out, data):

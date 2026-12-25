@@ -1,6 +1,6 @@
 """解説ページを実ブラウザで押して確かめる。python press_how.py <html> <写真の置き場>
 
-幅と配色ごとに別のプロセスで同時に走らせる。写真は章ごとに分け、長い章は縦2,400pxずつに切る。
+幅と配色ごと・確かめることごとに、別のプロセスで同時に走らせる。写真は、閉じた状態(how_幅_top)と章ごとに分け、縦2,400pxずつに切る。
 """
 import concurrent.futures
 import pathlib
@@ -100,6 +100,10 @@ def play(g):
     assert text(g, '#now').startswith('10,000回') and text(g, '#play') == 'もう一度'
 
 
+RATIO = '''[...document.querySelectorAll('button,a.open')].filter(e=>e.checkVisibility()).flatMap(e=>{const rgb=c=>c.match(/[\\d.]+/g).map(Number),lum=c=>rgb(c).slice(0,3).map(v=>v/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+    const s=getComputedStyle(e),a=lum(s.color),b=lum(s.backgroundColor),q=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);return[[+q.toFixed(2),e.textContent]]}).sort((x,y)=>x[0]-y[0])'''
+
+
 def layout(g, w):
     """横はみ出し・式の変換・図の字の切れと重なり。"""
     body = text(g, 'body')
@@ -134,9 +138,87 @@ def layout(g, w):
     return n
 
 
+def closed(g):
+    """はじめに見えるのは、5分コースと章の名前だけ。"""
+    assert g.locator('details[open]').count() == 0, '初めから開いている章がある'
+    assert g.locator('.ch').count() == 21 and g.locator('.ch>summary h2:visible').count() == 21
+    assert g.locator('.gain:visible,.calc:visible,h3:has(.no):visible').count() == 0, '閉じた章の中身が見えている'
+    empty = g.evaluate("[...document.querySelectorAll('.course figure')].filter(f=>!f.querySelector('svg *,canvas,.hb')).length")
+    assert g.locator('.course figure').count() == 10 and not empty, '5分コースの図が描かれていない'
+
+
+def folding(job):
+    """章の開け閉め: リンク・キーボード・まとめて開く・読み直し・戻る・紙に刷る。"""
+    url, w = job
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        g = b.new_context(viewport=dict(width=w, height=844)).new_page()
+        g.goto(url)
+        closed(g)
+        near = 'e=>{const t=e.getBoundingClientRect().top;return t>=0&&t<innerHeight*.5}'
+        links = g.locator('.course .to a')
+        assert links.count() == 10
+        for i in range(10):  # 1つずつ、閉じた所から飛ぶ
+            g.reload() if i == 0 else None
+            a = links.nth(i)
+            to = a.get_attribute('href')
+            a.click()
+            g.wait_for_timeout(150)
+            ch = g.locator('.ch', has=g.locator(to))
+            assert ch.get_attribute('open') is not None and g.locator('.ch[open]').count() == 1, to
+            seen = ch.locator('summary h2').first if g.locator(to).get_attribute('class') == 'here' else g.locator(to)
+            assert seen.evaluate(near), f'{w}px: {to} の見出しが、飛んだ先の画面に無い'
+            ch.locator('.shut').click()  # 章の終わりから閉じると、その章の名前へ戻る
+            assert ch.get_attribute('open') is None and g.evaluate('document.activeElement.tagName') == 'SUMMARY'
+            assert ch.locator('summary').first.evaluate('e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight}')
+        s = g.locator('.ch>summary').nth(1)
+        for key, want in (('Enter', 1), ('Enter', 0), ('Space', 1), ('Space', 0)):
+            s.press(key)
+            assert g.locator('.ch[open]').count() == want, key + ' で開閉できない'
+        s.press('Enter')
+        g.wait_for_timeout(200)
+        g.locator('.ch[open] .ends a.open').click()  # 次の章へ
+        g.wait_for_timeout(200)
+        assert g.locator('.ch[open]').count() == 2 and g.url.endswith('#fuyasu')
+        y = g.evaluate('scrollY')
+        g.reload()
+        g.wait_for_timeout(300)
+        assert g.locator('.ch[open]').count() == 2 and abs(g.evaluate('scrollY') - y) < 5, '読み直すと、開いた章か場所が変わる'
+        g.locator('.ch[open] .shut').last.click()
+        g.reload()
+        assert g.locator('.ch[open]').count() == 1, '閉じた章が、読み直すと開く'
+        g.goto(url.rsplit('/', 1)[0] + '/clock-1.html')
+        g.go_back()
+        assert g.locator('.ch[open]').count() == 1, '戻ると、開いた章が変わる'
+        go = g.locator('#all')
+        go.click()
+        assert g.locator('.ch[open]').count() == 21 and go.inner_text() == '全部の章を閉じる'
+        go.click()
+        assert g.locator('.ch[open]').count() == 0 and go.inner_text() == '全部の章を開く'
+        g.evaluate("dispatchEvent(new Event('beforeprint'))")
+        assert g.locator('details:not([open])').count() == 0
+        g.evaluate("dispatchEvent(new Event('afterprint'))")
+        assert g.locator('details[open]').count() == 0
+        n = b.new_context(viewport=dict(width=w, height=844)).new_page()  # ほかのページからのリンクで、章の途中へ来る
+        n.goto(url + '#tate')
+        n.wait_for_timeout(300)
+        assert n.locator('.ch[open]').count() == 1 and n.locator('#tate').evaluate(near)
+        q = b.new_context(java_script_enabled=False, viewport=dict(width=w, height=844)).new_page()  # JavaScript なし
+        q.goto(url)
+        assert q.locator('.ch[open]').count() == 0 and q.locator('noscript p').is_visible() and not q.locator('#all').is_visible()
+        assert not q.locator('figure:has(.draw):visible').count(), '描けない図の空の枠が出ている'
+        q.locator('.ch>summary').nth(2).press('Enter')
+        assert q.locator('.ch[open]').count() == 1 and q.locator('#narabi').is_visible()
+        links = q.locator('.course .to a')
+        links.last.click()
+        assert q.locator('.ch:has(#sodatu)').get_attribute('open') is not None, 'JavaScript なしで、飛んだ先が開かない'
+        b.close()
+    return f'章の開け閉め {w} OK（JavaScript なしも）'
+
+
 def shots(g, out, name):
     g.evaluate("document.activeElement.blur();document.querySelector('.bar').style.position='static';scrollTo(0,0)")
-    tops = g.evaluate("[0,...[...document.querySelectorAll('main>h2')].map(h=>h.getBoundingClientRect().top-8),document.documentElement.scrollHeight]")
+    tops = g.evaluate("[0,...[...document.querySelectorAll('.ch[open]>summary')].map(h=>h.getBoundingClientRect().top-8),document.documentElement.scrollHeight]")
     width = g.viewport_size['width']
     for i, (a, b) in enumerate(zip(tops, tops[1:])):
         for j in range(int((b - a) // 2400) + 1):
@@ -156,35 +238,44 @@ def press(job):
         g.on('request', lambda r: req.append(r.url) if not r.url.startswith(('file:', 'data:')) else None)
         g.goto(url)
         assert not errs, errs
+        closed(g)
+        name = f'how_{w}{"_dark" if dark else ""}'
+        layout(g, w)  # 閉じたままでも調べる
+        shots(g, out, name + '_top')
+        g.reload()
+        g.locator('#all').click()
+        g.wait_for_timeout(200)
         toy(g), dials(g), grid(g), play(g)
         switch(g, '#wseg', '#wout', ('0.998', '0.938', '0.761'))
         switch(g, '#fseg', '#foldout', ('0.250', '0.063', '0.016'))
         for s, word in (('#cn', '忘れる力あり'), ('#c1', '隠した問題'), ('#u1', '正解率'), ('#u2', '輪の割合')):
             plot(g, s, word)
-        for i in range(g.locator('details').count()):  # 折りたたみは、全部開いた状態でも調べる
-            g.locator('summary').nth(i).focus()
+        more = g.locator('.more>summary')
+        for i in range(more.count()):  # 折りたたみは、全部開いた状態でも調べる
+            more.nth(i).focus()
             g.keyboard.press('Enter')
         assert g.locator('details[open]').count() == g.locator('details').count() and g.locator('#tbl tr').count() == 7
-        for a in ('nav a[href="#nuku"]', '#okita + .map a[href="#kasaneru"]'):  # 目次と地図から飛ぶ
+        for a in ('.course a[href="#nuku"]', '#okita + .map a[href="#kasaneru"]'):  # 5分コースと地図から飛ぶ
             g.locator(a).click()
             to = g.locator(a).get_attribute('href')
             assert abs(g.locator(to).evaluate('e=>e.getBoundingClientRect().top')) < 200, a
         g.wait_for_timeout(200)
         g.locator('#sacos').evaluate('e=>e.scrollIntoView()')
         g.wait_for_timeout(200)
-        assert '歩' in text(g, '#now-ho') and 'つも要る' in text(g, '#sec'), '上の帯に、いまの場所が出ない'
+        assert 'ステップ' in text(g, '#now-step') and 'つも要る' in text(g, '#sec'), '上の帯に、いまの場所が出ない'
         g.set_viewport_size(dict(width=w + 40, height=844))  # 幅が変わっても描き直す
         g.set_viewport_size(dict(width=w, height=844))
         g.wait_for_timeout(200)
         n = layout(g, w)
-        name = f'how_{w}{"_dark" if dark else ""}'
+        low = g.evaluate(RATIO)[0]
+        assert low[0] >= 7, f'ボタンの文字の比が足りない: {low}'
         shots(g, out, name)
         g.locator('a[href="clock-1.html#guess"]').click()  # 実験ページへ行って戻る
         g.wait_for_url('**/clock-1.html#guess')
         g.go_back()
         g.wait_for_selector('#toy svg')
         assert not errs and not req, (errs, req)
-        done = f'{w} {"dark" if dark else "light"} OK 図{g.locator("figure").count()} 手計算{g.locator(".calc").count()} 上下の式{g.locator(".pair").count()}（横に動かす式 {n}）'
+        done = f'{w} {"dark" if dark else "light"} OK 図{g.locator("figure").count()} 手計算{g.locator(".calc").count()} 上下の式{g.locator(".pair").count()}（横に動かす式 {n}） ボタンの文字の比は最小 {low[0]}'
         b.close()
     return done
 
@@ -210,7 +301,7 @@ if __name__ == '__main__':
     for old in out.glob('how_*.png'):
         old.unlink()
     with concurrent.futures.ProcessPoolExecutor() as pool:
-        jobs = [pool.submit(press, (url, out, *s)) for s in SIZES] + [pool.submit(cover, url)]
+        jobs = [pool.submit(press, (url, out, *s)) for s in SIZES] + [pool.submit(folding, (url, w)) for w in (390, 1280)] + [pool.submit(cover, url)]
         fail = 0
         for j in jobs:
             try:

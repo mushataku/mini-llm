@@ -1,4 +1,4 @@
-// clock-1.html と how-it-works.html が共有する部品。D（build.py が流し込む値）・NAME（輪の呼び名）・drawAll は各ページが持つ
+// clock-1.html と how-it-works.html が共有する部品。D（build.py が流し込む値）・NAME（輪の呼び名）・MARK（動く輪で印をつける数字）・drawAll は各ページが持つ
 const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg';
 const pct=x=>(x*100).toFixed(x>0&&x<.1?1:0)+'%',num=x=>x.toLocaleString('ja-JP');
 function el(p,n,a,t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.append(e);return e}
@@ -43,7 +43,7 @@ function rings(){
   const a=Math.floor(pos),b=Math.min(a+1,D.steps.length-1),w=pos-a;
   const step=D.steps[a],ci=C.step.indexOf(step);
   $('#now').textContent=`${num(step)}回目　初めて見る問題の正解率 ${pct(C.test[ci])}`;$('#t').value=Math.round(pos);
-  cvs.forEach((c,i)=>ring(c,D.frames[a][i].map((q,n)=>[0,1].map(j=>q[j]*(1-w)+D.frames[b][i][n][j]*w)),i));
+  cvs.forEach((c,i)=>ring(c,D.frames[a][i].map((q,n)=>[0,1].map(j=>q[j]*(1-w)+D.frames[b][i][n][j]*w)),i,MARK));
 }
 function stop(){cancelAnimationFrame(raf);raf=0;$('#play').textContent=pos>=D.steps.length-1?'もう一度':'再生'}
 function tick(t){pos=Math.min(D.steps.length-1,pos+Math.max(0,Math.min(250,t-lastT))/1000*6);lastT=t;rings();if(pos>=D.steps.length-1)return stop();raf=requestAnimationFrame(tick)}
@@ -64,4 +64,4 @@ function sweep(){const box=$('#c3');box.textContent='';const S=D.sweep,W=Math.ma
   row('th',['見せた割合','AIごとの、分かるまでの回数']);fr.forEach(f=>row('td',[Math.round(f*100)+'%',by[f].map(q=>q.step!=null?num(q.step):num(q.ran)+'でも分からず').join('、')]));})();
 let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;drawAll()}});
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',drawAll);
-addEventListener('scroll',()=>{let n='';document.querySelectorAll('h2').forEach(h=>{if(h.offsetParent&&h.getBoundingClientRect().top<80)n=h.textContent});$('#sec').textContent=n?'｜'+n:''},{passive:true});
+addEventListener('scroll',()=>{let n='';document.querySelectorAll('h2').forEach(h=>{if(h.offsetParent&&h.getBoundingClientRect().top<80)n=h.closest('details:not([open])')?'章の一覧':h.textContent});$('#sec').textContent=n?'｜'+n:''},{passive:true});

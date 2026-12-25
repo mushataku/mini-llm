@@ -1,12 +1,15 @@
 """解説ページの原稿(how/*.txt)を HTML に変える。原稿は行の頭の # で始まる札と、ふつうの文でできている。
 
 #ch 名前 | 短い名 | 見出し | 段(0〜2) | この章で分かること
-#ho 名前 | 新しく出す物 | 見出し
+#step 名前 | 新しく出す物 | 見出し
 #tatoe 文 / #tokei 文 / #owari 文      たとえ・トケイでは・ここまでで分かったこと
 #fig 名前 | 題 | 札 | 説明   〜 #end    中が空なら、how.js が描く箱になる
 #calc 題                     〜 #end    1行に「式 | 何をしたか」。2行目からは = ≒ → で始める
 #pair 題                     〜 #end    数字の式・文字の式・「文字:これは何か」の3行。& で位置をそろえる（波かっこの中の & は行列の区切り）
 #more 題                     〜 #endmore 折りたたみ
+#card 題                                5分コースの1枚（how/0-gofun.txt だけ）
+#memo 札 | 文                           「なぜ」の、どこまで確かめたか
+#to 名前                                5分コースから、くわしい章・ステップへのリンク
 見出しの / は、折り返してよい所。式の中の * は ×。
 """
 import html
@@ -85,12 +88,24 @@ def figure(args, body):
     return f'<figure><p class="ft">{title}</p>{inner}{tag}' + (f'<figcaption>{cap}</figcaption>' if cap else '') + '</figure>'
 
 
+def link(name, chs, steps):
+    """章かステップの名前 -> 「詳しく」のリンク。題は、飛び先の見出しから取る。"""
+    ch = next((i for i, c in enumerate(chs) if c['name'] == name), None)
+    if ch is None:
+        n, s = next((n, s) for n, s in enumerate(steps, 1) if s['name'] == name)
+        where = f'{s["ch"]}章のステップ{n}「{s["title"]}」'
+    else:
+        where = f'{ch + 1}章「{plain(chs[ch]["title"])}」'
+    return f'<p class="to"><a href="#{name}">詳しく：{where}</a></p>'
+
+
+TO = '#to '  # 飛び先の題は、章を全部読んでから入れる
 LABELS = {'#tatoe': 'たとえ', '#tokei': 'トケイでは', '#owari': 'ここまでで分かったこと'}
 
 
 def parse(text):
-    """原稿 -> (章の一覧, 歩の一覧)。"""
-    chs, hos, lines, i = [], [], [x.strip() for x in text.splitlines()], 0
+    """原稿 -> (章より前にある5分コース, 章の一覧, ステップの一覧)。"""
+    front, chs, steps, lines, i = [], [], [], [x.strip() for x in text.splitlines()], 0
     while i < len(lines):
         s = lines[i]
         i += 1
@@ -101,16 +116,22 @@ def parse(text):
         if tag == '#ch':
             chs.append(dict(name=args[0], short=args[1], title=args[2], group=int(args[3]), gain=args[4], body=[]))
             continue
-        out = chs[-1]['body']
-        if tag == '#ho':
-            hos.append(dict(name=args[0], new=args[1], title=plain(args[2]), ch=len(chs)))
-            out.append(f'<h3 id="{args[0]}"><span class="no">歩{len(hos)}</span> {fold(args[2])}</h3>')
+        out = chs[-1]['body'] if chs else front
+        if tag == '#step':
+            steps.append(dict(name=args[0], new=args[1], title=plain(args[2]), ch=len(chs)))
+            out.append(f'<h3 id="{args[0]}"><span class="no">ステップ{len(steps)}</span> {fold(args[2])}</h3>')
         elif tag in LABELS:
             out.append(f'<p class="{tag[1:]}"><b class="lab">{LABELS[tag]}</b>{rest}</p>')
         elif tag in ('#fig', '#calc', '#pair'):
             j = lines.index('#end', i)
             body, i = [x for x in lines[i:j] if x], j + 1
             out.append(figure(args, body) if tag == '#fig' else (calc if tag == '#calc' else pair)(rest, body))
+        elif tag == '#card':
+            out.append(f'<h3>{fold(rest)}</h3>')
+        elif tag == '#memo':
+            out.append(f'<p class="memo"><b class="lab">{args[0]}</b>{args[1]}</p>')
+        elif tag == '#to':
+            out.append(TO + rest)
         elif tag == '#more':
             out.append(f'<details class="more"><summary>もっと詳しく：{rest}</summary>')
         elif tag == '#endmore':
@@ -118,7 +139,7 @@ def parse(text):
         else:
             assert not tag, f'知らない札: {s}'
             out.append(s if s[0] == '<' else f'<p>{s}</p>')
-    return chs, hos
+    return front, chs, steps
 
 
 def chart(chs, now):
@@ -129,14 +150,25 @@ def chart(chs, now):
     return f'<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p>{top}</p><ol>{row}</ol></div>'
 
 
+def ends(chs, now):
+    """章の終わり: 次の章へ進むか、一覧へ戻る。"""
+    go = f'<a class="open" href="#{chs[now + 1]["name"]}">次は{now + 2}章：{plain(chs[now + 1]["title"])}</a>' if now + 1 < len(chs) else ''
+    return f'<p class="ends" data-chrome>{go}<a class="shut" href="#list">この章を閉じて、一覧へ戻る</a></p>'
+
+
 def render(text):
-    """原稿 -> (目次, 本文, 歩の一覧)"""
-    chs, hos = parse(text)
-    nav, body = [], []
+    """原稿 -> (5分コース, 折りたたんだ章, ステップの一覧)"""
+    front, chs, steps = parse(text)
+    body = []
     for i, c in enumerate(chs):
-        mine = [n for n, h in enumerate(hos, 1) if h['ch'] == i + 1]
-        span = f' <span>歩{mine[0]}' + (f'〜{mine[-1]}' if mine[1:] else '') + '</span>' if mine else ''
-        nav.append(f'<li><a href="#{c["name"]}">{plain(c["title"])}{span}</a></li>')
-        body += [f'<h2 id="{c["name"]}">{i + 1}. {fold(c["title"])}</h2>', chart(chs, i),
-                 f'<p class="gain"><b class="lab">この章で分かること</b>{c["gain"]}</p>', *c['body']]
-    return ''.join(nav), '\n'.join(body), hos
+        mine = [n for n, s in enumerate(steps, 1) if s['ch'] == i + 1]
+        span = f'<span class="n">ステップ{mine[0]}' + (f'〜{mine[-1]}' if mine[1:] else '') + '</span>' if mine else ''
+        if not i or c['group'] != chs[i - 1]['group']:
+            body.append(f'<p class="group">{GROUPS[c["group"]]}</p>')
+        # 飛び先の印は中に置く。JavaScript が無くても、ブラウザが折りたたみを開いてから飛べる
+        body += [f'<details class="ch"><summary><h2>{i + 1}. {fold(c["title"])}</h2>{span}</summary><div class="here" id="{c["name"]}"></div>', chart(chs, i),
+                 f'<p class="gain"><b class="lab">この章で分かること</b>{c["gain"]}</p>',
+                 # 本文の「6章」は、その章へのリンクにする
+                 *(re.sub(r'(?<!\d)(\d+)章', lambda m: f'<a href="#{chs[int(m[1]) - 1]["name"]}">{m[0]}</a>', x) for x in c['body']), ends(chs, i), '</details>']
+    front = [link(x[len(TO):], chs, steps) if x.startswith(TO) else x for x in front]
+    return '\n'.join(front), '\n'.join(body), steps
