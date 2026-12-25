@@ -20,6 +20,7 @@ import mathml
 import steps
 
 HERO = 2  # 主役にする種(runs/main の3番目)
+CLOCK_URL = 'https://mushataku.github.io/pub/mini-llm-clock-d14531f345fe.html'  # 公開した実験ページ
 
 
 def rnd(xs, n=4):
@@ -118,7 +119,10 @@ def main(out):
     out.mkdir(parents=True, exist_ok=True)
     n = numbers()
     fill(text('page.html'), out / 'clock-1.html', n['data'])
-    fill(manuscript(n['facts']), out / 'how-it-works.html', n['data'] | n['figures'])
+    how = out / 'how-it-works.html'
+    fill(manuscript(n['facts']), how, n['data'] | n['figures'])
+    # 公開先では実験ページの名前が違うので、リンクだけ差し替えた写しも書く
+    (out / 'how-public.html').write_text(text(how).replace('href="clock-1.html', f'href="{CLOCK_URL}'), encoding='utf-8', newline='\n')
 
 
 if __name__ == '__main__':
