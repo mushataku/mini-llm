@@ -75,7 +75,7 @@ def pair(title, rows):
         put('dn', top + 3 + r, f'{2 * j + 3}/-1', f'{math(lets[j])}<span>{v}</span>')
     head = f'<p class="lhs">{title}</p>' if title else ''
     return (f'<div class="pair"><p class="lab">式：上が数字、下が文字</p>{head}'
-            f'<div class="pg" style="grid-template-columns:minmax(0,1fr) repeat({2 * n},minmax(9px,auto)) minmax(0,1fr)">' + ''.join(out) + '</div></div>')
+            f'<div class="pg" style="grid-template-columns:minmax(0,1fr) repeat({2 * n},auto) minmax(0,1fr)">' + ''.join(out) + '</div></div>')
 
 
 def figure(args, body):

@@ -16,7 +16,7 @@ function plane(box,o){const[s,W]=sheet(box,o.h||300,o.label),H=o.h||300,R=Math.m
   line(s,X(-1.12),Y(0),X(1.12),Y(0),'var(--line)');line(s,X(0),Y(-1.12),X(0),Y(1.12),'var(--line)');el(s,'circle',{cx:X(0),cy:Y(0),r:R,fill:'none',stroke:GRAY});
   if(o.hours!==false)for(let i=0;i<12;i++){const p=at(i*30),q=at(i*30,1.19);el(s,'circle',{cx:p[0],cy:p[1],r:3,fill:GRAY});text(s,q[0],q[1]+5,i)}
   o.more?.(s,X,Y,at);
-  if(o.arc){const[a,b]=o.arc,r=.42,p=at(a,r),q=at(b,r),big=b-a>180?1:0;el(s,'path',{d:`M${p}A${r*R} ${r*R} 0 ${big} 0 ${q}`,fill:'none',stroke:ORANGE,'stroke-width':3});el(s,'circle',{cx:q[0],cy:q[1],r:5,fill:ORANGE})}
+  if(o.arc){const[a,b]=o.arc,r=.26,p=at(a,r),q=at(b,r),big=b-a>180?1:0;el(s,'path',{d:`M${p}A${r*R} ${r*R} 0 ${big} 0 ${q}`,fill:'none',stroke:ORANGE,'stroke-width':3});el(s,'circle',{cx:q[0],cy:q[1],r:5,fill:ORANGE})}
   for(const[d,t,c,r=1]of o.arms||[]){const p=at(d,r);arrow(s,X(0),Y(0),p[0],p[1],c)}
   for(const[x,y,t]of o.notes||[])text(s,X(x),Y(y)+5,t)}
 // 横と縦の軸のグラフ。o.x,o.y=範囲 o.f=[関数,色] o.pts=[横,縦,名前,右下へずらす量]
@@ -63,15 +63,15 @@ const F={
   plane12:b=>plane(b,{label:'12個の数字が輪の上に並ぶ。10は右下、5は左上',arms:[[300,'',BLUE],[150,'',BLUE]],notes:[[-.14,-.5,'(0.5, −0.87)'],[-.3,.52,'(−0.87, 0.5)']]}),
   scorefig:b=>bars(b,[2,2,-4],['10','5','＝'],-1,'点数は、10が2、5が2、＝が−4',()=>1),
   expfig:b=>graph(b,{x:[-4,2],y:[0,8],xt:[-4,-2,0,2],yt:[0,4,8],xl:'点数 s',yl:'eのs乗',label:'eのs乗。右へ行くほど急に増え、左でも0にはならない',f:[[Math.exp,BLUE]],pts:[[-4,Math.exp(-4),'0.02',4,-10],[0,1,'1',-4,-10,'end'],[1,Math.E,'2.72',-10,-4,'end'],[2,Math.E**2,'7.39',-10,4,'end']]}),
-  rotfig:b=>plane(b,{label:'300度の矢印を150度回すと、90度の矢印になる',arc:[300,450],arms:[[300,'',BLUE],[90,'',BLACK]],notes:[[.5,.3,'150度回す'],[-.06,-.56,'はじめ'],[-.2,.62,'あと']]}),
+  rotfig:b=>plane(b,{label:'300度の矢印を150度回すと、90度の矢印になる',arc:[300,450],arms:[[300,'',BLUE],[90,'',BLACK]],notes:[[.66,.26,'150度回す'],[-.06,-.56,'はじめ'],[-.2,.62,'あと']]}),
   splitfig:b=>plane(b,{label:'10時の点は、横0.5と縦−0.87の矢印の和',more:(s,X,Y)=>{arrow(s,X(0),Y(0),X(.5),Y(0),ORANGE);arrow(s,X(.5),Y(0),X(.5),Y(P10[1]),ORANGE)},arms:[[300,'',BLUE]],notes:[[.25,.14,'横 0.5'],[.86,-.4,'縦 −0.87'],[-.12,-.6,'10時の点']]}),
-  axisfig:b=>plane(b,{label:'横の矢印は150度、縦の矢印は240度へ回る',more:(s,X,Y)=>{line(s,X(0),Y(0),X(1),Y(0),BLUE,3,DASH);line(s,X(0),Y(0),X(0),Y(1),ORANGE,3,DASH)},arms:[[150,'',BLUE],[240,'',ORANGE]],notes:[[.56,.12,'横（前）'],[.3,.72,'縦（前）'],[-.42,.52,'横（あと）'],[.1,-.62,'縦（あと）']]}),
+  axisfig:b=>plane(b,{label:'横の矢印は150度、縦の矢印は240度へ回る',more:(s,X,Y)=>{line(s,X(0),Y(0),X(1),Y(0),BLUE,3,DASH);line(s,X(0),Y(0),X(0),Y(1),ORANGE,3,DASH)},arms:[[150,'',BLUE],[240,'',ORANGE]],notes:[[.56,.12,'横（前）'],[.3,.72,'縦（前）'],[-.55,-.12,'横（あと）'],[.1,-.62,'縦（あと）']]}),
   ansfig:b=>plane(b,{label:'横0、縦1の点は、3時の点',arms:[[90,'',BLACK]],notes:[[.4,.62,'(0, 1)']]}),
   cand12:b=>bars(b,Array.from({length:12},(_,c)=>{const v=Math.sin(rad(30*c));return Math.abs(v)<1e-9?0:Math.abs(Math.abs(v)-1)<1e-9?Math.round(v):v}),Array.from({length:12},(_,c)=>c),3,'12個の候補の点数。3時が1でいちばん高い',i=>[3,9].includes(i)),
   lossfig:b=>graph(b,{x:[0,1],y:[0,5],xt:[0,.5,1],xf:v=>v,yt:[0,2,4],xl:'正解の確率',yl:'誤差',label:'確率1で誤差0。確率が0に近いほど、誤差は大きい',f:[[p=>p>0?-Math.log(p):99,BLUE]],pts:[[.18,-Math.log(.18),'確率0.18なら 1.71'],[1,0,'確率1なら 0',-4,-24,'end']]}),
   decayfig:b=>graph(b,{x:[0,5000],y:[0,2],xt:[0,1000,3000,5000],xf:num,yt:[0,1,2],xl:'学習した回数',yl:'つまみの値',label:'2から始めて、1000回で0.74、だんだん0に近づく',f:[[n=>2*.999**n,BLUE]],pts:[[1000,2*.999**1000,(2*.999**1000).toFixed(2)+'（2の0.368倍）']]}),
-  shadowfig:b=>{const[s,W]=sheet(b,200,'点(4,1)から矢印の線へ下ろすと、影の位置は3.2'),u=Math.min(36,(W-90)/5),X=x=>30+x*u,Y=y=>176-y*u;line(s,X(0),Y(0),X(3),Y(4),GRAY,1.5);line(s,X(0),Y(0),X(1.92),Y(2.56),ORANGE,5);arrow(s,X(0),Y(0),X(.6),Y(.8),BLACK);line(s,X(4),Y(1),X(1.92),Y(2.56),GRAY,1.5,DASH);
-    el(s,'circle',{cx:X(4),cy:Y(1),r:6,fill:BLUE});el(s,'circle',{cx:X(1.92),cy:Y(2.56),r:6,fill:ORANGE});text(s,X(4)+10,Y(1)+5,'点 (4, 1)',{'text-anchor':'start'});text(s,X(1.92)+12,Y(2.56)-6,'影。ここまで3.2',{'text-anchor':'start'});text(s,X(.6)+14,Y(.8)+18,'長さ1の矢印',{'text-anchor':'start'})},
+  shadowfig:b=>{const[s,W]=sheet(b,200,'点(4,1)から矢印の線へ下ろすと、影の位置は3.2'),u=Math.min(36,(W-90)/5),X=x=>30+x*u,Y=y=>176-y*u;line(s,X(0),Y(0),X(4.6),Y(0),'var(--line)');line(s,X(0),Y(0),X(0),Y(4.4),'var(--line)');text(s,X(0)-10,Y(0)+14,'0');line(s,X(0),Y(0),X(3),Y(4),GRAY,1.5);line(s,X(0),Y(0),X(1.92),Y(2.56),ORANGE,5);arrow(s,X(0),Y(0),X(.6),Y(.8),BLACK);line(s,X(4),Y(1),X(1.92),Y(2.56),GRAY,1.5,DASH);
+    el(s,'circle',{cx:X(4),cy:Y(1),r:6,fill:BLUE});el(s,'circle',{cx:X(1.92),cy:Y(2.56),r:6,fill:ORANGE});text(s,X(4)+10,Y(1)+5,'点 (4, 1)',{'text-anchor':'start'});text(s,X(1.92)+20,Y(2.56)-2,'影。ここまで3.2',{'text-anchor':'start'});text(s,X(.6)+14,Y(.8)+18,'長さ1の矢印',{'text-anchor':'start'})},
   wave1:b=>{const[s,W]=sheet(b,190,'4回転の輪だけの点数。17時が1、45時が0.998'),X=c=>6+(W-12)*(c+.5)/D.P,Y=v=>98-60*v;line(s,4,98,W-4,98);for(let c=0;c<D.P;c++){const v=Math.cos(2*Math.PI*4*(c-17)/D.P);el(s,'rect',{x:X(c)-.8,width:Math.max(1.6,W/220),y:Math.min(98,Y(v)),height:Math.max(.5,Math.abs(60*v)),fill:c===17?ORANGE:BLUE})}
     text(s,X(17),14,'正解 17時');text(s,X(17),32,'1');text(s,X(45),14,'45時');text(s,X(45),32,'0.998');text(s,4,184,'候補 0時',{'text-anchor':'start'});text(s,W-4,184,'112時',{'text-anchor':'end'})}
 };

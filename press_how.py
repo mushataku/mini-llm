@@ -118,6 +118,8 @@ def layout(g, w):
     off = g.evaluate('''[...document.querySelectorAll('.pg')].flatMap(p=>{const mid=r=>(r.left+r.right)/2,le=[...p.querySelectorAll('.le')];return[...p.querySelectorAll('.up,.dn')].flatMap(e=>{
         const r=e.getBoundingClientRect(),m=e.querySelector('math'),x=e.className==='up'?r.right:r.left,c=le.find(k=>k.textContent===m.textContent);return c&&Math.abs(x-mid(c.getBoundingClientRect()))<4?[]:[e.textContent]})})''')
     assert not off, f'{w}px で、式から出る線が文字の中央から外れている: {off}'
+    hit = g.evaluate('''[...document.querySelectorAll('.pg')].flatMap(p=>['.nu','.le'].flatMap(k=>{const c=[...p.querySelectorAll(k+' math')].map(e=>[e.textContent,e.getBoundingClientRect()]);return c.slice(1).flatMap(([t,r],i)=>r.width&&r.left<c[i][1].right-.5?[c[i][0]+' / '+t]:[])}))''')
+    assert not hit, f'{w}px で、上下の式の字が重なっている: {hit}'
     turn = g.evaluate('D.ks.map((_,i)=>{const q=D.frames[D.frames.length-1][i];return Math.abs(q[0][1])<.01&&q[0][0]>0&&q[1][1]<0})')
     assert all(turn), '輪の図が、0が右・左回りになっていない'
     wide = g.locator(':is(.calc,.pair)[tabindex]')

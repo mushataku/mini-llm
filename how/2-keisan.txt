@@ -431,7 +431,7 @@ e^{s_1}:1番目の点数から作った数 | e^{s_3}:3番目の点数から作�
 #pair 1か −1 のとき、u × v は、
 \max(0, 1 + 1) & + & \max(0, -1 - 1) & - & 1
 \ReLU(u + v) & + & \ReLU(-u - v) & - & 1
-\ReLU(u + v):足して、曲げる | \ReLU(-u - v):符号を変えて、曲げる
+\ReLU(u + v):足して、曲げる | \ReLU(-u - v):反対にして、曲げる
 #end
 <p>残りの2つの組も、計算すると \(u \times v\) と同じになります。</p>
 <div class="scroll" tabindex="0" role="region" aria-label="曲げてかけ算を作った結果"><table><tr><th>u</th><th>v</th><th>曲げて作った数</th><th>u × v</th></tr>{{relurows}}</table></div>

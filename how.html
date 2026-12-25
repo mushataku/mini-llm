@@ -62,7 +62,8 @@ nav li{padding:4px 0}nav a{display:inline;padding:0}
 @media (min-width:640px){.ln{grid-template-columns:1.4em minmax(15em,max-content) minmax(0,1fr)}.ln .why{text-align:left}}
 @media (max-width:359px){.scroll :is(td,th){padding-right:8px}}
 .scroll[data-wide]::after{content:"→ 横に動かせます";display:block;position:sticky;left:0;width:max-content;font-size:.875rem;line-height:1.6;color:var(--sub);margin-top:4px}
-.words td:last-child{min-width:10em}
+th{word-break:keep-all}
+@media (max-width:480px){.words,.words tbody{display:block}.words tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);padding:6px 0}.words :is(td,th){border:0;padding:2px 8px 2px 0}.words :is(td,th):last-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
