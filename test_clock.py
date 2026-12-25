@@ -48,3 +48,16 @@ def test_ring_surgery_splits_the_embedding_exactly():
     ring = look.embed_waves(E, B, [4, 13])
     assert look.embed_waves(E - ring, B, [4, 13]).abs().max() < 1e-9
     assert torch.allclose(look.embed_waves(E, B, range(1, 57)), E - E.mean(0), atol=1e-9)
+
+
+def test_formula_converter():
+    """式の変換: 上下の添字・行列・そろえ・知らない命令。"""
+    import pytest
+
+    import mathml
+    assert mathml.inline('x_1^2') == '<math><mrow><msubsup><mi>x</mi><mn>1</mn><mn>2</mn></msubsup></mrow></math>'
+    assert '<mn>12,769</mn>' in mathml.inline('12,769') and mathml.inline('(1, 2)').count('<mn>') == 2
+    assert mathml.inline('\\mat{1 & 2 \\\\ 3 & 4}').count('<mtr>') == 2
+    assert mathml.block('a &= b \\\\ &= c').count('<mtd>') == 4
+    with pytest.raises(ValueError):
+        mathml.inline('\\nazo')

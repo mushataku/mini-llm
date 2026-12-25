@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>トケイ（仮）は何をしているのか｜最初からの説明</title>
+<style>
+/*CSS*/
+h3{font-size:1.125rem;line-height:1.4;margin:40px 0 8px;word-break:keep-all;overflow-wrap:anywhere}
+main ol,main ul{max-width:40em;margin:0 0 1.1em;padding-left:1.5em}main li{margin:0 0 .5em}
+nav{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}nav ol{margin:8px 0 0}nav li{margin:0}
+nav a{display:inline-block;padding:8px 0;line-height:1.5}
+.ft{font-size:1rem;font-weight:700;line-height:1.5;margin:0 0 12px}
+.out{font-size:1rem;line-height:1.6;margin:12px 0 0;font-variant-numeric:tabular-nums}
+.flow{list-style:none;margin:0;padding:0;max-width:none}
+.flow>li{margin:0;border:1px solid var(--ctl);border-radius:8px;padding:12px;line-height:1.6}
+.flow>li+li{margin-top:32px;position:relative}.flow>li+li::before{content:"↓";position:absolute;top:-32px;left:0;right:0;text-align:center;line-height:32px}
+.flow b{display:block}.flow small{display:block;font-size:.875rem;line-height:1.6;color:var(--sub)}
+.back{margin:8px 0 0;text-align:center;line-height:1.6}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}.two>div{min-width:0}
+.dial{max-width:300px;margin:0 auto}
+.step{display:grid;grid-template-columns:44px 1fr 44px;gap:0 8px;align-items:center;margin-top:12px}.step label{grid-column:1/-1;line-height:1.5}
+.step button,.seg button{padding:8px}.step input{width:100%}
+button:disabled{color:var(--sub);cursor:default;border-style:dashed}button.main:disabled{background:var(--card);color:var(--sub);border-color:var(--ctl)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.seg button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--onbtn);font-weight:700}
+.moments{display:grid;gap:16px}.moments p{margin:0}
+.hb{display:grid;grid-template-columns:7.5em 1fr 3em;gap:0 8px;align-items:center;font-size:.875rem;line-height:1.6;font-variant-numeric:tabular-nums}
+.hb i{display:block;height:14px;border-radius:0 4px 4px 0;min-width:2px;background:var(--s1)}.hb i.o{background:var(--s2)}
+.cells{display:grid;grid-template-columns:repeat(32,1fr);gap:1px;margin:8px 0 4px}.cells i{aspect-ratio:1;display:block}
+.sq{width:12px;height:12px;border-radius:2px}.legend i.sq{height:12px;width:12px}
+#grid{max-width:452px;margin:0 auto;aspect-ratio:1;image-rendering:pixelated;touch-action:pan-y;cursor:crosshair}
+.cut{display:grid;gap:20px}.cut .r{display:grid;grid-template-columns:repeat(3,64px);gap:4px;margin:4px 0}.cut p{margin:0;line-height:1.5}
+.tag{display:inline-block;font-size:.875rem;line-height:1.5;border:1px solid var(--ctl);border-radius:4px;padding:0 6px;margin-right:6px}
+td,th{vertical-align:top}
+h4{font-size:1rem;line-height:1.5;margin:24px 0 8px}h3 b{font-weight:inherit}
+math{font-size:1.08em}.eq{overflow-x:auto;overflow-y:hidden;max-width:40em;margin:0 0 1.1em;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.eq math{display:block math;width:max-content;min-width:100%;margin:0}.eq mtd{padding:.25em 0;text-align:left}.eq mtd:first-child{text-align:right}.eq .mat mtd{padding:.1em .4em;text-align:center}
+.eq[tabindex]::after{content:"→ 横に動かせます";display:block;position:sticky;left:0;width:max-content;font-size:.875rem;line-height:1.6;color:var(--sub);margin-top:4px}
+.eq:focus-visible,.scroll:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+.sum .eq{border:0;padding:8px 0 0;margin:0;background:none}.sum b{display:flex;justify-content:space-between;gap:8px}.sum b span{font-weight:400;font-size:.875rem;color:var(--sub)}
+td{font-variant-numeric:tabular-nums}.words :is(td,th):first-child{min-width:8em}
+.gate{border:2px solid var(--btn);border-radius:8px;background:var(--card);padding:16px;margin:16px 0}.gate #gatenote{margin-bottom:0}
+a.open{display:inline-block;min-height:44px;padding:10px 16px;line-height:1.4;border-radius:8px;background:var(--btn);color:var(--onbtn);font-weight:700;text-decoration:none}
+a:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+</style>
+</head>
+<body>
+<div class="bar" data-chrome><b>トケイは何をしているのか</b><span id="sec"></span></div>
+<main>
+<h1>小さいAI<wbr>「トケイ（仮）」は、<wbr>何を<wbr>しているのか</h1>
+<p>「トケイ（仮）」という小さいAIの実験を、AIを知らない人に向けて、いちばん最初から、式で説明します。記号は、使う前に意味と大きさを書きます。微分と三角関数は、出てくる所で中身を確かめながら使います。読む時間の目安は{{minutes}}分です。章ごとに区切って読めます。</p>
+<p>実験のコードも、この説明も、AIのClaudeが作りました。誰が何をしたかは13章に書いてあります。</p>
+<nav aria-label="目次" data-chrome><b>目次</b>
+<ol>
+<li><a href="#c1h">ひとことで言うと、何をしたか</a></li>
+<li><a href="#c2h">学習とは、どういう計算か</a></li>
+<li><a href="#c3h">なぜ「時計の足し算」なのか</a></li>
+<li><a href="#c4h">暗記か、解き方か</a></li>
+<li><a href="#c5h">トケイの計算を、最初から最後まで</a></li>
+<li><a href="#c6h">{{n_params}}個を、どう動かしたか</a></li>
+<li><a href="#c7h">学習させたら、何が起きたか</a></li>
+<li><a href="#c8h">中に、何ができていたか</a></li>
+<li><a href="#c9h">本当に、それを使っているのか</a></li>
+<li><a href="#c10h">急に解けたのか、少しずつだったのか</a></li>
+<li><a href="#c11h">見せる量を変えると</a></li>
+<li><a href="#c12h">まだ分からないこと</a></li>
+<li><a href="#c13h">誰が、何をしたか</a></li>
+</ol>
+<a href="#words">言葉の一覧と出典</a>
+</nav>
+
+<h2 id="c1h">1. ひとことで<wbr>言うと、<wbr>何を<wbr>したか</h2>
+<p>小さいAIに、時計の足し算を覚えさせました。そして、覚えていく途中と、覚えたあとの中身を調べました。</p>
+<p>時計の足し算とは、「10時の5時間後は3時」のような計算です。トケイでは、1周を{{P}}時間にしました。はじめの時刻を \(a\)、進む時間を \(b\)、答えを \(c\) と書くと、こうなります。</p>
+\[ c = (a + b) \mod {{P}} \]
+<p>\(a\)、\(b\)、\(c\) は、どれも0から{{last}}までの整数です。\(\mod {{P}}\) は「{{P}}で割った余り」という意味です。100時の30時間後なら、\(100 + 30 = 130\)、{{P}}で割った余りは17。答えは17時です。</p>
+<p>トケイには、答えのついた問題を一部だけ、何度もくり返し見せました。上の式は教えていません。すると、次の順番で変わりました。</p>
+<figure>
+<p class="ft">同じ問題をくり返しただけで、初めて見る問題が解けるようになった</p>
+<div class="moments">
+<div><p><b>{{memo}}回</b>　見せた問題だけ、全部解ける</p><div class="hb"><span>見せた問題</span><i style="width:100%"></i><span>100%</span><span>初めて見る問題</span><i class="o" style="width:{{te200}}"></i><span>{{te200}}</span></div></div>
+<div><p><b>5,000回</b>　初めて見る問題は、まだ解けない</p><div class="hb"><span>見せた問題</span><i style="width:100%"></i><span>100%</span><span>初めて見る問題</span><i class="o" style="width:{{te5000}}"></i><span>{{te5000}}</span></div></div>
+<div><p><b>{{grok}}回</b>　初めて見る問題も解ける</p><div class="hb"><span>見せた問題</span><i style="width:100%"></i><span>100%</span><span>初めて見る問題</span><i class="o" style="width:{{teg}}"></i><span>{{teg}}</span></div></div>
+</div>
+<figcaption>棒の長さは正解率。「回」は学習した回数で、6章で式にします。</figcaption>
+</figure>
+<p>解けるようになったトケイの中を調べると、はじめには無かった、はっきりした形ができていました。何の形だったかは、8章で見ます。</p>
+<p>このページは、次の順で進みます。まず、つまみが1個だけの式で、学習とは何かを計算します（2章）。次に、トケイの計算を最初から最後まで式で書きます（5章）。その式のつまみを、どう動かしたかを書きます（6章）。そのあと、起きたことを見ます。</p>
+
+<h2 id="c2h">2. 学習とは、<wbr>どういう<wbr>計算か</h2>
+<p>AIは、入れた数から答えの数を計算する式です。式の中には、あとから値を変えられる数が入っています。これを「つまみ」と呼びます。学習とは、答えのずれが小さくなるように、つまみの値を変えることです。</p>
+<p>つまみが1個の、いちばん小さい例で、全部計算します。</p>
+<h3>式を<wbr>決める</h3>
+<p>入れる数は2。つまみを \(w\) と書きます。\(w\) はふつうの数1個です。答えは、入れた数につまみをかけた物とします。</p>
+\[ \text{答え} = w \times 2 = 2w \]
+<p>正解は6だとします。ずれは \(2w - 6\) です。ずれはプラスにもマイナスにもなるので、2乗して、いつも0以上の数にします。これを<b>誤差</b>と呼び、\(L\) と書きます。</p>
+\[ L(w) = (2w - 6)^2 \]
+<p>\(L\) も数1個です。ぴったり正解のときだけ0になります。始めの値を \(w = 1\) とすると、答えは2、誤差は \((2 - 6)^2 = 16\) です。</p>
+<h3>どちらへ<wbr>動かすかは、<wbr>微分で<wbr>分かる</h3>
+<p>\(w\) を増やすべきか、減らすべきか。\(w\) をほんの少し増やして、誤差の変わり方を見ます。\(w\) を1から1.001にすると、誤差は16から{{fd_l}}になります。</p>
+\[ \frac{\text{誤差の変化}}{w \text{の変化}} = \frac{{{fd_l}} - 16}{0.001} = {{fd}} \]
+<p>増やす量を0へ近づけていくと、この比は \(-16\) に近づきます。この値が<b>微分</b>で、グラフの傾きにあたります。式では次のとおりです。</p>
+\[ \frac{dL}{dw} &= 2(2w - 6) \times 2 \\ &= 4(2w - 6) \]
+<p>\(w = 1\) を入れると、\(4 \times (-4) = -16\) で、上と合います。傾きがマイナスなので、\(w\) を増やせば誤差は減ります。傾きがプラスなら、減らせばよい。つまり、傾きと反対の向きへ動かします。</p>
+<h3>つまみを<wbr>動かす</h3>
+<p>1回に動かす大きさを決める数を、\(\eta\)（イータ）と書きます。ここでは \(\eta = 0.05\) とします。\(\gets\) は「右の値で置き換える」という意味です。</p>
+\[ w \gets w - \eta \frac{dL}{dw} \]
+<p>数字を入れて、4回進めます。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="つまみ1個の学習を4回進めた表"><table><tr><th>回</th><th>\(w\)</th><th>答え \(2w\)</th><th>誤差 \(L\)</th><th>傾き</th><th>次の \(w\)</th></tr>{{gdrows}}</table></div>
+<p style="margin-top:1.1em">1行目は、\(1 - 0.05 \times (-16) = 1.8\) です。誤差は16から{{gd_last}}まで減りました。「\(w\) は3が正しい」とは、どこにも書いていません。それでも \(w\) は3に近づきます。続きを、自分で進めてみてください。</p>
+<figure>
+<p class="ft">誤差 L = (2w − 6)² の坂を、傾きと反対へ下りる</p>
+<div id="toy"></div>
+<p class="out" id="toyout" aria-live="polite"></p>
+<div class="btns" style="margin-top:12px"><button type="button" class="main" id="toygo">1回学習する</button><button type="button" id="toyreset">最初に戻す</button></div>
+<figcaption>横がつまみの値、縦が誤差。青い線は、いまの場所での傾きです。</figcaption>
+</figure>
+<h3>つまみが<wbr>たくさんある<wbr>とき</h3>
+<p>トケイのつまみは{{n_params}}個あります。することは同じです。つまみを \(\theta_1, \theta_2, \dots\) と書くと、\(i\) 番目のつまみだけを少し動かしたときの傾きが \(\frac{\partial L}{\partial \theta_i}\) です。\(\partial\) は、ほかのつまみを止めたまま1つだけ動かした微分、という印です。全部のつまみについて傾きを計算してから、全部をいっぺんに動かします。</p>
+\[ \theta_i \gets \theta_i - \eta \frac{\partial L}{\partial \theta_i} \quad (i = 1, 2, \dots, {{n_params}}) \]
+<p>これを<b>勾配降下法</b>といいます。あと決めるのは、答えを出す式と、誤差の式です。それが5章と6章です。</p>
+
+<h2 id="c3h">3. なぜ<wbr>「時計の<wbr>足し算」<wbr>なのか</h2>
+<p>1章の式 \(c = (a + b) \mod {{P}}\) を、なぜ問題に選んだのでしょうか。</p>
+<p>10時の5時間後は、15時ではなく3時です（1周が12時間の時計の場合）。12まで来ると、0に戻ってまた数え始めるからです。</p>
+<p>トケイに解かせたのは、この時計を、1周{{P}}時間にしたものです。数字は0から{{last}}まであります。100時の30時間後は、130から{{P}}を引いて、17時です。</p>
+<figure>
+<p class="ft">1周の長さが変わっても、することは同じ</p>
+<div class="legend"><span><i style="background:var(--s1)"></i>はじめの時刻</span><span><i style="background:var(--s2)"></i>進んだぶん</span><span><i style="background:var(--ink)"></i>答え</span></div>
+<div class="two"><div><div class="dial" id="d12"></div><p class="back">1周12時間<br>10時の5時間後は3時</p></div><div><div class="dial" id="d113s"></div><p class="back">1周{{P}}時間<br>100時の30時間後は17時</p></div></div>
+</figure>
+<p>自分でも動かしてみてください。</p>
+<figure>
+<p class="ft">1周{{P}}時間の時計で足し算する</p>
+<div class="dial" id="d113"></div>
+<p class="out" id="o113" aria-live="polite"></p>
+<div class="step"><label for="a113">はじめの時刻</label><button type="button" aria-label="はじめの時刻を1減らす">−</button><input type="range" id="a113" min="0" max="112" value="100"><button type="button" aria-label="はじめの時刻を1増やす">＋</button></div>
+<div class="step"><label for="b113">進む時間</label><button type="button" aria-label="進む時間を1減らす">−</button><input type="range" id="b113" min="0" max="112" value="30"><button type="button" aria-label="進む時間を1増やす">＋</button></div>
+</figure>
+<p>この問題を選ぶと、調べやすいことが3つあります。</p>
+<ul>
+<li><b>問題を全部数えられる。</b>はじめの時刻が{{P}}通り、進む時間が{{P}}通り。\({{P}} \times {{P}} = {{n_all}}\) 問です。会話のように、終わりのない問題ではありません。</li>
+<li><b>答えが必ず1つに決まる。</b>合っているかどうかで迷いません。</li>
+<li><b>ほかの人の結果と比べられる。</b>同じ{{P}}時間の時計で、AIの中を調べた<a href="https://arxiv.org/abs/2301.05217">論文</a>があります。</li>
+</ul>
+<h3>トケイは、<wbr>100が<wbr>大きいことも<wbr>知らない</h3>
+<p>1つ、大事な前提があります。トケイにとって「100」は、100個という量ではありません。{{P}}種類ある記号のうちの1つです。</p>
+<p>読めない文字が{{P}}種類並んでいるところを想像してください。「この文字とこの文字なら、答えはこの文字」という組だけを見せられる。トケイはその状態から始めています。100の次が101だということも、足し算という言葉も、教えられていません。</p>
+
+<h2 id="c4h">4. 暗記か、<wbr>解き方か</h2>
+<p>正解できたとき、それが答えの丸暗記なのか、解き方が身についたのかを、どう見分ければよいでしょうか。</p>
+<p>計算ドリルと同じです。同じドリルを何度もやって100点を取っても、答えを覚えただけかもしれません。やったことのない問題を出せば分かります。</p>
+<p>そこで、{{n_all}}問をくじ引きで2つに分けました。3割は \(0.3 \times {{n_all}} = 3830.7\) なので、{{n_train}}問。これは答えを見せて学習に使います。残りの \({{n_all}} - {{n_train}} = {{n_test}}\) 問は、学習には一度も使わず、試験にだけ使います。</p>
+<figure>
+<p class="ft">全{{n_all}}問のうち、見せたのは3割</p>
+<div class="legend"><span><i class="sq" style="background:var(--s1)"></i>見せた {{n_train}}問</span><span><i class="sq" style="background:var(--line)"></i>試験用に隠した {{n_test}}問</span></div>
+<p class="back" style="margin:0 0 4px;font-size:.875rem">横：はじめの時刻 0 → {{last}}</p>
+<canvas id="grid" tabindex="0" role="img" aria-label="113かける113のマス目。見せた3割のマスがまんべんなく散らばっている"></canvas>
+<p class="back" style="font-size:.875rem">縦：進む時間 上が0、下が{{last}}</p>
+<p class="out" id="gridout" aria-live="polite"></p>
+<figcaption>1マスが1問。実際に使った分け方です。マスに触れるか、矢印キーで動かすと、どの問題かが出ます。</figcaption>
+</figure>
+<p>点数は、それぞれの組で別々に出します。</p>
+\[ \text{正解率} = \frac{\text{正解した問題の数}}{\text{その組の問題の数}} \]
+<p>見せた問題だけが100点で、隠した問題が当てずっぽう並みなら、暗記です。隠した問題も解けるなら、見せていない問題にも通じる解き方が、中にできたことになります。</p>
+<p>ずるの余地も確かめておきます。「100と30」を隠していても、「30と100」は見せたかもしれません。足し算は順番を入れ替えても同じなので、それに気づけば答えられます。ただ、隠した問題のうち、入れ替えた相手を見せてあったのは{{swap}}だけでした。入れ替えだけでは、9割を超える正解率にはなりません。</p>
+<p>このページで「解けるようになった」と言うときは、隠した問題の正解率が99%を超えたことを指します。人が「なるほど」と納得する感覚が、トケイにあるという意味ではありません。</p>
+
+<h2 id="c5h">5. トケイの<wbr>計算を、<wbr>最初から<wbr>最後まで</h2>
+<p>\(a\) と \(b\) を入れてから答えが出るまでに、トケイはどんな計算をしているのでしょうか。コードと同じ順に、1段ずつ式にします。例は「100時の30時間後」、つまり \(a = 100\)、\(b = 30\) です。</p>
+<h3>5-0. 使う<wbr>記号</h3>
+<p>数を横1列に並べた物を<b>ベクトル</b>、縦と横に並べた表を<b>行列</b>と呼びます。\(x \in \R^{128}\) は「\(x\) は128個の数の並び」、\(W \in \R^{128 \times 512}\) は「\(W\) は128行512列の表」と読みます。</p>
+<p>計算は2つだけ使います。1つは<b>内積</b>。同じ長さの2つの並びを、同じ位置どうしかけて、全部足します。結果は数1個です。</p>
+\[ (1, 2) \cdot (3, 4) = 1 \times 3 + 2 \times 4 = 11 \]
+<p>もう1つは、<b>ベクトルと行列のかけ算</b>。ベクトルと、行列の各列との内積を、列の数だけ並べます。だから、128個の並びに128行512列の行列をかけると、512個の並びになります。</p>
+\[ (1, 2) \mat{3 & 0 & 1 \\ 4 & 5 & 0} = (11, 10, 1) \]
+<p>これから出てくる行列の中の数は、全部つまみです。</p>
+
+<h3>5-1. 埋め込み：<wbr>記号を<wbr>128個の<wbr>数に<wbr>変える</h3>
+<p>トケイへの入力は、「\(a\)」「\(b\)」「＝」の3つの記号です。記号は、0から{{last}}までの{{P}}種類と、「＝」の1種類で、合わせて114種類。「＝」には{{P}}番を割り当てます。</p>
+<p>埋め込みの行列を \(E \in \R^{114 \times 128}\) とします。1行が1つの記号の分で、\(E[a]\) は \(a\) 番の行、128個の数です。何番目に来た記号かを表す行列を \(P \in \R^{3 \times 128}\) とします。3つの記号を、それぞれ次のベクトルにします。</p>
+\[ x_0 &= E[a] + P[0] \\ x_1 &= E[b] + P[1] \\ x_2 &= E[{{P}}] + P[2] \]
+<p>\(x_0, x_1, x_2 \in \R^{128}\) です。足し算は、同じ位置どうしを足します。</p>
+<figure>
+<p class="ft">E の100行目。128個の数の並び</p>
+<div class="cells" id="cells" role="img" aria-label="100の埋め込みを表す128個の数。青がプラス、橙がマイナス"></div>
+<div class="legend" style="margin:8px 0 0"><span><i class="sq" style="background:var(--s1)"></i>プラス</span><span><i class="sq" style="background:var(--s2)"></i>マイナス</span><span>濃いほど0から遠い</span></div>
+<figcaption>学習を終えたトケイの実際の値。1マスが1個の数で、32個ずつ4段に折り返しています。</figcaption>
+</figure>
+<p>学習を始める前の \(E\) は、でたらめな数です。100番の行と101番の行が似ている、といった決まりはありません。</p>
+
+<h3>5-2. Attention：<wbr>3つの<wbr>ベクトルを<wbr>混ぜる</h3>
+<p>答えは「＝」の位置で読みます。ところが \(x_2\) には、まだ \(a\) も \(b\) も入っていません。そこで、\(x_0\) と \(x_1\) の中身を \(x_2\) へ運びます。その計算が Attention（アテンション）です。</p>
+<p>行列を3つ使います。\(Q, K, V \in \R^{128 \times 32}\) です。128個の並びを、32個の並びに変えます。</p>
+\[ q &= x_2 Q \\ k_t &= x_t K \quad (t = 0, 1, 2) \\ v_t &= x_t V \quad (t = 0, 1, 2) \]
+<p>\(q\) を Query（クエリ）、\(k_t\) を Key（キー）、\(v_t\) を Value（バリュー）と呼びます。どれも \(\R^{32}\) のベクトルです。\(t\) は、何番目の記号かを表します。</p>
+<p>次に、\(q\) と \(k_t\) の内積から、混ぜる割合を決めます。</p>
+\[ s_t &= \frac{q \cdot k_t}{\sqrt{32}} \\ \alpha_t &= \frac{e^{s_t}}{e^{s_0} + e^{s_1} + e^{s_2}} \]
+<p>\(s_t\) は数1個で、3つあります。\(\sqrt{32}\) で割るのは、並びが長いほど内積が大きくなりやすいので、大きさをそろえるためです。2行目の式を<b>softmax</b>（ソフトマックス）といいます。\(e^{s}\) は必ずプラスになるので、\(\alpha_0, \alpha_1, \alpha_2\) は全部プラスで、足すと1になります。だから「割合」として使えます。</p>
+<p>最後に、その割合で \(v_t\) を足し合わせます。</p>
+\[ z = \alpha_0 v_0 + \alpha_1 v_1 + \alpha_2 v_2 \]
+<p>\(z \in \R^{32}\) です。これで、\(a\) と \(b\) から来た数が、1つのベクトルに入りました。</p>
+<h4>小さい数字で、手で計算する</h4>
+<p>128個や32個では手で追えないので、どちらも2個に縮めます。数字は、説明のために決めた物です。</p>
+\[ x_0 &= (1, 0), \quad x_1 = (0, 1), \quad x_2 = (1, -1) \\ Q &= \mat{2 & 1 \\ 1 & 0}, \quad K = \mat{2 & 0 \\ 0 & 1}, \quad V = \mat{1 & 2 \\ 3 & 0} \]
+<p><b>① 行列をかける。</b></p>
+\[ q &= x_2 Q = (1 \times 2 - 1 \times 1, \quad 1 \times 1 - 1 \times 0) = (1, 1) \\ k_0 &= (2, 0), \quad k_1 = (0, 1), \quad k_2 = (2, -1) \\ v_0 &= (1, 2), \quad v_1 = (3, 0), \quad v_2 = (-2, 2) \]
+<p><b>② 内積を取り、\(\sqrt{2}\) で割る。</b>いまは \(k_t\) の長さが2なので、\(\sqrt{32}\) の代わりに \(\sqrt{2}\) です。</p>
+\[ q \cdot k_0 &= 1 \times 2 + 1 \times 0 = 2 & \quad s_0 &= {{hs0}} \\ q \cdot k_1 &= 1 \times 0 + 1 \times 1 = 1 & \quad s_1 &= {{hs1}} \\ q \cdot k_2 &= 1 \times 2 + 1 \times (-1) = 1 & \quad s_2 &= {{hs2}} \]
+<p><b>③ softmax で割合にする。</b></p>
+\[ e^{s_0} &= {{he0}}, \quad e^{s_1} = {{he1}}, \quad e^{s_2} = {{he2}} \\ \text{合計} &= {{hes}} \\ \alpha_0 &= {{he0}} / {{hes}} = {{ha0}} \\ \alpha_1 &= {{he1}} / {{hes}} = {{ha1}} \\ \alpha_2 &= {{he2}} / {{hes}} = {{ha2}} \]
+<p><b>④ 割合で混ぜる。</b></p>
+\[ z &= {{ha0}} (1, 2) + {{ha1}} (3, 0) + {{ha2}} (-2, 2) \\ &= ({{hz0}}, {{hz1}}) \]
+<figure>
+<p class="ft">手計算の割合 α と、混ぜる v</p>
+<div class="hb" style="grid-template-columns:9em 1fr 3.5em"><span>\(\alpha_0\)　\(v_0 = (1, 2)\)</span><i style="width:{{hp0}}"></i><span>{{ha0}}</span><span>\(\alpha_1\)　\(v_1 = (3, 0)\)</span><i style="width:{{hp1}}"></i><span>{{ha1}}</span><span>\(\alpha_2\)　\(v_2 = (-2, 2)\)</span><i style="width:{{hp2}}"></i><span>{{ha2}}</span></div>
+<figcaption>内積がいちばん大きい \(k_0\) の割合が、いちばん大きくなります。数字は小数第3位までなので、足すと1からわずかにずれます。</figcaption>
+</figure>
+<h4>トケイの実際の割合</h4>
+<p>トケイは、この計算を4組、同時に行います。組を \(h = 1, 2, 3, 4\) とすると、\(Q^h, K^h, V^h\) は組ごとに別の行列です。1組を<b>ヘッド</b>と呼びます。\(a = 100\)、\(b = 30\) を入れたときの、実際の割合です。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="ヘッドごとの割合"><table><tr><th>ヘッド</th><th>\(\alpha_0\)（\(a\) の分）</th><th>\(\alpha_1\)（\(b\) の分）</th><th>\(\alpha_2\)（＝ の分）</th></tr>{{headrows}}</table></div>
+<p style="margin-top:1.1em">「＝」自身の割合は、ほとんど0です。全{{n_all}}問の平均では、\(a\) が{{att_a}}、\(b\) が{{att_b}}、「＝」が{{att_eq}}でした。</p>
+
+<h3>5-3. 元の<wbr>ベクトルに<wbr>足し戻す</h3>
+<p>各ヘッドの \(z^h \in \R^{32}\) を、行列 \(O^h \in \R^{32 \times 128}\) で128個の並びに戻し、4つとも \(x_2\) に足します。</p>
+\[ r = x_2 + \sum_{h=1}^{4} z^h O^h \]
+<p>\(r \in \R^{128}\) です。\(x_2\) を捨てずに足すこの形を、<b>残差接続</b>といいます。</p>
+
+<h3>5-4. MLP：<wbr>折れ曲がりを<wbr>入れて<wbr>計算する</h3>
+<p>次に、\(r\) を512個の数に広げ、マイナスの数を0にします。使うつまみは、\(W_1 \in \R^{128 \times 512}\) と \(b_1 \in \R^{512}\) です。</p>
+\[ m &= \ReLU(r W_1 + b_1) \\ \ReLU(u) &= \max(0, u) \]
+<p>\(m \in \R^{512}\) です。\(\ReLU\)（レル）は、数1個ずつにかけます。たとえば \((3, -2, 0.5)\) は \((3, 0, 0.5)\) になります。グラフにすると0の所で折れ曲がる、直線でない関数です。この折れ曲がりが無いと作れない計算があることを、8章で式で確かめます。</p>
+<p>それをまた128個に戻し、\(r\) に足します。\(W_2 \in \R^{512 \times 128}\)、\(b_2 \in \R^{128}\) です。</p>
+\[ r' = r + m W_2 + b_2 \]
+<p>\(r' \in \R^{128}\) です。この段を <b>MLP</b>（エムエルピー）と呼びます。</p>
+
+<h3>5-5. 113個の<wbr>点を<wbr>付ける</h3>
+<p>答えの候補は、0から{{last}}までの{{P}}個です。行列 \(U \in \R^{128 \times 113}\) をかけて、候補ごとの点にします。</p>
+\[ y = r' U \]
+<p>\(y \in \R^{113}\) です。\(y_c\) が、候補 \(c\) の点です。点がいちばん高い候補を、トケイの答えとします。</p>
+<figure>
+<p class="ft">a = 100、b = 30 のときの、113個の点 y</p>
+<div id="score"></div>
+<figcaption>学習を終えたトケイの実際の値。横が候補 \(c\)。棒の下端は、いちばん低い点です。</figcaption>
+</figure>
+<p>いちばん高いのは \(y_{17} = {{y1}}\)、2番目は \(y_{{{c2}}} = {{y2}}\) でした。答えは17で、正解です。この問題は、学習で一度も見せていません。</p>
+
+<h3>5-6. 点を<wbr>確率に<wbr>する</h3>
+<p>点のままでは、どれくらい自信があるのかを比べられません。Attention でも使った softmax で、足すと1になる{{P}}個の確率に変えます。</p>
+\[ p_c = \frac{e^{y_c}}{\sum_{j=0}^{112} e^{y_j}} \]
+<p>点が1違うと、確率は \(e = 2.718\dots\) 倍違います。17と2番目の候補では、点の差が{{ygap}}なので、確率の差は \(e^{{{ygap}}}\) 倍、およそ{{yratio}}倍です。</p>
+
+<h3>5-7. 誤差を<wbr>1つの<wbr>数に<wbr>する</h3>
+<p>正解の候補の確率が1に近いほど、よい答えです。1問の誤差 \(\ell\) を、正解 \(c^{*}\) の確率の対数にマイナスを付けた物とします。</p>
+\[ \ell = -\ln p_{c^{*}} \]
+<p>\(\ln\) は、\(e\) を底にした対数です。確率が1なら \(\ell = 0\)、確率が0に近づくほど、\(\ell\) はいくらでも大きくなります。当てずっぽうで、どの候補も同じ確率 \(1/113\) なら、こうなります。</p>
+\[ \ell = -\ln \frac{1}{113} = \ln 113 = {{ln}} \]
+<p>学習を始める前のトケイで測った誤差は、平均{{l0}}でした。当てずっぽうの値と、ほとんど同じです。</p>
+
+<h3>5-8. 全部を<wbr>1枚に<wbr>する</h3>
+<figure>
+<p class="ft">a, b から誤差 ℓ まで。右は、その段の数の個数</p>
+<ol class="flow sum">
+<li><b>入力<span>3つの記号</span></b>\[ a, \quad b, \quad \text{＝} \]</li>
+<li><b>埋め込み<span>128個 × 3</span></b>\[ x_0 = E[a] + P[0], \quad x_1 = E[b] + P[1], \quad x_2 = E[113] + P[2] \]</li>
+<li><b>Attention<span>32個 × 4組</span></b>\[ z^h = \sum_{t=0}^{2} \alpha_t^h v_t^h, \quad \alpha^h = \softmax(\frac{q^h \cdot k_t^h}{\sqrt{32}}) \]</li>
+<li><b>足し戻し<span>128個</span></b>\[ r = x_2 + \sum_{h=1}^{4} z^h O^h \]</li>
+<li><b>MLP<span>512個 → 128個</span></b>\[ r' = r + \ReLU(r W_1 + b_1) W_2 + b_2 \]</li>
+<li><b>113個の点<span>113個</span></b>\[ y = r' U \]</li>
+<li><b>確率<span>113個</span></b>\[ p = \softmax(y) \]</li>
+<li><b>誤差<span>1個</span></b>\[ \ell = -\ln p_{c^{*}} \]</li>
+</ol>
+<p class="back">誤差を減らす向きへ、E から U までの全部のつまみを動かす（6章）</p>
+</figure>
+<p>この式のどこにも、「113を超えたら113を引く」という命令はありません。113が出てくるのは、記号の種類と、候補の個数としてだけです。人が決めたのは式の形で、行列の中の数は学習が決めます。</p>
+<p>この形の計算を Transformer（トランスフォーマー）と呼びます。文章を書くAIの多くは、Attention と MLP の段を何十回も重ねています。トケイは1回だけです。</p>
+
+<h3>5-9. つまみは<wbr>全部で<wbr>何個か</h3>
+<p>行列の行と列をかけると、中の数の個数が出ます。式に出てきた行列を、全部足します。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="つまみの内訳"><table><tr><th>つまみ</th><th>段</th><th>大きさ</th><th>個数</th></tr>{{paramrows}}</table></div>
+<p style="margin-top:1.1em">この{{n_params}}個をまとめて \(\theta\)（シータ）と書きます。2章の \(\theta_1, \theta_2, \dots\) は、この1個1個のことです。</p>
+
+<h2 id="c6h">6. {{n_params}}個を、<wbr>どう<wbr>動かしたか</h2>
+<p>式の形が決まりました。では、つまみは、どんな式で動かしたのでしょうか。2章の勾配降下から始めて、トケイの実際の更新まで、1つずつ足していきます。</p>
+<h3>6-1. 誤差を<wbr>平均する</h3>
+<p>見せる問題は{{n_train}}問です。\(j\) 番目の問題の誤差を \(\ell_j\) とし、平均を \(L\) とします。</p>
+\[ L(\theta) = \frac{1}{ {{n_train}} } \sum_{j=1}^{ {{n_train}} } \ell_j \]
+<p>\(L\) は数1個で、{{n_params}}個のつまみで決まります。2章の \(L(w)\) の、つまみが多い版です。</p>
+<h3>6-2. ただの<wbr>勾配降下なら</h3>
+<p>\(i\) 番目のつまみの傾きを \(g_i = \frac{\partial L}{\partial \theta_i}\) と書きます。全部の \(g_i\) を計算して、全部のつまみを動かします。</p>
+\[ \theta_i \gets \theta_i - \eta g_i \]
+<p>トケイでは \(\eta = 0.001\) です。見せる問題を全部解き、\(L\) を出し、つまみを全部1度動かす。ここまでが<b>「1回」の学習</b>です。1問で1回ではありません。</p>
+<h3>6-3. 忘れる力<wbr>（重み減衰）を<wbr>足す</h3>
+<p>トケイの学習には、誤差を減らすのとは別の項が入っています。毎回、全部のつまみを少しだけ0へ近づけます。強さを \(\lambda\)（ラムダ）と書き、トケイでは \(\lambda = 1\) です。</p>
+\[ \theta_i &\gets \theta_i - \eta \lambda \theta_i - \eta g_i \\ &= (1 - 0.001) \theta_i - \eta g_i \\ &= 0.999 \theta_i - \eta g_i \]
+<p>もし傾き \(g_i\) がずっと0なら、つまみは毎回0.999倍になります。1,000回で \(0.999^{1000} = {{keep1000}}\) 倍です。誤差を減らすのに要るつまみは、縮むと誤差が増えて \(g_i\) が生まれ、押し戻されます。要らないつまみは、縮み続けます。</p>
+<p>このページでは、これを「忘れる力」と呼びます。覚えた答えを選んで消すのではなく、どのつまみにも同じ割合でかかります。</p>
+<h3>6-4. 実際の<wbr>更新：<wbr>AdamW</h3>
+<p>トケイで使ったのは、AdamW（アダムダブリュー）という更新です。6-3との違いは、\(g_i\) をそのまま使わず、2つの平均に置き換えるところです。つまみ1個ごとに、次の2つの数を持ちます。</p>
+\[ G_i &\gets 0.9 G_i + 0.1 g_i \\ S_i &\gets 0.98 S_i + 0.02 g_i^2 \]
+<p>\(G_i\) は、傾きの最近の平均です。\(S_i\) は、傾きの2乗の最近の平均です。どちらも0から始まり、始めのうちは小さすぎる値になります。そこで、\(n\) 回目の学習では次のように割って、直します。</p>
+\[ \hat{G}_i = \frac{G_i}{1 - 0.9^n}, \quad \hat{S}_i = \frac{S_i}{1 - 0.98^n} \]
+<p>これを使って、つまみを動かします。</p>
+\[ \theta_i \gets 0.999 \theta_i - 0.001 \frac{\hat{G}_i}{\sqrt{\hat{S}_i} + 10^{-8}} \]
+<p>傾きの平均を、傾きのふだんの大きさで割っています。そのため、傾きの小さいつまみも、大きいつまみも、1回に動く量は、およそ0.001までの大きさにそろいます。\(10^{-8}\) は、0で割らないための小さな数です。忘れる力の \(0.999\) は、この割り算の外にあります。</p>
+<figure>
+<p class="ft">1回の学習</p>
+<ol class="flow">
+<li><b>1. {{n_train}}問の点を計算する</b>5章の式を、全部の問題でいっぺんに計算する</li>
+<li><b>2. 誤差 \(L\) を出す</b>数1個</li>
+<li><b>3. 傾き \(g_i\) を出す</b>{{n_params}}個</li>
+<li><b>4. つまみ \(\theta_i\) を動かす</b>{{n_params}}個。0.999倍して、AdamW の分を引く</li>
+</ol>
+<p class="back">↑ 1へ戻る。これを{{run}}回くり返した</p>
+</figure>
+<h3>6-5. なぜ<wbr>忘れる力を<wbr>入れるのか</h3>
+<p>見せた問題に全部正解し、\(L\) がほとんど0になると、\(g_i\) もほとんど0になります。それでも \(0.999 \theta_i\) の項は残ります。だから、正解し続けながら、つまみの値だけが変わっていきます。</p>
+<p>そのとき何が得になるのか。ここは、こう考えられている、という説明です。</p>
+<figure>
+<p class="ft">考え方の図：つまみの使い方の違い</p>
+<div class="two"><div id="figA"></div><div id="figB"></div></div>
+<figcaption>考え方を表した図です。トケイの中を測った物ではありません。</figcaption>
+</figure>
+<p>暗記は、問題ごとに別のつまみが要ります。仕組みは、同じつまみを全部の問題で使い回せます。同じ正解を、つまみの2乗の合計 \(\sum_i \theta_i^2\) がより小さい形で出せるなら、縮め続ける式の下では、そちらが残りやすくなります。同じ足し算をさせたAIを調べた<a href="https://arxiv.org/abs/2301.05217">ナンダらの論文</a>は、自分たちのAIについて、このように説明しています。</p>
+<h3>6-6. この<wbr>実験で<wbr>測ったこと</h3>
+<p>\(\lambda = 0\) にして、忘れる力だけを切ったAIも育てました。最初のつまみの値も、見せた問題も、まったく同じです。これを2組で比べました。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="忘れる力の有無の比較"><table><tr><th></th><th>忘れる力あり</th><th>忘れる力なし</th></tr><tr><td>1組目</td><td>{{grok}}回で99%を超えた</td><td>{{run}}回でも {{pair_te}}</td></tr><tr><td>2組目</td><td>{{late}}回で99%を超えた</td><td>{{late}}回でも {{late_te}}</td></tr></table></div>
+<p style="margin-top:1.1em">数字は、初めて見る問題の正解率です。違いは \(\lambda\) だけなので、この条件と回数の中では、忘れる力が解けるようになるかどうかを分けた、と言えます。</p>
+<p>つまみ全体の大きさも測りました。</p>
+\[ \text{大きさ} = \sqrt{\sum_{i} \theta_i^2} \]
+<figure>
+<p class="ft">つまみ全体の大きさ</p>
+<div class="legend"><span><i style="background:var(--s1)"></i>忘れる力あり</span><span><i style="background:var(--s3)"></i>忘れる力なし</span></div>
+<div class="plot" id="cn" tabindex="0" role="img" aria-label="つまみ全体の大きさ。忘れる力があると60まで増えたあと29まで減り、ないと74まで増えたままになる"></div>
+<figcaption>1組目。横は学習した回数。グラフに触れると数字が出ます。</figcaption>
+</figure>
+<p>忘れる力があるほうは、{{nm1000}}まで増えてから減り始め、99%を超えた{{grok}}回で{{nmg}}、最後は{{nme}}になりました。ないほうは、{{npe}}まで増えたままです。解き方が身についたトケイのほうが、つまみは小さい。これは、上の説明と合っています。</p>
+<p>ただし、ここから「小さく済むから仕組みが選ばれた」とまでは言えません。確かめたのは、忘れる力を切ると解けなかったことと、つまみが小さくなったことの2つです。</p>
+
+<h2 id="c7h">7. 学習<wbr>させたら、<wbr>何が<wbr>起きたか</h2>
+<p>ここまでの準備で、グラフが読めます。まず、軸の見方です。</p>
+<ul>
+<li><b>横</b>は、学習した回数です。右へ行くほど、くり返しています。</li>
+<li><b>縦</b>は、4章の正解率です。いちばん上が全問正解、いちばん下が0点です。</li>
+<li><b>青</b>は、見せた問題の点数です。<b>橙</b>は、初めて見る問題の点数です。暗記か解き方かは、橙で分かります。</li>
+<li><b>緑</b>は、忘れる力を切った（\(\lambda = 0\)）AIの、初めて見る問題の点数です。</li>
+</ul>
+<figure>
+<p class="ft">4つの区間に分けて読む</p>
+<div class="legend"><span><i style="background:var(--s1)"></i>見せた問題</span><span><i style="background:var(--s2)"></i>初めて見る問題</span><span><i style="background:var(--s3)"></i>初めて見る問題（忘れる力なし）</span></div>
+<div class="plot" id="c1" tabindex="0" role="img" aria-label="学習回数ごとの正解率。見せた問題は200回で100%。初めて見る問題は5000回まで2割に届かず、そこから6800回までに99%まで上がる。忘れる力がないと低いまま"></div>
+<figcaption>縦が正解率、横が学習した回数。グラフに触れると数字が出ます。</figcaption>
+</figure>
+<p><b>① 暗記（{{memo}}回まで）。</b>青が、あっという間に100%になります。橙は{{te200}}で、ほとんど当てずっぽうです。見せた問題の答えだけを覚えた状態です。</p>
+<p><b>② 長い停滞（5,000回ごろまで）。</b>見せた問題は満点のまま、初めて見る問題はなかなか解けません。1,000回で{{te1000}}、4,000回で{{te4000}}、5,000回で{{te5000}}です。</p>
+<p><b>③ 急に解ける（{{grok}}回まで）。</b>6,000回で{{te6000}}になり、{{grok}}回で99%を超えます。新しい問題は足していません。設定も変えていません。</p>
+<p>6章の \(L\)（見せた問題の誤差の平均）と、同じ式を初めて見る問題で計算した値も並べます。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="誤差の移り変わり"><table><tr><th>学習した回数</th><th>見せた問題の誤差</th><th>初めて見る問題の誤差</th></tr>{{lossrows}}</table></div>
+<p style="margin-top:1.1em">1,000回では、見せた問題の誤差はほとんど0です。初めて見る問題の誤差は{{lt1000}}。当てずっぽうの \(\ln 113 = {{ln}}\) より、ずっと悪い値です。間違った候補に、高い確率を付けているからです。</p>
+<p><b>④ 満点のまま。</b>{{full}}回で、隠した{{n_test}}問に全部正解しました。</p>
+<p>暗記してからずっとあとに、初めて見る問題が解けるようになる。この現象は<a href="https://arxiv.org/abs/2201.02177">2022年の論文</a>で報告され、グロッキング（<span lang="en">grokking</span>）と名づけられました。</p>
+<p>このグラフは、同じ条件で育てた3体のうち、いちばん早く解けたトケイのものです。ほかの2体は{{second}}回と{{late}}回かかりました。</p>
+
+<h2 id="c8h">8. 中に、<wbr>何が<wbr>できて<wbr>いたか</h2>
+<p>では、解けるようになったトケイの中には、何ができていたのでしょうか。ここから先は、実験ページのクイズの答えになります。</p>
+<div class="gate" id="gate">
+<p><b>先に予想したい人は、実験ページへ。</b>4つの中から予想を選ぶと、答えが見られます。読み終えたら、ブラウザの「戻る」でここに戻れます。</p>
+<div class="btns"><a class="open" href="clock-1.html#guess">実験ページで予想する</a><button type="button" id="open">このまま答えを読む</button></div>
+<p id="gatenote" style="margin-top:12px">8章から12章は、答えを開くと出てきます。</p>
+<noscript><p>続きを開くには、JavaScriptが要ります。</p></noscript>
+</div>
+<div id="answer" hidden>
+<p id="ans1" tabindex="-1"><b>できていたのは、輪でした。</b>埋め込み \(E\) の中で、0から{{last}}までの数字が、輪の上に並んでいたのです。輪は3つありました。</p>
+<p>なぜ輪だと足し算ができるのか。まず12時間の時計で確かめ、次に{{P}}時間の時計の式にし、最後にトケイの中を測ります。</p>
+<h3>8-1. 数字を、<wbr>角度に<wbr>する</h3>
+<p>時計の針は、12時間で1周、360度回ります。1時間なら30度です。3時は90度、10時は300度（0時の向きを0度とします）。10時の5時間後は、300度から150度回して450度。1周の360度を引くと90度で、3時です。</p>
+<p>紙の上では360を引きましたが、針は引き算をしません。1周したところで、勝手に元の向きへ戻ります。</p>
+<figure>
+<p class="ft">足し算が、角度の足し算になる</p>
+<div class="legend"><span><i style="background:var(--s1)"></i>はじめの角度</span><span><i style="background:var(--s2)"></i>回した角度</span><span><i style="background:var(--ink)"></i>着いた所</span></div>
+<div class="dial" id="dA"></div>
+<p class="out" id="oA" aria-live="polite"></p>
+<div class="step"><label for="aA">はじめの時刻</label><button type="button" aria-label="はじめの時刻を1減らす">−</button><input type="range" id="aA" min="0" max="11" value="10"><button type="button" aria-label="はじめの時刻を1増やす">＋</button></div>
+<div class="step"><label for="bA">進む時間</label><button type="button" aria-label="進む時間を1減らす">−</button><input type="range" id="bA" min="0" max="11" value="5"><button type="button" aria-label="進む時間を1増やす">＋</button></div>
+</figure>
+<h3>8-2. 1周<wbr>{{P}}時間の<wbr>式にする</h3>
+<p>ここからは、角度をラジアンで書きます。1周の360度が \(2\pi\)（約6.283）です。{{P}}数えるあいだに \(k\) 周する時計を考えると、1つ数えるごとに進む角度 \(\omega\)（オメガ）は、次の値です。</p>
+\[ \omega = \frac{2\pi k}{{{P}}} \]
+<p>\(k\) は1以上の整数です。\(k = 1\) がふつうの時計、\(k = 4\) は4倍速い時計です。数字 \(n\) の角度は \(\omega n\) になります。物理では、この角度を<b>位相</b>と呼びます。</p>
+<p>この持ち方だと、{{P}}を引く手順が要りません。\(n\) に{{P}}を足しても、ちょうど \(k\) 周するだけだからです。</p>
+\[ \omega (n + {{P}}) = \omega n + 2\pi k \]
+<p>\(2\pi k\) は \(k\) 周ぶんなので、針の向きは変わりません。だから \(a + b\) の角度と、それを{{P}}で割った余りの角度は、いつも同じ向きです。例で確かめます。\(k = 4\) なら、\(\omega\) は度で書くと{{k_deg}}度です。</p>
+\[ \omega \times 130 &= {{w130}} \text{度} = 360 \text{度} \times 4 + {{w17}} \text{度} \\ \omega \times 17 &= {{w17}} \text{度} \]
+<h3>8-3. 角度の<wbr>足し算には、<wbr>かけ算が<wbr>要る</h3>
+<p>角度は、針の先の位置で表せます。半径1の輪なら、横が \(\cos \omega n\)、縦が \(\sin \omega n\) です。数字1つを、数2個で持つことになります。</p>
+<p>\(a\) の位置と \(b\) の位置から、\(a + b\) の位置を出すには、三角関数の加法定理を使います。</p>
+\[ \cos \omega (a + b) &= \cos \omega a \cos \omega b \\ & \quad - \sin \omega a \sin \omega b \\ \sin \omega (a + b) &= \sin \omega a \cos \omega b \\ & \quad + \cos \omega a \sin \omega b \]
+<p>右辺には、\(a\) から来た数と \(b\) から来た数の<b>かけ算</b>が並んでいます。位置を足すだけでは、角度は足せません。</p>
+<p>「かけ算なしで、何とか作れないか」も確かめておきます。2つの角度を \(\phi\)（ファイ）と \(\psi\)（プサイ）とします。もし \(\cos(\phi + \psi)\) が、\(\phi\) だけの式 \(f_1(\phi)\) と、\(\psi\) だけの式 \(f_2(\psi)\) の足し算で書けるとしましょう。\(F(\phi, \psi) = f_1(\phi) + f_2(\psi)\) と置くと、次の値は、\(f_1\) と \(f_2\) が打ち消し合って必ず0になります。</p>
+\[ F(0, 0) - F(\pi, 0) - F(0, \pi) + F(\pi, \pi) = 0 \]
+<p>ところが、\(F\) に \(\cos(\phi + \psi)\) を入れると、0になりません。</p>
+\[ & \cos 0 - \cos \pi - \cos \pi + \cos 2\pi \\ &= 1 + 1 + 1 + 1 = 4 \]
+<p>だから、\(a\) の分と \(b\) の分を別々に計算して足すだけでは、角度の足し算は作れません。両方が一緒に入る計算が要ります。</p>
+<h3>8-4. そのかけ算は、<wbr>5章の<wbr>式の<wbr>どこで<wbr>作れるか</h3>
+<p>作れる所は、2つあります。</p>
+<p><b>1つ目は Attention。</b>\(z = \alpha_0 v_0 + \alpha_1 v_1 + \alpha_2 v_2\) の \(\alpha_0\) は、softmax の分母に \(a\) と \(b\) の両方が入るので、\(b\) でも変わります。\(v_0\) は \(a\) で決まります。だから \(\alpha_0 v_0\) は、\(b\) で変わる数と \(a\) で決まる数のかけ算です。</p>
+<p><b>2つ目は MLP の ReLU。</b>\(\ReLU(u) = \max(0, u)\) です。いちばん簡単な場合で確かめます。\(u\) と \(v\) が、どちらも1か \(-1\) だとすると、次の式が成り立ちます。</p>
+\[ \ReLU(u + v) = \frac{1 + u + v + uv}{2} \]
+<div class="scroll" tabindex="0" role="region" aria-label="ReLUからかけ算が出てくる表"><table><tr><th>\(u\)</th><th>\(v\)</th><th>\(\ReLU(u + v)\)</th><th>\((1 + u + v + uv) / 2\)</th></tr>{{relurows}}</table></div>
+<p style="margin-top:1.1em">右辺に、かけ算 \(uv\) が出てきました。足してから折り曲げるだけで、かけ算の成分ができるのです。折れ曲がりが無ければ、\(u + v\) はただの足し算のままで、\(uv\) は出てきません。\(u\) や \(v\) が1と \(-1\) 以外の値も取るときは、折れ曲がる場所の違う ReLU をたくさん足し合わせて、かけ算に近い形を作れます。トケイには、それが512個あります。</p>
+<h3>8-5. 答えは、<wbr>波が<wbr>そろう所に<wbr>なる</h3>
+<p>\(\cos \omega (a + b)\) と \(\sin \omega (a + b)\) ができれば、答えを選ぶ計算は、もう1度加法定理を使って書けます。候補 \(c\) ごとに、次の数を作ります。</p>
+\[ \cos \omega (a + b - c) &= \cos \omega (a + b) \cos \omega c \\ & \quad + \sin \omega (a + b) \sin \omega c \]
+<p>\(\cos \omega c\) と \(\sin \omega c\) は、候補 \(c\) だけで決まる数です。だから、行列 \(U\) の \(c\) 列目に入れておけば、\(y = r' U\) という1回のかけ算で計算できます。ここには、新しい折れ曲がりは要りません。</p>
+<p>\(\cos\) は1より大きくならず、1になるのは、中の角度がちょうど何周かしたときだけです。\(\omega (a + b - c) = 2\pi k (a + b - c) / 113\) なので、1になるのは \(k (a + b - c)\) が113で割り切れるときです。113は素数で、\(k\) は113より小さいので、割り切れるには \(a + b - c\) が113で割り切れるしかありません。それはつまり、次のことです。</p>
+\[ c = (a + b) \mod 113 \]
+<p>1章の式に戻りました。\(\cos \omega (a + b - c)\) がいちばん大きくなる候補が、正解です。</p>
+<h4>なぜ、速さの違う波を足すのか</h4>
+<p>波1つでも、いちばん高いのは正解です。ただし、差がとても小さい候補があります。\(k = 4\) のとき、正解の17から28離れた45では、角度の差は \(4 \times 28 / 113 = 112 / 113\) 周。1周まであと約{{one_deg}}度です。\(\cos\) は{{w1}}で、1とほとんど変わりません。</p>
+<p>ところが \(k = 13\) の波では、同じ45の \(\cos\) は{{c13}}しかありません。そこで、速さの違う波を足します。\(k\) ごとの角度を \(\omega_k = 2\pi k / 113\) と書くと、こうなります。</p>
+\[ y_c \approx \sum_{k} A_k \cos \omega_k (a + b - c) \]
+<p>\(A_k\) は、波ごとの強さで、プラスの数です。正解の \(c\) では、どの波も1になるので、合計は \(\sum_k A_k\)。ほかの候補では、1より小さい波が必ず混ざるので、合計はそれより小さくなります。だから、いちばん大きいのは正解の \(c\) だけです。</p>
+<figure>
+<p class="ft">波を足すと、正解の17だけが高く残る<br>（周波数 4・13・28 から計算した説明用の図）</p>
+<div class="seg" id="wseg" role="group" aria-label="重ねる輪の数"><button type="button" aria-pressed="true">輪1つ</button><button type="button" aria-pressed="false">輪2つ</button><button type="button" aria-pressed="false">輪3つ</button></div>
+<div id="waves"></div>
+<p class="out" id="wout" aria-live="polite"></p>
+<figcaption>\(a + b = 130\) のときの \(\cos \omega_k (130 - c)\) です。\(A_k\) は全部同じとし、足したあと波の数で割りました。トケイの出力を測った物ではありません。</figcaption>
+</figure>
+<p>2番目に高い候補は、波1つで{{w1}}、2つで{{w2}}、3つで{{w3}}。正解の1との差が開いていきます。山と山がそろう所で強くなり、山と谷が重なる所で弱くなる。これは物理の<b>干渉</b>と同じです。</p>
+<h3>8-6. トケイの<wbr>中の<wbr>輪を<wbr>測る</h3>
+<p>ここまでは、「こうすれば解ける」という式の話でした。トケイの埋め込み \(E\) に、本当に輪があるのかを測ります。</p>
+<p>もし \(E\) の中に \(k\) 周の輪があるなら、128個の数のそれぞれが、\(n\) を0から{{last}}まで動かしたとき、\(\cos \omega_k n\) と \(\sin \omega_k n\) を足した形で変わるはずです。\(j\) 番目の数について書くと、こうです。</p>
+\[ E[n]_j = C_j \cos \omega_k n + S_j \sin \omega_k n + \text{残り} \]
+<p>\(C\) と \(S\) は、どちらも128個の数の並びです。\(C\) の向きと \(S\) の向きが作る平らな面に \(E[n]\) を写すと、1つの数字が、横と縦の2つの数、つまり1点になります。</p>
+<figure>
+<p class="ft">数字1つが、輪の上の1点になるまで</p>
+<ol class="flow">
+<li><b>数字「100」</b><small>トケイにとっては、ただの記号</small></li>
+<li><b>\(E[100]\)：128個の数</b><div class="cells" id="cells2" aria-hidden="true"></div><small>5章で見た行と同じ物</small></li>
+<li><b>\(k = 4\) の面に写す：横と縦の2個の数</b><small id="xy"></small></li>
+<li><b>0から{{last}}まで全部写すと、輪が見える</b><div style="max-width:280px;margin:0 auto"><canvas id="r1" role="img" aria-label="学習を終えたトケイの輪1。0から112までの点が輪に並び、0、17、30、100の場所に印がある"></canvas></div><small>学習を終えたトケイの実測。0から30への回転と、100から17への回転は、ほぼ同じ大きさ</small></li>
+</ol>
+</figure>
+<p>橙の4つの点を見てください。0から30までは、輪の上で約{{turn_a}}度の回転です。100から同じ向きに約{{turn_b}}度回ると、17に着きます。どちらも実際の点から測った角度です。式のとおりなら、どちらも \(4 \times 30 \times 360 / 113 - 360\) で、約{{turn_t}}度です。</p>
+<p>輪は3つあり、\(k\) は 4、13、28 でした。どの輪でも、点は式どおりの角度に並んでいて、ずれは平均で約{{off}}度です。この輪は、学習を始める前にはありません。「再生」を押すと、でたらめな点が輪になっていく様子が見られます。</p>
+<figure>
+<p class="ft">3つの面に写した、埋め込み E（実測）</p>
+<p class="now" id="now" aria-live="off"></p>
+<div class="rings" id="rings"></div>
+<div class="ctl"><button type="button" class="main" id="play">再生</button><input type="range" id="t" min="0" step="1" value="0" aria-label="学習した回数"></div>
+<figcaption>点が数字、線はその輪で隣り合う数字を結んだもの。「4回転」は \(k = 4\) のこと。写す面は、学習を終えたトケイで決め、全部の時点で同じ面に写しています。</figcaption>
+</figure>
+<h3>8-7. 測ったことと、<wbr>まだ<wbr>確かめて<wbr>いないこと</h3>
+<p>この章には、性質の違う話が混ざっています。分けておきます。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="測ったことと確かめていないこと"><table>
+<tr><th>話</th><th>どこから来たか</th></tr>
+<tr><td>埋め込み \(E\) の中に、輪が3つある</td><td><b>この実験で測った</b></td></tr>
+<tr><td>輪を抜くと解けなくなる</td><td><b>この実験で測った</b>（9章）</td></tr>
+<tr><td>加法定理と、\(c\) で最大になること</td><td><b>数学</b>。計算で確かめられる</td></tr>
+<tr><td>Attention と MLP がかけ算を作り、出力 \(y_c\) で波が強め合う</td><td><b>先行研究の説明</b>。ナンダらが、自分たちのAIを調べて示した</td></tr>
+<tr><td>トケイの出力側も、その通りに動いている</td><td><b>直接は確かめていない</b></td></tr>
+</table></div>
+<p style="margin-top:1.1em">先行研究は<a href="https://arxiv.org/abs/2301.05217">ナンダらの論文（2023年）</a>です。トケイは、5章の式の形も、行列の大きさも、見せる割合も、この論文の主な実験と同じなので、同じように動いている見込みはあります。それでも、トケイの出力側で確かめるまでは「見込み」です。</p>
+
+<h2 id="c9h">9. 本当に、<wbr>それを<wbr>使って<wbr>いるのか</h2>
+<p>輪は見つかりました。でも、トケイはその輪を、答えを出すのに使っているのでしょうか。たまたまそこにあるだけかもしれません。</p>
+<p>夏には、アイスがよく売れ、水の事故も増えます。2つは一緒に増えますが、アイスが事故を起こすわけではありません。一緒に起きること（相関）と、片方がもう片方を起こすこと（因果）は別です。</p>
+<p>見分けるには、手を加えます。部品を1つ外して機械が止まれば、その部品は要ると分かります。そこで、学習を終えたトケイの埋め込み \(E\) から3つの輪だけを抜いて、初めて見る問題を解き直させました。逆に、輪だけを残して、ほかを全部消すこともしました。</p>
+<p>抜き方も式で書けます。0から{{last}}までの113個の数 \(\cos \omega_k n\) を縦に並べ、長さが1になるように割った物を \(u_k\) とします。\(\sin \omega_k n\) から同じように作った物を \(w_k\) とします。\(E\) の数字の部分（113行128列）のうち、輪の成分は次の行列です。\(\top\) は、縦の並びを横に寝かせる印です。</p>
+\[ E_{\text{輪}} = \sum_{k = 4, 13, 28} (u_k u_k^{\top} + w_k w_k^{\top}) E \]
+<p>輪を抜いた物は \(E - E_{\text{輪}}\)、輪だけ残した物は、全部の数字の平均に \(E_{\text{輪}}\) を足した物です。\(E\) のほかのつまみは、1つも変えません。</p>
+<figure>
+<p class="ft">輪を抜いた時と、輪だけ残した時</p>
+<div class="cut" id="cut"></div>
+<figcaption>小さい輪の図は、手を加えたあとの埋め込みを3つの面に写した実測。棒は、初めて見る問題の正解率。</figcaption>
+</figure>
+<p>輪を抜くと、{{keep}}から{{cut}}に落ちました。当てずっぽう（{{chance}}）と同じです。輪だけを残すと、{{keep}}のままでした。トケイが答えを出すのに、輪は必要で、埋め込みの中身としては輪だけで足ります。</p>
+<p>「何かを消せば、何でも壊れるのでは」という疑いもあります。そこで、輪とは別の波を、くじ引きで3つ選んで抜きました。10通り試した平均は{{cut_rnd}}で、落ちませんでした。ただ、これは公平な比べ方ではありません。輪は、次の章で測る割合で、埋め込みの{{she}}を占めていて、別の波はずっと小さいからです。確かな証拠になるのは、残りを全部捨てても輪だけで解けた、という結果のほうです。</p>
+<p>輪の数も減らしてみました。同じトケイで、1つだけ残すと正解率は{{one}}、2つ残すと{{two}}です。3つそろって、初めて{{keep}}になります。トケイは、3つの輪を合わせて使っていました。</p>
+<p>もう1体、2番目に早く解けたトケイでも同じことをしました。こちらの輪は{{ks1}}回転で、速さが違います。それでも結果は同じ向きで、輪を抜くと{{cut1}}、輪だけ残すと{{keep1}}でした。</p>
+<p>この実験で言えるのは、「学習を終えたトケイは、輪を使って答えている」までです。「輪ができたから、あのとき急に解けた」とまでは言えません。途中のトケイから輪を抜く実験は、していないからです。</p>
+
+<h2 id="c10h">10. 急に<wbr>解けたのか、<wbr>少しずつ<wbr>だったのか</h2>
+<p>7章のグラフでは、5,000回を過ぎてから急に解けたように見えました。トケイの中でも、そのとき急に何かが起きたのでしょうか。</p>
+<p>点数は外から見た結果です。中を見るために、埋め込みのうち、3つの輪が占める割合を、学習の途中でも測りました。行列の中の数を全部2乗して足した値を \(|E|^2\) と書き、全部の数字の平均の行を \(\bar{E}\) と書くと、割合はこうです。</p>
+\[ \text{輪の割合} = \frac{|E_{\text{輪}}|^2}{|E - \bar{E}|^2} \]
+<p>上が点数、下が輪の割合です。横の回数はそろえてあります。</p>
+<figure>
+<p class="ft">点数が跳ねる前から、輪は育っていた</p>
+<p class="now"><i class="sq" style="display:inline-block;background:var(--s2)"></i> 外から見た点数：初めて見る問題の正解率</p>
+<div class="plot" id="u1" tabindex="0" role="img" aria-label="初めて見る問題の正解率。4000回で1割に届かず、6800回で99%"></div>
+<p class="now" style="margin-top:16px"><i class="sq" style="display:inline-block;background:var(--s1)"></i> 中の様子：埋め込みのうち、輪の割合</p>
+<div class="plot" id="u2" tabindex="0" role="img" aria-label="輪の割合。はじめの6%ほどから、4000回で2割ほどまで少しずつ増え、最後は9割を超える"></div>
+</figure>
+<div class="scroll" tabindex="0" role="region" aria-label="正解率と輪の割合"><table><tr><th>学習した回数</th><th>正解率</th><th>輪の割合</th></tr><tr><td>0回</td><td>{{te0}}</td><td>{{sh0}}</td></tr><tr><td>1,000回</td><td>{{te1000}}</td><td>{{sh1000}}</td></tr><tr><td>4,000回</td><td>{{te4000}}</td><td>{{sh4000}}</td></tr><tr><td>{{grok}}回</td><td>{{teg}}</td><td>{{shg}}</td></tr><tr><td>{{run}}回</td><td>{{tee}}</td><td>{{she}}</td></tr></table></div>
+<p style="margin-top:1.1em">4,000回の時点で、点数はまだ{{te4000}}です。けれど輪の割合は、{{sh0}}から{{sh4000}}まで増えていました。外からは急にひらめいたように見えても、中の輪は、点数が跳ねる前から少しずつ育っていました。</p>
+<p>点数が満点に近づいたあとも、変化は続きます。{{grok}}回で{{shg}}だった輪の割合は、{{run}}回には{{she}}になりました。輪以外の物が減り、片づいていきます。</p>
+<p>ナンダらの論文も、自分たちのAIについて、同じ見方をしています。暗記し、仕組みを少しずつ作り、最後に暗記の跡を片づける、という3つの段階です。</p>
+<p>なお、はじめの{{sh0}}は、輪があったという意味ではありません。でたらめな埋め込みでも、\(k = 1\) から56までの56個の波が、同じくらいずつ含まれます。そのうち3つなら \(3 / 56 = {{rand3}}\) で、このくらいになります。また、どの3つの輪を見るかは、学習を終えたトケイを見て決めています。途中の時点で、この3つが育つと言い当てたわけではありません。</p>
+
+<h2 id="c11h">11. 見せる<wbr>量を<wbr>変えると</h2>
+<p>ここまでは、全体の3割を見せたトケイの話でした。見せる量を変えたら、解けるようになる時期は変わるのでしょうか。</p>
+<p>英単語なら、例文をたくさん見たほうが、使い方の決まりに早く気づきそうです。トケイでも確かめるため、見せる割合を6通りにして、3体ずつ、合わせて{{models}}体を比べました。</p>
+<figure>
+<p class="ft">たくさん見せるほど、早く解けた</p>
+<div class="legend"><span><svg width="12" height="12" style="display:inline;width:12px;vertical-align:-1px"><circle cx="6" cy="6" r="5" fill="var(--s1)"/></svg> 99%を超えた回数</span><span><svg width="12" height="12" style="display:inline;width:12px;vertical-align:-1px"><circle cx="6" cy="6" r="4" fill="none" stroke="var(--s2)" stroke-width="2"/></svg> ここで打ち切った（まだ解けない）</span></div>
+<div class="plot" id="c3"></div>
+<figcaption>点1つがAI 1体。上にあるほど、時間がかかっています。縦の目盛りは、1つ上がるごとに倍になります。</figcaption>
+</figure>
+<details><summary>数字の表を見る</summary><div class="scroll" tabindex="0" role="region" aria-label="教える量と分かるまでの回数"><table id="tbl"></table></div></details>
+<p style="margin-top:1.1em">6割見せると{{q60}}、3割だと{{q30}}。見せた問題を全部覚えるのは、どれも200回ほどで済んでいます。変わったのは、暗記してから解けるようになるまでの待ち時間です。</p>
+<p>2割では、{{few_run}}回まで続けても、3体とも99%に届きませんでした。最後の正解率は{{few_lo}}から{{few_hi}}です。もっと続ければ解けるのか、2割では足りないのかは、この実験では分かりません。</p>
+<p>同じ量を見せても、差は出ます。35%では{{q35}}と、3倍以上開きました。違うのは、最初のつまみの値と、どの問題を見せたかだけです。3体ずつなので、細かい数字より、全体の傾きを見てください。</p>
+
+<h2 id="c12h">12. まだ<wbr>分からない<wbr>こと</h2>
+<p>この実験から言えないことを、まとめておきます。</p>
+<ul>
+<li><b>トケイが答えを選ぶ最後の計算。</b>波が強め合って正解が残る、という説明は先行研究のものです。トケイの出力側では、まだ確かめていません。</li>
+<li><b>輪が、急に解けた原因なのか。</b>輪は先に育っていましたが、先に起きたことが原因とは限りません。</li>
+<li><b>忘れる力が、必ず要るのか。</b>切ったAIは解けませんでしたが、続けたのは長くて{{late}}回です。論文には、忘れる力の代わりに別の工夫を使っても、同じ現象が起きた例があります。</li>
+<li><b>いつ解けるかを、前もって当てられるか。</b>輪の割合を途中で見て、跳ねる時期を予告する実験は、していません。</li>
+<li><b>会話するAIも、同じように賢くなるのか。</b>トケイは足し算だけの小さなAIです。ここで見た仕組みが、大きなAIにもあるとは言えません。</li>
+</ul>
+<p>グロッキングも、中に輪ができることも、論文ですでに報告されています。この実験は新しい発見ではなく、自分の手元で一から作り直して、同じことが起きるのを確かめたものです。</p>
+</div>
+
+<h2 id="c13h">13. 誰が、<wbr>何を<wbr>したか</h2>
+<p><b>武者野さん</b>が決めたのは、方向です。小さいAIで、「なぜ賢くなるのか」を見せることを軸にする、と決めました。</p>
+<p><b>Claude</b>（AI）が作ったのは、手を動かす部分です。トケイのコード、学習と測定、実験ページ、そしてこの説明を作りました。</p>
+<p>武者野さんが自分で考えたことや感想は、<a href="index.html">ノートの表紙</a>に本人が書きます。このページには入っていません。</p>
+
+<h2 id="words">言葉の<wbr>一覧</h2>
+<p>このページで使った言い方と、正式な用語の対応です。ほかの記事や論文を読むときに使ってください。</p>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="words"><table class="words">
+<tr><th>このページの言い方</th><th>正式な用語</th><th>ひとこと</th></tr>
+<tr><td>つまみ</td><td>パラメータ、重み（<span lang="en">parameter, weight</span>）</td><td>学習で変わる数 \(\theta_i\)</td></tr>
+<tr><td>誤差 \(L\)</td><td>損失（<span lang="en">loss</span>）</td><td>小さくしたい数</td></tr>
+<tr><td>傾きと反対へ動かす</td><td>勾配降下法（<span lang="en">gradient descent</span>）</td><td>トケイで使ったのは、その改良版のAdamW</td></tr>
+<tr><td>学習した回数</td><td>ステップ（<span lang="en">step</span>）</td><td>トケイでは、見せる問題を全部解いて1回</td></tr>
+<tr><td>見せた問題</td><td>訓練データ（<span lang="en">training data</span>）</td><td>学習に使う</td></tr>
+<tr><td>初めて見る問題、隠した問題</td><td>テストデータ（<span lang="en">test data</span>）</td><td>試験にだけ使う</td></tr>
+<tr><td>暗記</td><td>過学習（<span lang="en">overfitting</span>）</td><td>見せた問題だけできる状態</td></tr>
+<tr><td>初めて見る問題も解ける</td><td>汎化（<span lang="en">generalization</span>）</td><td>見せていない問題にも通じること</td></tr>
+<tr><td>傾き \(g_i\)</td><td>勾配（<span lang="en">gradient</span>）</td><td>つまみを動かしたときの \(L\) の変わり方</td></tr>
+<tr><td>埋め込み \(E\)</td><td>埋め込み（<span lang="en">embedding</span>）</td><td>記号を表す{{D}}個の数</td></tr>
+<tr><td>Attention</td><td>注意機構（<span lang="en">attention</span>）</td><td>ほかの位置のベクトルを、割合で混ぜる計算</td></tr>
+<tr><td>113個の点 \(y\)</td><td>ロジット（<span lang="en">logits</span>）</td><td>softmax にかける前の数</td></tr>
+<tr><td>忘れる力</td><td>重み減衰（<span lang="en">weight decay</span>）</td><td>つまみを毎回0.999倍する。強さは \(\lambda\)</td></tr>
+<tr><td>暗記のあと、遅れて解ける</td><td>グロッキング（<span lang="en">grokking</span>）</td><td>7章のグラフの現象</td></tr>
+<tr><td>時計の足し算</td><td>剰余の足し算（<span lang="en">modular addition</span>）</td><td>{{P}}で割った余りを答える</td></tr>
+</table></div>
+<h2>出典</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2201.02177"><span lang="en">Power et al. (2022), Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets</span></a><br>グロッキングを報告した論文</li>
+<li><a href="https://arxiv.org/abs/2301.05217"><span lang="en">Nanda et al. (2023), Progress measures for grokking via mechanistic interpretability</span></a><br>同じ{{P}}の足し算をするAIの中を調べた論文</li>
+</ul>
+<p class="btns" style="margin-top:32px"><a class="open" href="clock-1.html">実験のページを開く</a></p>
+</main>
+<script>
+const D=/*DATA*/null,NAME='輪';
+/*PARTS*/
+const text=(s,x,y,t,a={})=>el(s,'text',{x,y,'text-anchor':'middle',...a},t),INK='fill:var(--ink);font-size:14px',svg=(box,w,h,a={})=>{box.textContent='';return el(box,'svg',{viewBox:`0 0 ${w} ${h}`,...a})};
+// 2章: つまみ1個の学習
+const T0=1,RATE=.05,loss=w=>(2*w-6)**2,slope=w=>4*(2*w-6);let w=T0,n=0;
+function toy(){const W=300,H=210,s=svg($('#toy'),W,H,{role:'img','aria-label':`w ${w.toFixed(3)}、誤差 ${loss(w).toFixed(3)}`}),X=v=>34+(W-44)*v/6,Y=v=>16+(H-56)*(1-v/36);
+  el(s,'line',{x1:X(0),x2:X(6),y1:Y(0),y2:Y(0),stroke:'var(--ctl)'});for(const v of[0,1,2,3,4,5,6])text(s,X(v),Y(0)+18,v,{style:INK});text(s,X(6),H-4,'つまみ w',{style:INK,'text-anchor':'end'});
+  for(const v of[0,16,36])text(s,28,Y(v)+5,v,{style:INK,'text-anchor':'end'});text(s,40,14,'誤差 L',{style:INK,'text-anchor':'start'});
+  const p=[];for(let v=0;v<=6.001;v+=.1)p.push(X(v)+','+Y(loss(v)));el(s,'polyline',{points:p.join(' '),fill:'none',stroke:'var(--ctl)','stroke-width':2});
+  const d=.55,m=slope(w);el(s,'line',{x1:X(w-d),y1:Y(loss(w)-m*d),x2:X(w+d),y2:Y(loss(w)+m*d),stroke:'var(--s1)','stroke-width':3});el(s,'circle',{cx:X(w),cy:Y(loss(w)),r:6,fill:'var(--s2)'});
+  text(s,X(3),Y(20),`傾き ${m.toFixed(3).replace('-','−')}`,{style:INK});
+  const done=loss(w)<1e-4;$('#toyout').textContent=`${n}回目　w ＝ ${w.toFixed(3)}、答え ＝ ${(2*w).toFixed(3)}、誤差 ＝ ${loss(w).toFixed(3)}`+(done?'。ほとんど0になりました。':'');$('#toygo').disabled=done}
+$('#toygo').onclick=()=>{w-=RATE*slope(w);n++;toy()};$('#toyreset').onclick=()=>{w=T0;n=0;toy()};
+// 3章・8章: 時計の文字盤。a から b 進める
+function dial(box,N,a,b){const s=svg(box,280,280,{role:'img','aria-label':`1周${N}の時計。${a}から${b}進むと${(a+b)%N}`}),P=(v,r)=>{const t=v/N*2*Math.PI;return[140+r*Math.sin(t),140-r*Math.cos(t)]};
+  const ln=(v,r0,r1,o)=>{const[p,q]=[P(v,r0),P(v,r1)];return el(s,'line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],...o})};
+  el(s,'circle',{cx:140,cy:140,r:112,fill:'none',stroke:'var(--ctl)'});
+  for(let i=0;i<N;i++){const big=N<20||i%20===0&&i<N;ln(i,big?102:107,112,{stroke:'var(--ctl)'});if(big){const p=P(i,128);text(s,p[0],p[1]+5,i,{style:INK})}}
+  ln(a,0,92,{stroke:'var(--s1)','stroke-width':4,'stroke-linecap':'round'});
+  if(b){const p=P(a,64),q=P(a+b,64);el(s,'path',{d:`M${p}A64 64 0 ${b/N>.5?1:0} 1 ${q}`,fill:'none',stroke:'var(--s2)','stroke-width':4});el(s,'circle',{cx:q[0],cy:q[1],r:6,fill:'var(--s2)'})}
+  ln(a+b,0,92,{stroke:'var(--ink)','stroke-width':b?4:2,'stroke-linecap':'round'});const e=P(a+b,92);el(s,'circle',{cx:e[0],cy:e[1],r:6,fill:'var(--ink)'})}
+dial($('#d12'),12,10,5);dial($('#d113s'),D.P,100,30);
+function stepper(ids,draw){const q=ids.map(i=>$('#'+i));const go=()=>{for(const e of q){e.previousElementSibling.disabled=+e.value<=+e.min;e.nextElementSibling.disabled=+e.value>=+e.max}draw(...q.map(e=>+e.value))};
+  for(const e of q){e.oninput=go;e.previousElementSibling.onclick=()=>{e.value=+e.value-1;go()};e.nextElementSibling.onclick=()=>{e.value=+e.value+1;go()}}go()}
+stepper(['a113','b113'],(a,b)=>{dial($('#d113'),D.P,a,b);const t=a+b;$('#a113').setAttribute('aria-valuetext',a+'時');$('#b113').setAttribute('aria-valuetext',b+'時間');
+  $('#o113').textContent=`${a}時の${b}時間後　${a} ＋ ${b} ＝ ${t}。`+(t>=D.P?`${D.P}まで来ると0に戻るので、${D.P} を引いて `:'1周していないので、そのまま ')+`${t%D.P}時`});
+stepper(['aA','bA'],(a,b)=>{dial($('#dA'),12,a,b);const t=a+b;$('#aA').setAttribute('aria-valuetext',a+'時');$('#bA').setAttribute('aria-valuetext',b+'時間');
+  $('#oA').textContent=`${a}時は${a*30}度。${b}時間は${b*30}度。足すと${t*30}度。`+(t>=12?`1周して、${t*30-360}度の向き＝${t-12}時`:`1周せず、そのまま${t}時`)});
+// 4章: マス目
+const bits=Uint8Array.from(atob(D.seen),x=>x.charCodeAt(0)),seen=(a,b)=>{const i=a*D.P+b;return bits[i>>3]>>(7-i%8)&1};
+let ga=100,gb=30;const sheet=document.createElement('canvas'),v=k=>getComputedStyle(document.documentElement).getPropertyValue(k),z=4;
+function paint(){sheet.width=sheet.height=D.P*z;const g=sheet.getContext('2d'),on=v('--s1'),off=v('--line');for(let a=0;a<D.P;a++)for(let b=0;b<D.P;b++){g.fillStyle=seen(a,b)?on:off;g.fillRect(a*z,b*z,z-1,z-1)}}
+function grid(){const c=$('#grid'),g=c.getContext('2d');if(c.width!==D.P*z)c.width=c.height=D.P*z;g.clearRect(0,0,c.width,c.width);g.drawImage(sheet,0,0);
+  g.strokeStyle=v('--s2');g.lineWidth=4;g.strokeRect(ga*z-6,gb*z-6,15,15);$('#gridout').textContent=`${ga}時の${gb}時間後：${seen(ga,gb)?'見せた問題':'隠した問題'}`}
+{const lim=v=>Math.max(0,Math.min(D.P-1,v)),c=$('#grid');c.onpointerdown=c.onpointermove=e=>{const r=c.getBoundingClientRect();ga=lim(Math.floor((e.clientX-r.left)/r.width*D.P));gb=lim(Math.floor((e.clientY-r.top)/r.height*D.P));grid()};
+c.onkeydown=e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(d){e.preventDefault();ga=lim(ga+d[0]);gb=lim(gb+d[1]);grid()}}}
+// 5章: 置き場所の128個の数と、113個の点数
+for(const id of['cells','cells2']){const m=Math.max(...D.e100.map(Math.abs));for(const v of D.e100){const i=document.createElement('i');i.style.cssText=`background:var(--${v>0?'s1':'s2'});opacity:${(.12+.88*Math.abs(v)/m).toFixed(2)}`;$('#'+id).append(i)}}
+function score(){const W=280,s=svg($('#score'),W,118,{role:'img','aria-label':'113個の候補の点数。17がいちばん高い'}),lo=Math.min(...D.score),hi=Math.max(...D.score),best=D.score.indexOf(hi);
+  D.score.forEach((v,i)=>{const h=2+68*(v-lo)/(hi-lo);el(s,'rect',{x:6+i*2.38,y:92-h,width:1.6,height:h,fill:i===best?'var(--s2)':'var(--s1)'})});
+  text(s,6+best*2.38,16,`c = ${best} がいちばん高い`,{style:INK,'text-anchor':'start'});text(s,6,112,'c = 0',{style:INK,'text-anchor':'start'});text(s,W-4,112,'c = '+(D.P-1),{style:INK,'text-anchor':'end'})}
+score();
+// 6章: 暗記と仕組みの考え方の図
+{const box=(s,x,y,w,h,t,o={})=>{el(s,'rect',{x,y,width:w,height:h,rx:6,fill:'var(--card)',stroke:'var(--ctl)',...o});text(s,x+w/2,y+h/2+5,t,{style:INK})},ln=(s,x1,y1,x2,y2)=>el(s,'line',{x1,y1,x2,y2,stroke:'var(--ctl)','stroke-width':1.5}),
+q=[['3と5','8'],['60と60','7'],['100と30','17'],['112と1','0']],hd=(s,t,u)=>{text(s,140,18,t,{style:INK+';font-weight:700'});text(s,140,212,u,{style:INK})};
+const a=svg($('#figA'),280,220,{role:'img','aria-label':'暗記は、問題ごとに別の用意をする'}),b=svg($('#figB'),280,220,{role:'img','aria-label':'仕組みは、1つの用意を全部の問題で使う'});
+hd(a,'暗記','問題が増えるほど、用意も増える');hd(b,'仕組み','1つの用意を、全部の問題で使う');
+q.forEach(([x,z],i)=>{const y=32+i*42;ln(a,80,y+15,230,y+15);box(a,4,y,76,30,x);box(a,102,y,92,30,`用意${i+1}`,{stroke:'var(--s1)','stroke-width':2});box(a,232,y,44,30,z);
+  ln(b,80,y+15,102,110);ln(b,194,110,232,y+15);box(b,4,y,76,30,x);box(b,232,y,44,30,z)});box(b,102,80,92,60,'用意1つ',{stroke:'var(--s1)','stroke-width':2})}
+// 8章: 輪の上の3点と、重ね合わせ
+const ex=[0,30,100,17];let nw=1;
+function waves(){const box=$('#waves'),W=Math.max(box.clientWidth,200),K=D.ks,rh=58,top=22,H=top+3*rh+190,s=svg(box,W,H,{height:H,role:'img','aria-label':`輪${nw}つぶんの波を重ねた図。正解の17がいちばん高い`}),X=v=>4+(W-8)*v/(D.P-1),
+  f=(k,x)=>Math.cos(2*Math.PI*k*(x-17)/D.P),sum=x=>K.slice(0,nw).reduce((t,k)=>t+f(k,x),0)/nw;
+  el(s,'line',{x1:X(17),x2:X(17),y1:18,y2:top+3*rh+8,stroke:'var(--s2)','stroke-width':2,'stroke-dasharray':'4 3'});text(s,X(17),14,'正解 17',{style:INK});
+  K.forEach((k,i)=>{const y=top+i*rh+38,on=i<nw,p=[];for(let x=0;x<=D.P-1;x+=.25)p.push(X(x)+','+(y-15*f(k,x)));el(s,'polyline',{points:p.join(' '),fill:'none',stroke:on?'var(--s1)':'var(--line)','stroke-width':1.5});
+    text(s,W-4,y-21,`輪${i+1}（${k}回転）`+(on?'':' まだ重ねない'),{style:INK,'text-anchor':'end'})});
+  let b=-1;for(let x=0;x<D.P;x++)if(x!==17&&(b<0||sum(x)>sum(b)+1e-9))b=x;
+  const y0=top+3*rh+106,h=64;text(s,W-4,y0-h-14,(nw>1?`${nw}つを重ねた点`:'輪1だけの点')+`　正解 1、2番目 ${sum(b).toFixed(3)}`,{style:INK+';font-weight:700','text-anchor':'end'});el(s,'line',{x1:4,x2:W-4,y1:y0,y2:y0,stroke:'var(--ctl)'});
+  for(let x=0;x<D.P;x++){const v=sum(x);el(s,'rect',{x:X(x)-Math.min(2,W/300),y:v>0?y0-h*v:y0,width:Math.min(4,W/150),height:Math.max(.5,h*Math.abs(v)),fill:x===17?'var(--s2)':'var(--s1)'})}
+  text(s,4,H-4,'候補 0時',{style:INK,'text-anchor':'start'});text(s,W-4,H-4,D.P-1+'時',{style:INK,'text-anchor':'end'});
+  $('#wout').textContent=`正解の17は1点。2番目に高い候補は${sum(b).toFixed(3)}点（${b}時など）。`+['ほとんど差がなく、紛らわしい候補がいくつもあります。','紛らわしい山が減りました。','正解だけが、はっきり高く残りました。'][nw-1]}
+document.querySelectorAll('#wseg button').forEach((b,i,all)=>b.onclick=()=>{nw=i+1;all.forEach(x=>x.setAttribute('aria-pressed',x===b));waves()});
+{const q=D.frames[D.frames.length-1][0][100];$('#xy').textContent=`「100」は、横 ${q[0].toFixed(2)}、縦 ${q[1].toFixed(2)}`.replaceAll('-','−')}
+// 9章
+const cuts=[['そのまま',D.cut.whole,0],['輪だけ残して、ほかを全部消す',D.cut.only_ring,1],['輪を抜く（点が真ん中に集まり、輪が消える）',D.cut.no_ring,2],['輪とは別の波を、3つ抜く（10通りの平均）',D.cut.no_random]].map(([t,v,e])=>{
+  const d=document.createElement('div'),p=document.createElement('p');p.textContent=t;d.append(p);$('#cut').append(d);let cs=[];
+  if(e!=null){const r=document.createElement('div');r.className='r';cs=D.ks.map((k,i)=>{const c=document.createElement('canvas');c.setAttribute('role','img');c.setAttribute('aria-label',`${t}：輪${i+1}の向き`);r.append(c);return c});d.append(r)}
+  const h=document.createElement('div');h.className='hb';h.style.gridTemplateColumns='1fr 3em';h.innerHTML=`<i class="${e===2?'o':''}" style="width:${v*100}%"></i><span>${pct(v)}</span>`;d.append(h);return[cs,e]});
+// 描き直し
+const xs=C.step;
+function wide(){document.querySelectorAll('.eq').forEach(e=>{const o=e.scrollWidth>e.clientWidth+1;if(o){e.tabIndex=0;e.setAttribute('role','region');e.setAttribute('aria-label','式')}else for(const a of['tabindex','role','aria-label'])e.removeAttribute(a)})}
+function drawAll(){wide();paint();grid();
+  lines($('#cn'),xs,[{n:'忘れる力あり',c:'var(--s1)',y:D.norm},{n:'忘れる力なし',c:'var(--s3)',y:D.norm0}],{max:80,tags:[{x:6000,y:67,t:'忘れる力なし'},{x:3400,y:42,t:'忘れる力あり'}]});
+  lines($('#c1'),xs,[{n:'見せた問題',c:'var(--s1)',y:C.train},{n:'初めて見る問題',c:'var(--s2)',y:C.test},{n:'忘れる力なし',c:'var(--s3)',y:C.nowd}],
+    {zones:[{a:0,b:200,t:'①暗記'},{a:200,b:5000,t:'②長い停滞'},{a:5000,b:D.grok,t:'③急に解ける'},{a:D.grok,b:10000,t:'④満点のまま'}],tags:[{x:2500,y:.92,t:'見せた問題'},{x:2500,y:.16,t:'初めて見る問題'},{x:8600,y:.07,t:'忘れる力なし'}]});
+  if($('#answer').hidden)return;
+  ring($('#r1'),D.frames[D.frames.length-1][0],0,ex);rings();waves();cuts.forEach(([cs,e])=>cs.forEach((c,i)=>ring(c,D.cutE[e][i],i)));
+  const marks=[{x:4000,t:'4,000回'},{x:D.grok,t:num(D.grok)+'回で99%'}];lines($('#u1'),xs,[{n:'正解率',c:'var(--s2)',y:C.test}],{marks});lines($('#u2'),xs,[{n:'輪の割合',c:'var(--s1)',y:C.share}],{marks});sweep()}
+// 答えの門
+const KEY='mini-llm-how-open';
+function reveal(){$('#answer').hidden=false;$('#open').hidden=true;$('#gatenote').textContent='答えは、この下に開いてあります。';drawAll()}
+$('#open').onclick=()=>{reveal();try{localStorage.setItem(KEY,1)}catch{}$('#ans1').focus({preventScroll:true});$('#ans1').scrollIntoView({block:'center'})};
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(t.closest('[hidden]')){e.preventDefault();$('#c8h').scrollIntoView();$('#gatenote').textContent='その章は、8章の答えの続きにあります。先に、上のどちらかを選んでください。';$('#open').focus({preventScroll:true})}}));
+toy();let was=null;try{was=localStorage.getItem(KEY)}catch{}if(was)reveal();else drawAll();if(was&&location.hash)$(location.hash)?.scrollIntoView();
+</script>
+</body>
+</html>

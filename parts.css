@@ -1,0 +1,35 @@
+:root{color-scheme:light;--bg:#f7f8f9;--card:#fff;--ink:#1d1f22;--sub:#50555c;--line:#d9dde2;--ctl:#757c86;--s1:#257de0;--s2:#f47230;--s3:#00b894;--btn:#165299;--onbtn:#fff}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#121315;--card:#191919;--ink:#e6e6e6;--sub:#b3b8bf;--line:#34383e;--ctl:#8a919b;--s1:#338ced;--s2:#e76624;--s3:#00a888;--btn:#8cc0f7;--onbtn:#10151b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.8 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","YuGothic",Meiryo,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:8px 16px;font-size:.875rem;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{max-width:720px;margin:0 auto;padding:24px 16px 80px}
+h1,h2{line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+@supports (word-break:auto-phrase){main :is(h1,h2){word-break:auto-phrase;text-wrap:balance}}
+h1{font-size:1.75rem;margin:16px 0 16px}
+h2{font-size:1.375rem;margin:64px 0 12px;scroll-margin-top:56px}
+p{max-width:40em;margin:0 0 1.1em;text-wrap:pretty}
+figure{margin:20px 0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+figcaption{font-size:.875rem;line-height:1.6;color:var(--sub);margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.875rem;line-height:1.5;margin-bottom:8px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.plot{position:relative}
+svg{display:block;width:100%}
+svg text{font-size:12px;fill:var(--sub)}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--ctl);border-radius:6px;padding:6px 10px;font-size:.875rem;line-height:1.5;white-space:nowrap;display:none}
+.rings{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-width:480px;margin:0 auto}.rings div:first-child{grid-column:1/-1}
+.rings div{min-width:0;text-align:center;font-size:.875rem;line-height:1.4;color:var(--sub)}
+canvas{width:100%;aspect-ratio:1;display:block}
+.ctl{display:flex;gap:12px;align-items:center;margin-top:12px}
+input[type=range]{flex:1;min-width:0;height:44px;accent-color:var(--btn)}
+button{font:inherit;line-height:1.4;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--ctl);background:var(--card);color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);border-color:var(--btn);color:var(--onbtn);font-weight:700}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+.choices{display:grid;gap:8px;margin:16px 0}.choices button{text-align:left}
+.choices button[aria-pressed=true]{border:2px solid var(--btn);font-weight:700}
+.now{font-size:1rem;line-height:1.6;margin:0 0 8px;font-variant-numeric:tabular-nums}
+textarea{font:inherit;width:100%;min-height:72px;border:1px solid var(--ctl);border-radius:8px;padding:8px;background:var(--card);color:var(--ink)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:.875rem;line-height:1.5;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:6px 12px 6px 0;text-align:left}
+a{color:var(--btn)}
+.quote{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:12px 16px}
