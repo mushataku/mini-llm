@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>トケイ（仮）は何をしているのか｜最初からの説明</title>
+<style>
+/*CSS*/
+h3{font-size:1.125rem;line-height:1.4;margin:40px 0 8px;word-break:keep-all;overflow-wrap:anywhere}
+main ol,main ul{max-width:40em;margin:0 0 1.1em;padding-left:1.5em}main li{margin:0 0 .5em}
+.ft{font-size:1rem;font-weight:700;line-height:1.5;margin:0 0 12px}
+.out{font-size:1rem;line-height:1.6;margin:12px 0 0;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}.two>div{min-width:0}
+.dial{max-width:300px;margin:0 auto}
+.step{display:grid;grid-template-columns:44px 1fr 44px;gap:0 8px;align-items:center;margin-top:12px}.step label{grid-column:1/-1;line-height:1.5}
+.step button,.seg button{padding:8px}.step input{width:100%}
+button:disabled{color:var(--sub);cursor:default;border-style:dashed}button.main:disabled{background:var(--card);color:var(--sub);border-color:var(--ctl)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.seg button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--onbtn);font-weight:700}
+.hb{display:grid;grid-template-columns:7.5em 1fr 3em;gap:0 8px;align-items:center;font-size:.875rem;line-height:1.6;font-variant-numeric:tabular-nums}
+.hb i{display:block;height:14px;border-radius:0 4px 4px 0;min-width:2px;background:var(--s1)}.hb i.o{background:var(--s2)}
+.cells{display:grid;grid-template-columns:repeat(32,1fr);gap:1px;margin:8px 0 4px}.cells i{aspect-ratio:1;display:block}
+.sq{width:12px;height:12px;border-radius:2px}.legend i.sq{height:12px;width:12px}
+#grid{max-width:452px;margin:0 auto;aspect-ratio:1;image-rendering:pixelated;touch-action:pan-y;cursor:crosshair}
+td,th{vertical-align:top}
+math{font-size:1.08em}.eq{overflow-x:auto;overflow-y:hidden;max-width:40em;margin:0 0 1.1em;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.eq math{display:block math;width:max-content;min-width:100%;margin:0}.eq mtd{padding:.25em 0;text-align:left}.eq mtd:first-child{text-align:right}.eq .mat mtd{padding:.1em .4em;text-align:center}
+:is(.eq,.calc,.pair)[tabindex]::after{content:"→ 横に動かせます";display:block;position:sticky;left:0;width:max-content;font-size:.875rem;line-height:1.6;color:var(--sub);margin-top:4px}
+.eq:focus-visible,.scroll:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+td{font-variant-numeric:tabular-nums}.words :is(td,th):first-child{min-width:8em}
+a.open{display:inline-block;min-height:44px;padding:10px 16px;line-height:1.4;border-radius:8px;background:var(--btn);color:var(--onbtn);font-weight:700;text-decoration:none}
+a:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+h3{margin:56px 0 12px;scroll-margin-top:56px}h3 .no{display:inline-block;font-size:.875rem;border:1px solid var(--ctl);border-radius:4px;padding:0 8px;margin-right:4px;vertical-align:2px}
+.lab{display:block;font-size:.875rem;line-height:1.5;font-weight:700;color:var(--sub);margin:0 0 2px}
+.tatoe,.tokei{padding-left:16px;border-left:1px solid var(--ctl)}
+.owari,.gain{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.kind{font-size:.875rem;line-height:1.5;margin:12px 0 0;color:var(--sub);font-weight:700}
+.calc,.pair{max-width:40em;margin:0 0 1.4em;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);overflow-x:auto}
+.lhs{margin:4px 0 0;line-height:1.6}
+.ln{display:grid;grid-template-columns:1.4em minmax(max-content,1fr);gap:0 4px;padding:6px 0;line-height:1.5}.ln .why{grid-column:2;font-size:.875rem;color:var(--sub);width:0;min-width:100%}
+@media (min-width:640px){.ln{grid-template-columns:1.4em max-content minmax(9em,1fr);gap:0 24px;align-items:baseline}.ln .ex{margin-left:-20px}.ln .why{grid-column:3;width:auto;text-align:right}}
+.pg{display:grid;line-height:1.5;align-items:center}.pg .nu,.pg .le{text-align:center;padding:4px 2px;white-space:nowrap}.pg .le{padding-top:0}.pg .nu math{color:var(--ink)}
+.pg :is(.up,.ul,.dn,.dl){font-size:.875rem;align-self:stretch}.pg :is(.up,.dn) math{margin-right:.4em}
+.pg :is(.up,.ul){justify-self:end;border-right:1px solid var(--ctl)}.pg :is(.dn,.dl){justify-self:start;border-left:1px solid var(--ctl)}
+.pg .up{text-align:right;padding:0 8px 8px 0}.pg .dn{padding:8px 0 0 8px}
+.map{margin:0 0 20px;font-size:.875rem;line-height:1.5}.map p{display:flex;flex-wrap:wrap;gap:0 16px;margin:0 0 4px;color:var(--sub)}.map b{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.map ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;max-width:none}.map li{margin:0}.map a{display:block;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);text-decoration:none}
+.map li[aria-current] a{background:var(--btn);border-color:var(--btn);color:var(--onbtn);font-weight:700}
+summary{padding:10px 0;cursor:pointer;line-height:1.6}summary:focus-visible{outline:3px solid var(--s1);outline-offset:2px}.more{max-width:40em;margin:0 0 1.4em;border-bottom:1px solid var(--line)}
+.memos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:.875rem;line-height:1.6}.memos div{border:1px solid var(--ctl);border-radius:6px;padding:8px 2px;min-width:0}.memos b{display:block;font-size:1rem}
+.loop{list-style:none;margin:0;padding:0;max-width:none}.loop li{margin:0;border:1px solid var(--ctl);border-radius:8px;padding:10px 12px;line-height:1.5}.loop li+li{margin-top:28px;position:relative}.loop li+li::before{content:"↓";position:absolute;top:-28px;left:0;right:0;text-align:center;line-height:28px}.loop small{display:block;font-size:.875rem;color:var(--sub)}.back{margin:8px 0 0;text-align:center;line-height:1.6}
+.cut{display:grid;gap:20px}.cut .r{display:grid;grid-template-columns:repeat(3,64px);gap:4px;margin:4px 0}.cut p{margin:0;line-height:1.5}
+@media (max-width:420px){.pair{padding-left:8px;padding-right:8px}.pg .nu,.pg .le{padding-left:1px;padding-right:1px}}
+@media (max-width:359px){.calc,.pair{padding:12px 8px;font-size:.9375rem}.ln{grid-template-columns:1.1em minmax(max-content,1fr)}.pg .nu,.pg .le{padding-left:1px;padding-right:1px}}
+.scroll+p,.scroll+.more,.scroll+.calc,.scroll+figure{margin-top:1.1em}td.now,tr.now td{font-weight:700}
+/* 名前の幅が列の幅を広げると、線が文字の中央から外れる。幅0で数えさせて、場所いっぱいに広げる */
+.pg :is(.up,.dn) span{word-break:keep-all;overflow-wrap:anywhere}.nb{white-space:nowrap}
+.pg :is(.up,.dn){width:0;min-width:100%;text-wrap:balance}
+figure{max-width:40em}.map p{margin-bottom:8px}
+@media (min-width:640px){.ln{grid-template-columns:1.4em minmax(15em,max-content) minmax(0,1fr)}.ln .why{text-align:left}}
+@media (max-width:359px){.scroll :is(td,th){padding-right:8px}}
+.scroll[data-wide]::after{content:"→ 横に動かせます";display:block;position:sticky;left:0;width:max-content;font-size:.875rem;line-height:1.6;color:var(--sub);margin-top:4px}
+th{word-break:keep-all}
+@media (max-width:480px){.words,.words tbody{display:block}.words tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);padding:6px 0}.words :is(td,th){border:0;padding:2px 8px 2px 0}.words :is(td,th):last-child{grid-column:1/-1}}
+/* 5分コース */
+.course h3{margin:48px 0 8px;font-size:1.25rem}.course h3:first-child{margin-top:16px}.course figure{margin:16px 0 8px}
+.course .to{margin:0 0 .5em}.course .to a{display:inline-block;padding:10px 0;line-height:1.5}
+.memo{margin-top:16px;padding-left:16px;border-left:1px solid var(--ctl)}.names{margin-top:0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:480px;margin:0 auto;text-align:center;line-height:1.5}.duo>div{min-width:0}
+#k3{max-width:300px;margin:0 auto;image-rendering:pixelated}.sum{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;margin:12px 0 0;font-weight:700;line-height:1.5}
+.trial{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center}.trial+.trial{margin-top:16px}.trial p{margin:0;line-height:1.5}.trial .hb{grid-template-columns:1fr 3em}
+/* 章の一覧 */
+#all{min-width:12em}.group{margin:28px 0 4px;font-weight:700;color:var(--sub);line-height:1.5}
+.ch{border-top:1px solid var(--line)}.group+.ch{border-top-color:var(--ctl)}
+.ch>summary{list-style:none;display:grid;grid-template-columns:1em 1fr;gap:0 8px;align-items:baseline;padding:12px 0;line-height:1.4}.ch>summary::-webkit-details-marker{display:none}
+.ch>summary::before{content:"＋";font-weight:700;color:var(--btn)}.ch[open]>summary::before{content:"−"}
+.ch>summary h2{margin:0;font-size:1.125rem}.ch[open]>summary h2{font-size:1.375rem}.ch .n{grid-column:2;font-size:.875rem;color:var(--sub)}
+.ch>summary:hover h2{text-decoration:underline;text-underline-offset:4px}
+.here{scroll-margin-top:9rem}.ch[open]{padding-bottom:32px}.ends{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin:40px 0 0;max-width:none}.shut{padding:10px 0;line-height:1.5}
+</style>
+<noscript><style>figure:has(.draw,canvas,#k9,.plot,#waves,#cut,#rings){display:none}</style></noscript>
+</head>
+<body>
+<div class="bar" data-chrome><b>トケイは何をしているのか</b><span id="sec"></span><span id="now-step"></span></div>
+<main>
+<h1>小さいAI<wbr><span style="white-space:nowrap">「トケイ（仮）」は、</span><wbr>何を<wbr>しているのか</h1>
+<p>「トケイ（仮）」という小さいAIの実験を、AIを初めて学ぶ人に向けて説明します。まず5分コースを上から読むと、何を作り、何が起きたのかが分かります。</p>
+<p>先に自分で予想したい人は、<a href="clock-1.html#guess">実験ページ</a>へどうぞ。このページには、答えが書いてあります。実験のコードも、この説明も、AIのClaudeが作りました。</p>
+<noscript><p>図は、JavaScriptを使える設定にすると出ます。文章と、章の開け閉めは、このまま使えます。</p></noscript>
+<h2 id="gofun">5分コース</h2>
+<div class="course">
+<!--COURSE-->
+</div>
+<h2 id="list">1つずつ<wbr>計算して<wbr>確かめたい<wbr>人へ</h2>
+<p>ここからは、同じ話を{{n_ch}}章・{{n_step}}のステップに分けて、手で計算しながら確かめます。章の名前を押すと、開きます。1つのステップで新しく出てくる物は、1つだけです。</p>
+<p>小さい数での手計算を先に見せて、そのあとに文字の式を出します。前もって要るのは、高校数学の最初のほうまでです。微分や三角関数は、使う直前に説明します。全部読むと、{{minutes}}分くらいです。</p>
+<p hidden><button type="button" id="all"></button></p>
+<!--STEPS-->
+<details class="ch"><summary><h2>言葉の一覧と出典</h2></summary><div class="here" id="words"></div>
+<p>このページで使った言い方と、正式な用語の対応です。ほかの記事や論文を読むときに使ってください。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="言葉の一覧"><table class="words">
+<tr><th>このページの言い方</th><th>正式な用語</th><th>ひとこと</th></tr>
+<tr><td>つまみ</td><td>パラメータ、重み（<span lang="en">parameter, weight</span>）</td><td>学習で変わる数 \(w\)</td></tr>
+<tr><td>誤差 \(L\)</td><td>損失（<span lang="en">loss</span>）</td><td>小さくしたい数</td></tr>
+<tr><td>傾きと反対へ動かす</td><td>勾配降下法（<span lang="en">gradient descent</span>）</td><td>トケイでは、その改良版を使った</td></tr>
+<tr><td>学習した回数</td><td>ステップ（<span lang="en">step</span>）</td><td>トケイでは、見せる問題を全部解いて1回。このページの「ステップ1」などの番号とは、別の意味</td></tr>
+<tr><td>見せた問題</td><td>訓練データ（<span lang="en">training data</span>）</td><td>学習に使う</td></tr>
+<tr><td>初めて見る問題、隠した問題</td><td>テストデータ（<span lang="en">test data</span>）</td><td>試験にだけ使う</td></tr>
+<tr><td>暗記</td><td>過学習（<span lang="en">overfitting</span>）</td><td>見せた問題だけできる状態</td></tr>
+<tr><td>初めて見る問題も解ける</td><td>汎化（<span lang="en">generalization</span>）</td><td>見せていない問題にも通じること</td></tr>
+<tr><td>傾き \(g\)</td><td>勾配（<span lang="en">gradient</span>）</td><td>つまみを動かしたときの \(L\) の変わり方</td></tr>
+<tr><td>埋め込み \(E\)</td><td>埋め込み（<span lang="en">embedding</span>）</td><td>記号を表す{{D}}個の数</td></tr>
+<tr><td>Attention</td><td>注意機構（<span lang="en">attention</span>）</td><td>ほかの位置のベクトルを、割合で混ぜる計算</td></tr>
+<tr><td>113個の候補の点</td><td>ロジット（<span lang="en">logits</span>）</td><td>softmax にかける前の数</td></tr>
+<tr><td>忘れる力</td><td>重み減衰（<span lang="en">weight decay</span>）</td><td>つまみを毎回0.999倍する</td></tr>
+<tr><td>暗記のあと、遅れて解ける</td><td>グロッキング（<span lang="en">grokking</span>）</td><td>暗記からずっと遅れて、初めて見る問題が解ける</td></tr>
+<tr><td>時計の足し算</td><td>剰余の足し算（<span lang="en">modular addition</span>）</td><td>{{P}}で割った余りを答える</td></tr>
+<tr><td>動かす幅</td><td>学習率（<span lang="en">learning rate</span>）</td><td>1回にどれだけ動かすか。\(\eta\)</td></tr>
+<tr><td>うしろから傾きを伝える</td><td>誤差逆伝播（<span lang="en">backpropagation</span>）</td><td>全部のつまみの傾きを出す手順</td></tr>
+<tr><td>探し物・名札・中身</td><td><span lang="en">Query, Key, Value</span></td><td>情報を集めるときの3つの並び</td></tr>
+<tr><td>曲げる計算</td><td>活性化関数（<span lang="en">activation function</span>）</td><td>トケイではReLU</td></tr>
+<tr><td>曲げて、かけ算を作る段</td><td>MLP（<span lang="en">multilayer perceptron</span>）</td><td>混ぜて、曲げて、また混ぜる</td></tr>
+</table></div>
+<h3>出典</h3>
+<ul>
+<li><a href="https://arxiv.org/abs/2201.02177"><span lang="en">Power et al. (2022), Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets</span></a><br>グロッキングを報告した論文</li>
+<li><a href="https://arxiv.org/abs/2301.05217"><span lang="en">Nanda et al. (2023), Progress measures for grokking via mechanistic interpretability</span></a><br>同じ{{P}}の足し算をするAIの中を調べた論文</li>
+</ul>
+<p class="btns" style="margin-top:32px"><a class="open" href="clock-1.html">実験のページを開く</a></p>
+</details>
+</main>
+<script>
+const D=/*DATA*/null,NAME='輪',MARK=[0];
+/*PARTS*/
+/*FIGURES*/
+</script>
+</body>
+</html>

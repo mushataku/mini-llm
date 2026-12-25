@@ -1,35 +1,40 @@
-"""runs/ の結果を page.html の雛形に流し込み、1枚で完結する HTML を作る。数字は全部ここで runs/ から計算する。"""
+"""runs/ の結果を雛形に流し込み、1枚で完結する HTML を2つ作る。数字は全部 runs/ から計算する。
+
+python build.py [出力先のフォルダ。既定は docs]
+  page.html -> clock-1.html（実験ページ） / how.html（枠）・how/*.txt（原稿）・how.js・gofun.js（図）・fold.js（章の開け閉め） -> how-it-works.html（解説ページ）
+  parts.css・parts.js は両方のページに入る
+"""
 import glob
+import hashlib
 import json
+import pathlib
+import re
 import sys
 
 import torch
 
 import clock as c
+import explain
 import look
+import mathml
+import steps
 
 HERO = 2  # 主役にする種(runs/main の3番目)
+CLOCK_URL = 'https://mushataku.github.io/pub/mini-llm-clock-d14531f345fe.html'  # 公開した実験ページ
 
 
 def rnd(xs, n=4):
     return [round(float(x), n) for x in xs]
 
 
-def grok_step(log, i, thr=0.99):
-    return next((r['step'] for r in log if r['test_acc'][i] > thr), None)
-
-
-def main(out):
-    d = torch.load('runs/main.pt', weights_only=True)
-    with open('runs/main.json', encoding='utf-8') as f:
-        log = json.load(f)['log']
+def experiment(d):
+    """両方のページが使うデータと、輪を写す面。"""
+    log = explain.read('main')['log']
     lk = look.look('runs/main')
     B = look.basis()
     ks = [k for k in sorted(lk[HERO]['freqs']) if lk[HERO]['power'][k - 1] > 0.1]  # はっきりした輪だけ
-    cut = look.surgery({k: v[HERO:HERO + 1] for k, v in d['p'].items()}, c.table()[1],
-                       c.split(d['cfg']['seeds'][HERO], d['cfg']['frac'])[1], B, ks)
-    with open('runs/pair.json', encoding='utf-8') as f:  # 主役と同じ種・同じ問題で、重み減衰だけ切った対照
-        pair = json.load(f)
+    cut = look.surgery(explain.model(d, HERO), c.table()[1], c.split(d['cfg']['seeds'][HERO], d['cfg']['frac'])[1], B, ks)
+    pair = explain.read('pair')  # 主役と同じ種・同じ問題で、重み減衰だけ切った対照
     assert pair['cfg']['seeds'] == [d['cfg']['seeds'][HERO]] and pair['cfg']['wds'] == [0.0]
     last = max(d['snaps'])
     # 見る向きは学習後のモデルで決めて全時点で固定する(向きを時点ごとに選ぶと、無い円が見えてしまう)
@@ -49,25 +54,76 @@ def main(out):
     curves['share'] = rnd([sum(look.power(d['snaps'][r['step']][HERO], B)[k - 1].item() for k in ks) for r in log])
     sweep = []
     for path in sorted(glob.glob('runs/frac_*.json')) + glob.glob('runs/main.json') + glob.glob('runs/late.json'):
-        with open(path, encoding='utf-8') as f:
-            r = json.load(f)
+        name = pathlib.Path(path).stem
+        r = explain.read(name)
         cfg = r['cfg']
         for i, (s, w) in enumerate(zip(cfg['seeds'], cfg['wds'])):
-            g = grok_step(r['log'], i)
-            if w and not (path == 'runs/main.json' and s == 0):  # 種0は延長した late の方を使う
+            g = explain.grok_step(r['log'], i)
+            if w and not (name == 'main' and s == 0):  # 種0は延長した late の方を使う
                 sweep.append(dict(frac=cfg['frac'], seed=s, step=g, ran=r['log'][-1]['step']))
     x = lk[HERO]
-    data = dict(P=c.P, n_params=sum(v[0].numel() for v in d['p'].values()), n_train=round(c.P ** 2 * 0.3),
+    return dict(P=c.P, n_params=sum(v[0].numel() for v in d['p'].values()), n_train=round(c.P ** 2 * 0.3),
                 n_all=c.P ** 2, ks=ks, steps=steps, frames=frames, curves=curves, power=rnd(x['power']),
-                power0=rnd(look.power(d['snaps'][0][HERO], B)), sweep=sweep, grok=grok_step(log, HERO),
-                cut=cut)
-    with open('page.html', encoding='utf-8') as f:
-        html = f.read()
-    with open(out, 'w', encoding='utf-8', newline='\n') as f:
-        f.write(html.replace('/*DATA*/null', json.dumps(data, separators=(',', ':'))))
-    print({k: v for k, v in data.items() if k not in ('frames', 'curves', 'power', 'power0', 'steps')})
-    print('KB', len(json.dumps(data)) // 1024)
+                power0=rnd(look.power(d['snaps'][0][HERO], B)), sweep=sweep, grok=explain.grok_step(log, HERO),
+                cut=cut), planes
+
+
+def text(path):
+    return pathlib.Path(path).read_text(encoding='utf-8')
+
+
+def numbers():
+    """runs/ から計算した値。入力とコードが前と同じなら、前に計算した物を使う（ページの文だけを直すときに待たないため）。"""
+    src = sorted(glob.glob('runs/*.json')) + ['clock.py', 'look.py', 'explain.py', 'build.py', 'runs/main.pt']
+    key = hashlib.sha256(b''.join(hashlib.sha256(pathlib.Path(p).read_bytes()).digest() for p in src)).hexdigest()
+    kept = pathlib.Path('runs/numbers.cache')
+    if kept.exists():
+        old = json.loads(kept.read_text(encoding='utf-8'))
+        if old['key'] == key:
+            return old
+    d = torch.load('runs/main.pt', weights_only=True)
+    data, planes = experiment(d)
+    new = dict(key=key, data=data, figures=explain.figures(d, data, planes, HERO), facts=explain.facts(d, data, HERO))
+    kept.write_text(json.dumps(new), encoding='utf-8')
+    return new
+
+
+def manuscript(facts):
+    """解説ページ: 原稿に数字を入れ、式とステップを組み立てて、雛形にはめる。"""
+    src = '\n'.join(text(p) for p in sorted(glob.glob('how/*.txt')))
+    used = set(re.findall(r'\{\{(\w+)\}\}', src + text('how.html')))
+    assert used <= set(facts) | {'minutes', 'n_step', 'n_ch'}, f'計算していない数字: {used - set(facts)}'
+    if set(facts) - used:
+        print('使っていない数字:', sorted(set(facts) - used))
+
+    def put(s, table):
+        return re.sub(r'\{\{(\w+)\}\}', lambda m: str(table[m[1]]), s)
+
+    course, body, all_steps = steps.render(put(src, facts))
+    letters = len(re.sub(r'<[^>]+>|\s|\\[A-Za-z]+', '', body))
+    facts = facts | dict(minutes=round(letters / 400 / 10) * 10, n_step=len(all_steps), n_ch=body.count('<details class="ch">'))  # 式を追いながら1分に400字読むとして、10分きざみ
+    print('5分コース', len(re.sub(r'<[^>]+>|\s', '', course)), '字、本文', letters, '字', len(all_steps), 'ステップ')
+    page = put(text('how.html'), facts).replace('<!--COURSE-->', course).replace('<!--STEPS-->', body)
+    # 式のすぐあとの句読点が、次の行の頭へ落ちないようにする
+    page = re.sub(r'(<math>(?:(?!</math>).)*</math>)([、。）」]+)', r'<span class="nb">\1\2</span>', mathml.convert(page), flags=re.S)
+    return page.replace('/*FIGURES*/', '\n'.join(text(p).rstrip() for p in ('how.js', 'gofun.js', 'fold.js')))
+
+
+def fill(html, out, data):
+    """部品とデータを入れて書く。"""
+    html = html.replace('/*CSS*/', text('parts.css').rstrip()).replace('/*PARTS*/', text('parts.js').rstrip())
+    out.write_text(html.replace('/*DATA*/null', json.dumps(data, separators=(',', ':'))), encoding='utf-8', newline='\n')
+
+
+def main(out):
+    out.mkdir(parents=True, exist_ok=True)
+    n = numbers()
+    fill(text('page.html'), out / 'clock-1.html', n['data'])
+    how = out / 'how-it-works.html'
+    fill(manuscript(n['facts']), how, n['data'] | n['figures'])
+    # 公開先では実験ページの名前が違うので、リンクだけ差し替えた写しも書く
+    (out / 'how-public.html').write_text(text(how).replace('href="clock-1.html', f'href="{CLOCK_URL}'), encoding='utf-8', newline='\n')
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    main(pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else 'docs'))
