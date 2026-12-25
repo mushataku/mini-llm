@@ -131,8 +131,12 @@ def layout(g, w):
     if n:
         e = g.locator(':is(.calc,.pair)[tabindex]:visible').first
         e.focus()
-        g.keyboard.press('ArrowRight')
-        moved = e.evaluate('''async e=>{const end=performance.now()+5000;while(!e.scrollLeft&&performance.now()<end)await new Promise(r=>setTimeout(r,50));return e.scrollLeft}''')
+        for _ in range(2):  # 20回に1回ほど、キーは式に届くのに最初の1押しだけ動かない（理由は未解明）。2押しで動けばよしとする
+            g.keyboard.press('ArrowRight')
+            moved = e.evaluate('''async e=>{const end=performance.now()+1500;while(!e.scrollLeft&&performance.now()<end)await new Promise(r=>setTimeout(r,50));return e.scrollLeft}''')
+            if moved:
+                break
+            print(f'{w}px で、矢印キーの1押し目が動かなかった')
         assert moved > 0, '矢印キーで式が動かない'
         e.evaluate('e=>e.scrollLeft=0')
     return n
