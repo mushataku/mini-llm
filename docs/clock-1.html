@@ -177,7 +177,7 @@ function sweep(){const box=$('#c3');box.textContent='';const S=D.sweep,W=Math.ma
   const X=f=>L+18+(W-L-R-36)*(f-fr[0])/(fr[fr.length-1]-fr[0]),Y=v=>T+(H-T-B)*(1-(Math.log2(v/1000)-lo)/(hi-lo));
   const s=el(box,'svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'img','aria-label':'教える問題の割合と、分かるまでの回数。割合が多いほど早い'});
   for(let e=lo;e<=hi;e++){const v=1000*2**e;el(s,'line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:'var(--line)'});el(s,'text',{x:L-6,y:Y(v)+4,'text-anchor':'end'},num(v))}
-  fr.forEach(f=>el(s,'text',{x:X(f),y:H-22,'text-anchor':'middle'},Math.round(f*100)+'%'));el(s,'text',{x:(L+W-R)/2,y:H-4,'text-anchor':'middle'},'答えを見せた問題の割合');
+  fr.forEach(f=>el(s,'text',{x:X(f),y:H-22,'text-anchor':'middle'},Math.round(f*100)+(W<300?'':'%')));el(s,'text',{x:(L+W-R)/2,y:H-4,'text-anchor':'middle'},'答えを見せた問題の割合'+(W<300?'（%）':''));
   S.forEach(q=>{const x=X(q.frac)+(q.seed-1)*9,c=q.step!=null?el(s,'circle',{cx:x,cy:Y(q.step),r:5,fill:'var(--s1)',stroke:'var(--card)','stroke-width':1.5}):el(s,'circle',{cx:x,cy:Y(q.ran),r:4,fill:'none',stroke:'var(--s2)','stroke-width':2});
     el(c,'title',{},`${Math.round(q.frac*100)}%・${q.step!=null?num(q.step)+'回で分かった':num(q.ran)+'回でも分からず'}`)});
 }

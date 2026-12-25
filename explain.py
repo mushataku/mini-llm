@@ -73,21 +73,41 @@ def one_knob():
         nxt = w - 0.05 * g
         out.append((i + 1, f'{w:.3f}', f'{2 * w:.3f}', f'{L:.3f}', minus(g, 3), f'{nxt:.3f}'))
         w = nxt
-    near = (2 * 1.001 - 6) ** 2
-    return dict(gdrows=rows(out), gd_last=f'{(2 * w - 6) ** 2:.3f}', fd_l=f'{near:.6f}', fd=f'{(near - 16) / 0.001:.3f}')
+    return rows(out)
 
 
-def small_attention():
-    """5章: 2個の数でする手計算。clock.forward と同じ順。"""
-    x = torch.tensor([[1., 0.], [0., 1.], [1., -1.]])
-    Q, K, V = (torch.tensor(m) for m in ([[2., 1.], [1., 0.]], [[2., 0.], [0., 1.]], [[1., 2.], [3., 0.]]))
-    q, k, v = x[2] @ Q, x @ K, x @ V
-    assert (q.tolist(), k.tolist(), v.tolist()) == ([1, 1], [[2, 0], [0, 1], [2, -1]], [[1, 2], [3, 0], [-2, 2]])  # 本文に書いた値
-    s = k @ q / math.sqrt(2)
-    a, z = s.softmax(0), s.softmax(0) @ v
-    f = dict(hes=f'{s.exp().sum():.3f}', hz0=f'{z[0]:.3f}', hz1=f'{z[1]:.3f}')
-    for i in range(3):
-        f |= {f'hs{i}': f'{s[i]:.3f}', f'he{i}': f'{s[i].exp():.3f}', f'ha{i}': f'{a[i]:.3f}', f'hp{i}': pct(a[i], 1)}
+def one_knob_end():
+    """4回動かしたあとの誤差。ずれは1回ごとに0.6倍になる。"""
+    return f'{(-4 * 0.6 ** 4) ** 2:.3f}'
+
+
+def slope_by_step():
+    """2章: つまみ1から h だけ増やしたときの、誤差の変化の割合。"""
+    out = []
+    for h, n in ((0.1, 2), (0.01, 4), (0.001, 6), (0.0001, 8)):
+        L = (2 * (1 + h) - 6) ** 2
+        out.append((f'{h:.{n // 2}f}', f'{L:.{n}f}', minus(L - 16, n), minus((L - 16) / h, n // 2)))
+    return rows(out)
+
+
+def twelve():
+    """12時間の時計の、手計算の例。点は小数第2位に丸め、丸めた数で計算を続ける。"""
+    def r2(x):
+        return round(x, 2) + 0.0
+
+    def show(x):
+        return minus(x, 2).rstrip('0').rstrip('.') if x else '0'
+
+    pts = [(r2(math.cos(math.radians(30 * n))), r2(math.sin(math.radians(30 * n)))) for n in range(12)]
+    ys = [y for _, y in pts]  # 作った点 (0, 1) との内積は、候補の縦の位置
+    es = [r2(math.exp(y)) for y in ys]
+    # 本文の手計算に書いた小計・確率と合うこと
+    assert [r2(sum(es[i:i + 3])) for i in (0, 3, 6, 9)] == [5.04, 6.76, 2.03, 1.40] and r2(es[3] / sum(es)) == 0.18
+    f = dict(table12=rows([(n, f'{30 * n}度', show(x), show(y)) for n, (x, y) in enumerate(pts)]),
+             prob12=''.join(f'<tr{" class=now" if n == 3 else ""}><td>{n}時</td><td>{show(y)}</td><td>{e:.2f}</td><td>{e / sum(es):.2f}</td></tr>' for n, (y, e) in enumerate(zip(ys, es))))
+    for m in (5, 10):
+        q = [math.exp(m * math.sin(math.radians(30 * n))) for n in range(12)]
+        f[f'p{m}'] = pct(max(q) / sum(q))
     return f
 
 
@@ -107,15 +127,14 @@ def facts(d, data, hero):
     f = dict(P=P, last=P - 1, n_params=comma(data['n_params']), n_all=comma(data['n_all']), n_train=comma(data['n_train']),
              n_test=comma(len(te)), D=c.D, H=c.H, M=c.M, chance=pct(1 / P), run=comma(cfg['steps']),
              grok=comma(g), memo=full('train_acc'), full=full('test_acc'), tr0=pct(at(main, hero, 'train_acc', 0)))
-    f |= one_knob() | small_attention()
+    f |= dict(gdrows=one_knob(), hrows=slope_by_step(), gd_last=one_knob_end()) | twelve()
 
     # つまみの内訳: 行列の名前(本文の記号)・段・大きさ
-    table = [('E', 'E', '埋め込み'), ('pos', 'P', '埋め込み'), ('Q', 'Q^h', 'Attention'), ('K', 'K^h', 'Attention'), ('Vv', 'V^h', 'Attention'),
-             ('O', 'O^h', 'Attention'), ('W1', 'W_1', 'MLP'), ('b1', 'b_1', 'MLP'), ('W2', 'W_2', 'MLP'), ('b2', 'b_2', 'MLP'), ('U', 'U', '113個の点')]
+    table = [('E', '埋め込みの表（113個の数字と「＝」）'), ('pos', '何番目かの印'), ('Q', '探し物を作る（4組）'), ('K', '名札を作る（4組）'), ('Vv', '中身を作る（4組）'),
+             ('O', '集めた物を128個に戻す（4組）'), ('W1', '512個に広げる'), ('b1', '曲げる場所をずらす'), ('W2', '128個に戻す'), ('b2', '戻したあとに足す'), ('U', '候補に点をつける')]
     size = {k: v[0].numel() for k, v in d['p'].items()}
-    assert set(size) == {k for k, _, _ in table} and sum(size.values()) == data['n_params']
-    f['paramrows'] = rows([(rf'\({s}\)', w, r'\(' + r' \times '.join(map(str, d['p'][k].shape[1:])) + r'\)', comma(size[k])) for k, s, w in table]
-                          + [('<b>合計</b>', '', '', f"<b>{f['n_params']}</b>")])
+    assert set(size) == {k for k, _ in table} and sum(size.values()) == data['n_params']
+    f['paramrows'] = rows([(w, ' × '.join(map(str, d['p'][k].shape[1:])), comma(size[k])) for k, w in table] + [('<b>合計</b>', '', f"<b>{f['n_params']}</b>")])
 
     # 例の1問(100時の30時間後)の、割合・点・確率
     with torch.no_grad():
@@ -130,7 +149,7 @@ def facts(d, data, hero):
         return f'{x:.2f}' if x >= 0.01 else f'{x:.7f}'
 
     f['lossrows'] = rows([(comma(s), small(at(main, hero, 'train_loss', s)), small(at(main, hero, 'test_loss', s))) for s in (0, 200, 1000, 5000, g, 10000)])
-    f['relurows'] = rows([(minus(u, 0), minus(v, 0), max(0, u + v), f'{(1 + u + v + u * v) / 2:.0f}') for u in (1, -1) for v in (1, -1)])
+    f['relurows'] = rows([(minus(u, 0), minus(v, 0), minus(max(0, u + v) + max(0, -u - v) - 1, 0), minus(u * v, 0)) for u in (1, -1) for v in (1, -1)])
 
     # 学習の途中
     share = dict(zip(data['curves']['step'], data['curves']['share']))
@@ -197,4 +216,8 @@ def facts(d, data, hero):
               c13=f'{math.cos(2 * math.pi * ks[1] * 28 / P):.2f}', rand3=pct(3 / 56))
     for m in (1, 2, 3):
         f[f'w{m}'] = f'{max(sum(math.cos(2 * math.pi * k * x / P) for k in ks[:m]) / m for x in range(1, P)):.3f}'
+    # 出口の点数を波に分けた結果(look.py が測った物)
+    out = read('main_look')[hero]
+    assert out['freqs'] == [4, 13, 28, 56]  # 本文に書いた回転数
+    f |= dict(out_share=pct(out['logit_var_by_key'], 1), out_only=pct(out['only_key']), out_cut=pct(out['without_key']), p56=pct(out['power'][55]))
     return f

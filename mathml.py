@@ -9,13 +9,14 @@ import re
 LETTERS = dict(alpha='α', theta='θ', eta='η', lambda_='λ', omega='ω', pi='π', phi='φ', psi='ψ', partial='∂', ell='ℓ', R='ℝ')
 SIGNS = dict(cdot='·', times='×', in_='∈', le='≤', ge='≥', ne='≠', approx='≈', gets='←', to='→', then='⇒', dots='…', top='⊤', quad=' ')
 WORDS = {'cos', 'sin', 'ln', 'softmax', 'ReLU', 'mod', 'max', 'argmax'}
-TOKEN = re.compile(r'\\\\|\\[A-Za-z]+|\\[{}]|\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?|\s+|.', re.S)
+TOKEN = re.compile(r'\\\\|\\[A-Za-z]+|\\[{}]|\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?|[぀-ヿ㐀-鿿々]+|\s+|.', re.S)
 
 
 class Parser:
     def __init__(self, src):
         self.t = [t for t in TOKEN.findall(src) if not t.isspace()]
         self.i = 0
+        self.after = False  # 直前に数か文字が来ていれば True。マイナスが引き算か、負の数の印かを分ける
 
     def peek(self):
         return self.t[self.i] if self.i < len(self.t) else None
@@ -54,7 +55,10 @@ class Parser:
                 rows.append([])
 
     def atom(self):
-        t = self.next()
+        was, t = self.after, self.next()
+        self.after = t[0].isalnum() or t in ')°}' or t[1:] in LETTERS
+        if t == '-' and not was:
+            return '<mo form="prefix" lspace="0" rspace="0">−</mo>'
         if t[0].isdigit():
             return f'<mn>{t}</mn>'
         if t[0] != '\\':

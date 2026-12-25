@@ -1,12 +1,12 @@
 """runs/ の結果を雛形に流し込み、1枚で完結する HTML を2つ作る。数字は全部 runs/ から計算する。
 
 python build.py [出力先のフォルダ。既定は docs]
-  page.html -> clock-1.html（実験ページ） / how.html -> how-it-works.html（解説ページ）
+  page.html -> clock-1.html（実験ページ） / how.html（枠）・how/*.txt（原稿）・how.js（図） -> how-it-works.html（解説ページ）
   parts.css・parts.js は両方のページに入る
 """
 import glob
+import hashlib
 import json
-import math
 import pathlib
 import re
 import sys
@@ -17,6 +17,7 @@ import clock as c
 import explain
 import look
 import mathml
+import steps
 
 HERO = 2  # 主役にする種(runs/main の3番目)
 
@@ -66,29 +67,56 @@ def experiment(d):
                 cut=cut), planes
 
 
-def fill(src, out, data, facts=None):
-    """雛形 src に部品・データ・本文の数字 {{名前}} を入れて out へ書く。"""
-    def text(path):
-        return pathlib.Path(path).read_text(encoding='utf-8')
+def text(path):
+    return pathlib.Path(path).read_text(encoding='utf-8')
 
-    html = text(src)
-    if facts:
-        body = re.sub(r'<(script|style)>.*?</\1>|<[^>]+>|\s|\\[A-Za-z]+', '', html, flags=re.S)
-        facts = facts | dict(minutes=math.ceil(len(body) / 400 / 5) * 5)  # 式を追いながら1分に400字読むとして、5分きざみ
-        used = set(re.findall(r'\{\{(\w+)\}\}', html))
-        assert used <= set(facts), f'計算していない数字: {used - set(facts)}'
-        html = mathml.convert(re.sub(r'\{\{(\w+)\}\}', lambda m: str(facts[m[1]]), html))
-        print(out, len(body), '字', {k: facts[k] for k in sorted(used)})
+
+def numbers():
+    """runs/ から計算した値。入力とコードが前と同じなら、前に計算した物を使う（ページの文だけを直すときに待たないため）。"""
+    src = sorted(glob.glob('runs/*.json')) + ['clock.py', 'look.py', 'explain.py', 'build.py', 'runs/main.pt']
+    key = hashlib.sha256(b''.join(hashlib.sha256(pathlib.Path(p).read_bytes()).digest() for p in src)).hexdigest()
+    kept = pathlib.Path('runs/numbers.cache')
+    if kept.exists():
+        old = json.loads(kept.read_text(encoding='utf-8'))
+        if old['key'] == key:
+            return old
+    d = torch.load('runs/main.pt', weights_only=True)
+    data, planes = experiment(d)
+    new = dict(key=key, data=data, figures=explain.figures(d, data, planes, HERO), facts=explain.facts(d, data, HERO))
+    kept.write_text(json.dumps(new), encoding='utf-8')
+    return new
+
+
+def manuscript(facts):
+    """解説ページ: 原稿に数字を入れ、式と歩を組み立てて、雛形にはめる。"""
+    src = '\n'.join(text(p) for p in sorted(glob.glob('how/*.txt')))
+    used = set(re.findall(r'\{\{(\w+)\}\}', src + text('how.html')))
+    assert used <= set(facts) | {'minutes', 'n_ho'}, f'計算していない数字: {used - set(facts)}'
+    if set(facts) - used:
+        print('使っていない数字:', sorted(set(facts) - used))
+
+    def put(s, table):
+        return re.sub(r'\{\{(\w+)\}\}', lambda m: str(table[m[1]]), s)
+
+    nav, body, hos = steps.render(put(src, facts))
+    letters = len(re.sub(r'<[^>]+>|\s|\\[A-Za-z]+', '', body))
+    facts = facts | dict(minutes=round(letters / 400 / 10) * 10, n_ho=len(hos))  # 式を追いながら1分に400字読むとして、10分きざみ
+    print(letters, '字', len(hos), '歩')
+    page = put(text('how.html'), facts).replace('<!--NAV-->', nav).replace('<!--STEPS-->', body)
+    return mathml.convert(page).replace('/*FIGURES*/', text('how.js').rstrip())
+
+
+def fill(html, out, data):
+    """部品とデータを入れて書く。"""
     html = html.replace('/*CSS*/', text('parts.css').rstrip()).replace('/*PARTS*/', text('parts.js').rstrip())
     out.write_text(html.replace('/*DATA*/null', json.dumps(data, separators=(',', ':'))), encoding='utf-8', newline='\n')
 
 
 def main(out):
-    d = torch.load('runs/main.pt', weights_only=True)
-    data, planes = experiment(d)
-    print({k: v for k, v in data.items() if k not in ('frames', 'curves', 'power', 'power0', 'steps')})
-    fill('page.html', out / 'clock-1.html', data)
-    fill('how.html', out / 'how-it-works.html', data | explain.figures(d, data, planes, HERO), explain.facts(d, data, HERO))
+    out.mkdir(parents=True, exist_ok=True)
+    n = numbers()
+    fill(text('page.html'), out / 'clock-1.html', n['data'])
+    fill(manuscript(n['facts']), out / 'how-it-works.html', n['data'] | n['figures'])
 
 
 if __name__ == '__main__':
