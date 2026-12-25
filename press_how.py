@@ -1,6 +1,6 @@
 """解説ページを実ブラウザで押して確かめる。python press_how.py <html> <写真の置き場>
 
-幅と配色ごと・確かめることごとに、別のプロセスで同時に走らせる。写真は、閉じた状態(how_幅_top)と章ごとに分け、縦2,400pxずつに切る。
+幅と配色ごと・確かめることごとに、別のプロセスで同時に走らせる。写真は、閉じた状態(how_幅_top)と、章を1つずつ開いた状態に分け、縦2,400pxずつに切る。
 """
 import concurrent.futures
 import pathlib
@@ -216,18 +216,42 @@ def folding(job):
     return f'章の開け閉め {w} OK（JavaScript なしも）'
 
 
-def shots(g, out, name):
-    g.evaluate("document.activeElement.blur();document.querySelector('.bar').style.position='static';scrollTo(0,0)")
-    tops = g.evaluate("[0,...[...document.querySelectorAll('.ch[open]>summary')].map(h=>h.getBoundingClientRect().top-8),document.documentElement.scrollHeight]")
-    width = g.viewport_size['width']
-    for i, (a, b) in enumerate(zip(tops, tops[1:])):
-        for j in range(int((b - a) // 2400) + 1):
-            y = a + 2400 * j
-            g.screenshot(path=out / f'{name}_ch{i:02}_{j}.png', full_page=True, clip=dict(x=0, y=y, width=width, height=max(1, min(2400, b - y))))
+def shots(job):
+    """読む人と同じように、章を1つずつ開いて、はみ出しと字の重なりを調べ、写真を撮る。"""
+    url, out, w, dark = job
+    name = f'how_{w}{"_dark" if dark else ""}'
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        g = b.new_context(viewport=dict(width=w, height=844), color_scheme='dark' if dark else 'light').new_page()
+        g.goto(url)
+        closed(g)
+        assert g.evaluate("(c=>new Set(c.getContext('2d').getImageData(0,0,c.width,c.height).data).size)(document.querySelector('#k3'))") > 4, 'マス目が空'
+        layout(g, w)
+        g.evaluate("document.querySelector('.bar').style.position='static'")
+
+        def snap(part, box):
+            for j in range(int(box['height'] // 2400) + 1):
+                y = box['y'] + 2400 * j
+                g.screenshot(path=out / f'{name}_{part}_{j}.png', full_page=True, clip=dict(x=0, y=y, width=w, height=max(1, min(2400, box['y'] + box['height'] - y))))
+
+        g.evaluate('scrollTo(0,0)')
+        snap('top', dict(y=0, height=g.evaluate('document.documentElement.scrollHeight')))
+        for i in range(g.locator('.ch').count()):
+            c = g.locator('.ch').nth(i)
+            c.locator('summary').first.press('Enter')
+            g.evaluate('document.activeElement.blur()')
+            c.locator('.more').evaluate_all('a=>a.forEach(e=>e.open=true)')
+            g.wait_for_timeout(120)
+            layout(g, w)
+            g.evaluate('scrollTo(0,0)')
+            snap(f'ch{i + 1:02}', c.bounding_box())
+            c.evaluate('e=>e.open=false')
+        b.close()
+    return f'{w} {"dark" if dark else "light"} 章を1つずつ開いて調べた。写真 OK'
 
 
 def press(job):
-    url, out, w, dark = job
+    url, w, dark = job
     with sync_playwright() as p:
         b = p.chromium.launch()
         c = b.new_context(viewport=dict(width=w, height=844), color_scheme='dark' if dark else 'light')
@@ -238,11 +262,6 @@ def press(job):
         g.on('request', lambda r: req.append(r.url) if not r.url.startswith(('file:', 'data:')) else None)
         g.goto(url)
         assert not errs, errs
-        closed(g)
-        name = f'how_{w}{"_dark" if dark else ""}'
-        layout(g, w)  # 閉じたままでも調べる
-        shots(g, out, name + '_top')
-        g.reload()
         g.locator('#all').click()
         g.wait_for_timeout(200)
         toy(g), dials(g), grid(g), play(g)
@@ -269,7 +288,6 @@ def press(job):
         n = layout(g, w)
         low = g.evaluate(RATIO)[0]
         assert low[0] >= 7, f'ボタンの文字の比が足りない: {low}'
-        shots(g, out, name)
         g.locator('a[href="clock-1.html#guess"]').click()  # 実験ページへ行って戻る
         g.wait_for_url('**/clock-1.html#guess')
         g.go_back()
@@ -301,7 +319,7 @@ if __name__ == '__main__':
     for old in out.glob('how_*.png'):
         old.unlink()
     with concurrent.futures.ProcessPoolExecutor() as pool:
-        jobs = [pool.submit(press, (url, out, *s)) for s in SIZES] + [pool.submit(folding, (url, w)) for w in (390, 1280)] + [pool.submit(cover, url)]
+        jobs = [pool.submit(f, a) for s in SIZES for f, a in ((press, (url, *s)), (shots, (url, out, *s)))] + [pool.submit(folding, (url, w)) for w in (390, 1280)] + [pool.submit(cover, url)]
         fail = 0
         for j in jobs:
             try:

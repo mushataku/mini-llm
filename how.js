@@ -114,9 +114,9 @@ F.figA=()=>{const box=(s,x,y,w,h,t,o={})=>{el(s,'rect',{x,y,width:w,height:h,rx:
   q.forEach(([x,r],i)=>{const y=32+i*42;line(a,76,y+15,216,y+15);box(a,2,y,74,30,x);box(a,96,y,78,30,`用意${i+1}`,hot);box(a,216,y,42,30,r);line(b,76,y+15,94,110);line(b,176,110,216,y+15);box(b,2,y,74,30,x);box(b,216,y,42,30,r)});box(b,94,80,82,60,'用意1つ',hot)};
 
 // 正解率のグラフに、読む場所を直接書き込む
-function growth(box,zone,o={}){const[s,W]=sheet(box,270,o.label),L=44,X=n=>L+(W-L-10)*n/o.to,Y=q=>58+(270-58-46)*(1-q);
-  if(zone)el(s,'rect',{x:X(zone[0]),y:58,width:X(zone[1])-X(zone[0]),height:166,fill:'var(--line)',opacity:.6});
-  for(const q of[0,.5,1]){line(s,L,Y(q),W-10,Y(q),'var(--line)',1);text(s,L-6,Y(q)+5,q*100+'%',{'text-anchor':'end'})}for(const n of o.xt)text(s,X(n),244,num(n));text(s,W-4,264,'学習した回数',{'text-anchor':'end'});
+function growth(box,zone,o={}){const T=o.top||58,H=T+212,[s,W]=sheet(box,H,o.label),L=44,X=n=>L+(W-L-10)*n/o.to,Y=q=>T+166*(1-q);
+  if(zone)el(s,'rect',{x:X(zone[0]),y:T,width:X(zone[1])-X(zone[0]),height:166,fill:'var(--line)',opacity:.6});
+  for(const q of[0,.5,1]){line(s,L,Y(q),W-10,Y(q),'var(--line)',1);text(s,L-6,Y(q)+5,q*100+'%',{'text-anchor':'end'})}for(const n of o.xt)text(s,X(n),H-26,num(n));text(s,W-4,H-6,'学習した回数',{'text-anchor':'end'});
   for(const[q,c]of o.lines||[[C.train,BLUE],[C.test,ORANGE]])el(s,'polyline',{points:C.step.map((n,i)=>[n,q[i]]).filter(p=>p[0]<=o.to).map(p=>X(p[0])+','+Y(p[1])).join(' '),fill:'none',stroke:c,'stroke-width':2.5});
   for(const[n,q,t,dx,dy,an]of o.pts){const y=q[C.step.indexOf(n)];el(s,'circle',{cx:X(n),cy:Y(y),r:5,fill:q===C.test?ORANGE:BLUE});text(s,X(n)+dx,Y(y)+dy,t,{'text-anchor':an||'middle'})}
   for(const[n,q,t,an]of o.tags||[])text(s,X(n),Y(q),t,{'text-anchor':an||'middle'});
@@ -128,13 +128,13 @@ F.g3=b=>growth(b,[200,5000],{to:10000,xt:XT,label:'200回から5000回まで、�
 
 // 輪を重ねる
 const ex=[0,30,100,17];let nw=1;
-function waves(box,nw,title){const K=D.ks,rh=58,top=22,H=top+3*rh+190,[s,W]=sheet(box,H,`輪${nw}つぶんの波を重ねた図。正解の17時がいちばん高い`),X=q=>4+(W-8)*q/(D.P-1),f=(k,x)=>Math.cos(2*Math.PI*k*(x-17)/D.P),sum=x=>K.slice(0,nw).reduce((t,k)=>t+f(k,x),0)/nw;
+function waves(box,nw,title,first='候補 0時'){const K=D.ks,rh=58,top=22,H=top+3*rh+190,[s,W]=sheet(box,H,`輪${nw}つぶんの波を重ねた図。正解の17時がいちばん高い`),X=q=>4+(W-8)*q/(D.P-1),f=(k,x)=>Math.cos(2*Math.PI*k*(x-17)/D.P),sum=x=>K.slice(0,nw).reduce((t,k)=>t+f(k,x),0)/nw;
   el(s,'line',{x1:X(17),x2:X(17),y1:18,y2:top+3*rh+8,stroke:ORANGE,'stroke-width':2,'stroke-dasharray':'4 3'});text(s,X(17),14,'正解 17時');
   K.forEach((k,i)=>{const y=top+i*rh+38,on=i<nw,p=[];for(let x=0;x<=D.P-1;x+=.25)p.push(X(x)+','+(y-15*f(k,x)));el(s,'polyline',{points:p.join(' '),fill:'none',stroke:on?BLUE:GRAY,opacity:on?1:.6,'stroke-width':1.5});text(s,W-4,y-21,`${k}回転の輪`+(on?'':'（まだ重ねない）'),{'text-anchor':'end'})});
   let b=-1;for(let x=0;x<D.P;x++)if(x!==17&&(b<0||sum(x)>sum(b)+1e-9))b=x;
   const y0=top+3*rh+106,h=64;text(s,W-4,y0-h-14,title,{style:INK+HALO+';font-weight:700','text-anchor':'end'});line(s,4,y0,W-4,y0);
   for(let x=0;x<D.P;x++){const q=sum(x);el(s,'rect',{x:X(x)-Math.min(2,W/300),y:q>0?y0-h*q:y0,width:Math.min(4,W/150),height:Math.max(.5,h*Math.abs(q)),fill:x===17?ORANGE:BLUE})}
-  text(s,4,H-4,'候補 0時',{'text-anchor':'start'});text(s,W-4,H-4,D.P-1+'時',{'text-anchor':'end'});
+  text(s,4,H-4,first,{'text-anchor':'start'});text(s,W-4,H-4,D.P-1+'時',{'text-anchor':'end'});
   return[b,sum(b)]}
 F.waves=box=>{const[b,q]=waves(box,nw,nw>1?`${nw}つを重ねた点数`:'輪1つの点数');
   $('#wout').textContent=`正解の17時は1点。2番目に高い候補は${q.toFixed(3)}点（${b}時など）。`+['ほとんど差がありません。','まぎらわしい山が減りました。','正解だけが、はっきり高く残りました。'][nw-1]}
@@ -155,7 +155,7 @@ function aim(){document.querySelectorAll('.pg').forEach(p=>{const mid=e=>{const 
   for(const e of all)e.style.margin=e.style.minWidth='';
   const todo=all.map(e=>{const r=e.getBoundingClientRect(),up=e.className[0]==='u',col=e.style.gridColumn.split('/').map(Number),j=up?(col[1]?col[1]-3:col[0]-2)/2:(col[0]-3)/2;return[e,up,mid(le[j])-(up?r.right:r.left)]});
   for(const[e,up,d]of todo){if(up)e.style.marginRight=-d+'px';else e.style.marginLeft=d+'px';if(/up|dn/.test(e.className))e.style.minWidth=`calc(100% ${up?'+':'-'} ${d}px)`}})}
-function drawAll(){aim();wideTables();for(const id in F)F[id]($('#'+id));wide();paint();grid();rings();ring($('#r1'),D.frames[D.frames.length-1][0],0,ex);cuts.forEach(([cs,e])=>cs.forEach((c,i)=>ring(c,D.cutE[e][i],i)));
+function drawAll(){paint();aim();wideTables();for(const id in F)F[id]($('#'+id));wide();grid();rings();ring($('#r1'),D.frames[D.frames.length-1][0],0,ex);cuts.forEach(([cs,e])=>cs.forEach((c,i)=>ring(c,D.cutE[e][i],i)));
   lines($('#cn'),xs,[{n:'忘れる力あり',c:BLUE,y:D.norm},{n:'忘れる力なし',c:'var(--s3)',y:D.norm0}],{max:80,tags:[{x:6000,y:67,t:'忘れる力なし'},{x:3400,y:42,t:'忘れる力あり'}]});
   lines($('#c1'),xs,[{n:'見せた問題',c:BLUE,y:C.train},{n:'隠した問題',c:ORANGE,y:C.test},{n:'忘れる力なし',c:'var(--s3)',y:C.nowd}],
     {zones:[{a:0,b:200,t:'①暗記'},{a:200,b:5000,t:'②長い停滞'},{a:5000,b:D.grok,t:'③急に解ける'},{a:D.grok,b:10000,t:'④満点のまま'}],tags:[{x:2500,y:.92,t:'見せた問題'},{x:2500,y:.16,t:'隠した問題'},{x:8600,y:.07,t:'忘れる力なし'}]});
