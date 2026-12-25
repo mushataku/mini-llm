@@ -68,10 +68,10 @@ def minus(x, n):
 def one_knob():
     """2章: 答え 2w・正解 6・誤差 (2w-6)^2 を、傾きの 0.05 倍ずつ動かす。"""
     w, out = 1.0, []
-    for i in range(4):
+    for i in range(5):
         L, g = (2 * w - 6) ** 2, 4 * (2 * w - 6)
         nxt = w - 0.05 * g
-        out.append((i + 1, f'{w:.3f}', f'{2 * w:.3f}', f'{L:.3f}', minus(g, 3), f'{nxt:.3f}'))
+        out.append((i, f'{w:.3f}', f'{2 * w:.3f}', f'{L:.3f}', minus(g, 3), f'{nxt:.3f}'))
         w = nxt
     return rows(out)
 

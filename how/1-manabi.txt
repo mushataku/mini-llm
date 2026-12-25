@@ -233,7 +233,7 @@ w:いまのつまみ | \eta:動かす幅（イータ） | g:傾き | w':次の�
 <p class="out" id="toyout" aria-live="polite"></p>
 <div class="btns" style="margin-top:12px"><button type="button" class="main" id="toygo">1回動かす</button><button type="button" id="toyreset">最初に戻す</button></div>
 #end
-<div class="scroll" tabindex="0" role="region" aria-label="つまみ1個の学習を4回進めた表"><table><tr><th>回</th><th>つまみ</th><th>答え</th><th>誤差</th><th>傾き</th><th>次のつまみ</th></tr>{{gdrows}}</table></div>
+<div class="scroll" tabindex="0" role="region" aria-label="つまみ1個の学習を4回進めた表"><table><tr><th>動かした回数</th><th>つまみ</th><th>答え</th><th>誤差</th><th>傾き</th><th>次のつまみ</th></tr>{{gdrows}}</table></div>
 <p>誤差は、16から{{gd_last}}まで減りました。「3が正しい」とは、どこにも書いていません。それでも、つまみは、正解の6が出る3に近づきます。このくり返しを<b>学習</b>と呼びます。</p>
 #owari 学習とは、「誤差を出す、傾きを出す、つまみを少し動かす」のくり返しです。
 

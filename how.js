@@ -7,6 +7,10 @@ const line=(s,x1,y1,x2,y2,c=GRAY,w=1.5,o={})=>el(s,'line',{x1,y1,x2,y2,stroke:c,
 const fx=(v,n=2)=>v.toFixed(n).replace('-','−'),rad=d=>d*Math.PI/180;
 function arrow(s,x1,y1,x2,y2,c,w=3){const t=Math.atan2(y2-y1,x2-x1);line(s,x1,y1,x2,y2,c,w);el(s,'path',{d:`M${x2} ${y2}L${x2-11*Math.cos(t-.4)} ${y2-11*Math.sin(t-.4)}L${x2-11*Math.cos(t+.4)} ${y2-11*Math.sin(t+.4)}Z`,fill:c})}
 
+// 輪を写した点を、0が右・左回りになるように回す（写す向きは決まっていないので、ほかの図にそろえる）。キャンバスは下がプラス
+D.ks.forEach((_,i)=>{const q=D.frames[D.frames.length-1][i],a=Math.atan2(q[0][1],q[0][0]),c=Math.cos(a),d=Math.sin(a),turn=Math.sign(q[0][0]*q[1][1]-q[0][1]*q[1][0]);
+  for(const f of[...D.frames,...D.cutE])f[i]=f[i].map(([x,y])=>[x*c+y*d,-turn*(y*c-x*d)]);lim[i]=Math.max(...D.frames.flatMap(f=>f[i].flat().map(Math.abs)))*1.06});
+
 // 0時を右に置き、左回りに数える輪。o.hours=数字を書く o.arms=[角度,名前,色] o.arc=[始め,終わり,名前]
 function plane(box,o){const[s,W]=sheet(box,o.h||300,o.label),H=o.h||300,R=Math.min(104,(W-84)/2),X=x=>W/2+x*R,Y=y=>H/2-y*R,at=(d,r=1)=>[X(r*Math.cos(rad(d))),Y(r*Math.sin(rad(d)))];
   line(s,X(-1.12),Y(0),X(1.12),Y(0),'var(--line)');line(s,X(0),Y(-1.12),X(0),Y(1.12),'var(--line)');el(s,'circle',{cx:X(0),cy:Y(0),r:R,fill:'none',stroke:GRAY});
@@ -43,31 +47,31 @@ const F={
   d12:b=>{b.style.cssText='max-width:300px;margin:0 auto';dial(b,12,10,5);const s=b.firstChild;text(s,76,128,'10時',{style:INK+HALO+';font-weight:700'});text(s,140,102,'5時間');text(s,196,162,'3時',{style:INK+HALO+';font-weight:700'})},
   machine:b=>{const[s,W]=sheet(b,130,'2を入れると、つまみ1をかけて、2が出る'),m=W/2;el(s,'rect',{x:m-52,y:16,width:104,height:96,rx:8,fill:'none',stroke:GRAY,'stroke-width':1.5});el(s,'circle',{cx:m,cy:60,r:24,fill:'none',stroke:BLUE,'stroke-width':3});line(s,m,60,m-13,45,BLUE,3);text(s,m,104,'つまみ 1');
     text(s,m-88,50,'入れる数');text(s,m-88,72,'2',{style:INK+';font-size:20px'});arrow(s,m-76,66,m-56,66,GRAY,2);text(s,m+88,50,'答え');text(s,m+92,72,'2',{style:INK+';font-size:20px'});arrow(s,m+54,66,m+76,66,GRAY,2)},
-  valley:()=>valley('#valley',{label:'つまみ0から6までの誤差。36、16、4、0、4、16、36の谷の形',pts:[[0,36,'36',10,6],[1,16,'16'],[2,4,'4'],[3,0,'0',0,-10,'middle'],[4,4,'4',-10,-8,'end'],[5,16,'16',-10,-8,'end'],[6,36,'36',-10,6,'end']],more:(s,X,Y)=>text(s,X(3),Y(11),'谷の底')}),
+  valley:()=>valley('#valley',{label:'つまみ0から6までの誤差。36、16、4、0、4、16、36の谷の形',pts:[[0,36,''],[1,16,'16'],[2,4,'4'],[3,0,'0',0,-10,'middle'],[4,4,'4',-10,-8,'end'],[5,16,'16',-10,-8,'end'],[6,36,'36',-10,6,'end']],more:(s,X,Y)=>text(s,X(3),Y(11),'谷の底')}),
   zoom:b=>graph(b,{x:[.9,1.2],y:[12,18],xt:[.9,1,1.1,1.2],xf:v=>v.toFixed(1),yt:[12,14,16,18],xl:'つまみ',yl:'誤差（一部を拡大）',label:'つまみ1で誤差16、1.1で14.44',f:[[loss,GRAY]],pts:[[1,16,'16'],[1.1,14.44,'14.44']],more:(s,X,Y)=>{line(s,X(1),Y(16),X(1),Y(14.44),BLUE,2,DASH);line(s,X(1),Y(14.44),X(1.1),Y(14.44),BLUE,2,DASH);text(s,X(1.05),Y(14.44)+18,'0.1増やす');text(s,X(1)-6,Y(15.2)+5,'1.56減る',{'text-anchor':'end'})}}),
   tangent:()=>valley('#tangent',{label:'つまみ1の所で谷に触れる、傾き−16の線',f:[[loss,GRAY],[w=>16-16*(w-1),BLUE]],pts:[[1,16,'']],more:(s,X,Y)=>text(s,X(1.3),Y(20),'青い線の傾きは −16',{'text-anchor':'start'})}),
   dotfig:b=>{const[s,W]=sheet(b,150,'2かける4と、3かける5を足すと23'),m=W/2,q=[-60,60];q.forEach((d,i)=>{const[x,y]=[[2,4],[3,5]][i];[x,y].forEach((v,j)=>{el(s,'rect',{x:m+d-20,y:10+j*36,width:40,height:30,rx:4,fill:'none',stroke:j?BLUE:GRAY,'stroke-width':1.5});text(s,m+d,31+j*36,v)});text(s,m+d+26,48,'かける',{'text-anchor':'start'});text(s,m+d,102,`↓ ${x*y}`)});text(s,m,102,'足す');text(s,m,138,'8 と 15 を足して 23',{style:INK+';font-weight:700'})},
   matfig:b=>{const[s,W]=sheet(b,170,'並び2、3と、行列の1列目4、5、2列目1、0'),m=W/2-10,c=(x,y,t,k)=>{el(s,'rect',{x,y,width:36,height:30,rx:4,fill:'none',stroke:k,'stroke-width':2});text(s,x+18,y+21,t)};text(s,m-68,16,'入れる並び');text(s,m+44,16,'つまみの表');c(m-86,36,2,GRAY);c(m-86,72,3,GRAY);c(m+2,36,4,BLUE);c(m+2,72,5,BLUE);c(m+50,36,1,ORANGE);c(m+50,72,0,ORANGE);
-    text(s,m+20,122,'↓');text(s,m+68,122,'↓');c(m+2,132,23,BLUE);c(m+50,132,2,ORANGE);text(s,m-68,152,'内積');text(s,m-24,57,'×2');text(s,m-24,93,'×3')},
+    text(s,m+20,122,'↓');text(s,m+68,122,'↓');c(m+2,132,23,BLUE);c(m+50,132,2,ORANGE);text(s,m-68,152,'内積');text(s,m-24,57,'×');text(s,m-24,93,'×')},
   relufig:b=>graph(b,{x:[-4,4],y:[0,4],xt:[-4,-2,0,2,4],yt:[0,2,4],xl:'入れる数',yl:'出る数',label:'マイナスは0、プラスはそのまま',f:[[u=>Math.max(0,u),BLUE]],pts:[[3,3,'3を入れると3',-10,-4,'end'],[-2,0,'−2を入れると0',0,-12,'middle']]}),
-  bendfig:b=>graph(b,{x:[-4,4],y:[-24,24],xt:[-4,-2,0,2,4],yt:[-24,0,24],xl:'入れる数',yl:'出る数',label:'曲げないと1本の直線、曲げると折れ線',f:[[u=>6*u,GRAY,1],[u=>Math.max(0,2*u)*3,BLUE]],more:(s,X,Y)=>{text(s,X(-3.4)+6,Y(-21)+2,'曲げない（6倍）',{'text-anchor':'start'});text(s,X(-2.2),Y(0)-10,'曲げる')}}),
+  bendfig:b=>graph(b,{x:[-4,4],y:[-24,24],xt:[-4,-2,0,2,4],yt:[-24,0,24],xl:'入れる数',yl:'出る数',label:'曲げないと1本の直線、曲げると折れ線',f:[[u=>6*u,GRAY,1],[u=>Math.max(0,2*u)*3,BLUE]],more:(s,X,Y)=>{text(s,X(-2.6)+8,Y(-19)+2,'曲げない（6倍）',{'text-anchor':'start'});text(s,X(-2.2),Y(0)-10,'曲げる')}}),
   grid12:b=>{b.style.cssText='max-width:320px;margin:0 auto';const[s,W]=sheet(b,b.clientWidth+22,'12かける12のマス目。10時の5時間後は、そのうちの1マス'),z=(W-24)/12;for(let i=0;i<12;i++)for(let j=0;j<12;j++)el(s,'rect',{x:22+i*z+1,y:20+j*z+1,width:z-2,height:z-2,fill:i===10&&j===5?ORANGE:'var(--line)'});
-    text(s,22,14,'はじめの時刻 0〜11 →',{'text-anchor':'start'});text(s,10,W/2,'進む時間 0〜11 →',{transform:`rotate(90 10 ${W/2})`,style:INK});text(s,22+9.5*z,20+5.5*z+5,'10時の5時間後 →',{'text-anchor':'end'});text(s,22,W+12,'')},
+    text(s,22,14,'はじめの時刻 0〜11 →',{'text-anchor':'start'});text(s,22+9.5*z,20+5.5*z+5,'10時の5時間後 →',{'text-anchor':'end'});text(s,22,W+15,'↓ 進む時間 0〜11',{'text-anchor':'start'})},
   twoclock:b=>{b.innerHTML='<div class="two"><div></div><div></div></div>';const[p,q]=b.firstChild.children;p.style.cssText=q.style.cssText='max-width:260px;width:100%;margin:0 auto';dial(p,12,10,0);plane(q,{h:260,label:'0時が右、左回り。10時は右下',arms:[[300,'',BLUE]]});for(const x of[p,q]){const c=document.createElement('p');c.className='back';c.textContent=x===p?'0時が上、右回り':'0時が右、左回り';x.append(c)}},
   cosfig:b=>plane(b,{label:'300度の点の横の位置は0.5',more:(s,X,Y)=>{el(s,'path',{d:`M${X(0)} ${Y(0)}L${X(1)} ${Y(0)}L${X(.5)} ${Y(P10[1])}Z`,fill:BLUE,opacity:.2});line(s,X(.5),Y(P10[1]),X(.5),Y(0),ORANGE,2.5,DASH);line(s,X(0),Y(0),X(.5),Y(0),ORANGE,5)},arms:[[300,'',BLUE]],notes:[[.3,.14,'横 0.5']]}),
   sinfig:b=>plane(b,{label:'300度の点の縦の位置は−0.87',more:(s,X,Y)=>{line(s,X(0),Y(0),X(.5),Y(0),GRAY,3);line(s,X(.5),Y(0),X(.5),Y(P10[1]),ORANGE,5)},arms:[[300,'',BLUE]],notes:[[.26,.12,'0.5'],[.78,-.32,'縦'],[-.02,-.52,'長さ1']]}),
   plane12:b=>plane(b,{label:'12個の数字が輪の上に並ぶ。10は右下、5は左上',arms:[[300,'',BLUE],[150,'',BLUE]],notes:[[-.14,-.5,'(0.5, −0.87)'],[-.3,.52,'(−0.87, 0.5)']]}),
   scorefig:b=>bars(b,[2,2,-4],['10','5','＝'],-1,'点数は、10が2、5が2、＝が−4',()=>1),
   expfig:b=>graph(b,{x:[-4,2],y:[0,8],xt:[-4,-2,0,2],yt:[0,4,8],xl:'点数 s',yl:'eのs乗',label:'eのs乗。右へ行くほど急に増え、左でも0にはならない',f:[[Math.exp,BLUE]],pts:[[-4,Math.exp(-4),'0.02',4,-10],[0,1,'1',-4,-10,'end'],[1,Math.E,'2.72',-10,-4,'end'],[2,Math.E**2,'7.39',-10,4,'end']]}),
-  rotfig:b=>plane(b,{label:'300度の矢印を150度回すと、90度の矢印になる',arc:[300,450],arms:[[300,'',BLUE],[90,'',BLACK]],notes:[[.72,.36,'150度回す'],[-.06,-.56,'はじめ'],[-.42,.7,'回したあと']]}),
-  splitfig:b=>plane(b,{label:'10時の点は、横0.5と縦−0.87の矢印の和',more:(s,X,Y)=>{arrow(s,X(0),Y(0),X(.5),Y(0),ORANGE);arrow(s,X(.5),Y(0),X(.5),Y(P10[1]),ORANGE)},arms:[[300,'',BLUE]],notes:[[.25,.14,'横 0.5'],[.76,-.4,'縦'],[-.12,-.6,'10時の点']]}),
+  rotfig:b=>plane(b,{label:'300度の矢印を150度回すと、90度の矢印になる',arc:[300,450],arms:[[300,'',BLUE],[90,'',BLACK]],notes:[[.5,.3,'150度回す'],[-.06,-.56,'はじめ'],[-.2,.62,'あと']]}),
+  splitfig:b=>plane(b,{label:'10時の点は、横0.5と縦−0.87の矢印の和',more:(s,X,Y)=>{arrow(s,X(0),Y(0),X(.5),Y(0),ORANGE);arrow(s,X(.5),Y(0),X(.5),Y(P10[1]),ORANGE)},arms:[[300,'',BLUE]],notes:[[.25,.14,'横 0.5'],[.86,-.4,'縦 −0.87'],[-.12,-.6,'10時の点']]}),
   axisfig:b=>plane(b,{label:'横の矢印は150度、縦の矢印は240度へ回る',more:(s,X,Y)=>{line(s,X(0),Y(0),X(1),Y(0),BLUE,3,DASH);line(s,X(0),Y(0),X(0),Y(1),ORANGE,3,DASH)},arms:[[150,'',BLUE],[240,'',ORANGE]],notes:[[.56,.12,'横（前）'],[.3,.72,'縦（前）'],[-.42,.52,'横（あと）'],[.1,-.62,'縦（あと）']]}),
   ansfig:b=>plane(b,{label:'横0、縦1の点は、3時の点',arms:[[90,'',BLACK]],notes:[[.4,.62,'(0, 1)']]}),
   cand12:b=>bars(b,Array.from({length:12},(_,c)=>{const v=Math.sin(rad(30*c));return Math.abs(v)<1e-9?0:Math.abs(Math.abs(v)-1)<1e-9?Math.round(v):v}),Array.from({length:12},(_,c)=>c),3,'12個の候補の点数。3時が1でいちばん高い',i=>[3,9].includes(i)),
   lossfig:b=>graph(b,{x:[0,1],y:[0,5],xt:[0,.5,1],xf:v=>v,yt:[0,2,4],xl:'正解の確率',yl:'誤差',label:'確率1で誤差0。確率が0に近いほど、誤差は大きい',f:[[p=>p>0?-Math.log(p):99,BLUE]],pts:[[.18,-Math.log(.18),'確率0.18なら 1.71'],[1,0,'確率1なら 0',-4,-24,'end']]}),
-  decayfig:b=>graph(b,{x:[0,5000],y:[0,2],xt:[0,1000,3000,5000],xf:num,yt:[0,1,2],xl:'学習した回数',yl:'つまみの値',label:'2から始めて、1000回で0.74、だんだん0に近づく',f:[[n=>2*.999**n,BLUE]],pts:[[1000,2*.999**1000,(2*.999**1000).toFixed(2)]]}),
-  shadowfig:b=>{const[s,W]=sheet(b,220,'点(3,4)を矢印の向きへ写すと5'),u=Math.min(32,(W-60)/6),X=x=>W/2-2.4*u+x*u,Y=y=>196-y*u;line(s,X(-.3),Y(-.4),X(3.6),Y(4.8),'var(--line)',2);arrow(s,X(0),Y(0),X(.6*1.6),Y(.8*1.6),ORANGE);el(s,'circle',{cx:X(3),cy:Y(4),r:6,fill:BLUE});text(s,X(3)+12,Y(4)+14,'点 (3, 4)',{'text-anchor':'start'});text(s,X(.6)+16,Y(.6),'矢印の向き',{'text-anchor':'start'});text(s,X(1.3),Y(2.5),'ここまで5',{'text-anchor':'end'});
-    const q=[4.6,1.2],k=q[0]*.6+q[1]*.8,f=[k*.6,k*.8];el(s,'circle',{cx:X(q[0]),cy:Y(q[1]),r:5,fill:GRAY});line(s,X(q[0]),Y(q[1]),X(f[0]),Y(f[1]),GRAY,1.5,DASH);el(s,'circle',{cx:X(f[0]),cy:Y(f[1]),r:4,fill:GRAY});text(s,X(q[0]),Y(q[1])+22,'別の点なら');text(s,X(f[0])+8,Y(f[1])-8,'影',{'text-anchor':'start'})},
+  decayfig:b=>graph(b,{x:[0,5000],y:[0,2],xt:[0,1000,3000,5000],xf:num,yt:[0,1,2],xl:'学習した回数',yl:'つまみの値',label:'2から始めて、1000回で0.74、だんだん0に近づく',f:[[n=>2*.999**n,BLUE]],pts:[[1000,2*.999**1000,(2*.999**1000).toFixed(2)+'（2の0.368倍）']]}),
+  shadowfig:b=>{const[s,W]=sheet(b,200,'点(4,1)から矢印の線へ下ろすと、影の位置は3.2'),u=Math.min(36,(W-90)/5),X=x=>30+x*u,Y=y=>176-y*u;line(s,X(0),Y(0),X(3),Y(4),GRAY,1.5);line(s,X(0),Y(0),X(1.92),Y(2.56),ORANGE,5);arrow(s,X(0),Y(0),X(.6),Y(.8),BLACK);line(s,X(4),Y(1),X(1.92),Y(2.56),GRAY,1.5,DASH);
+    el(s,'circle',{cx:X(4),cy:Y(1),r:6,fill:BLUE});el(s,'circle',{cx:X(1.92),cy:Y(2.56),r:6,fill:ORANGE});text(s,X(4)+10,Y(1)+5,'点 (4, 1)',{'text-anchor':'start'});text(s,X(1.92)+12,Y(2.56)-6,'影。ここまで3.2',{'text-anchor':'start'});text(s,X(.6)+14,Y(.8)+18,'長さ1の矢印',{'text-anchor':'start'})},
   wave1:b=>{const[s,W]=sheet(b,190,'4回転の輪だけの点数。17時が1、45時が0.998'),X=c=>6+(W-12)*(c+.5)/D.P,Y=v=>98-60*v;line(s,4,98,W-4,98);for(let c=0;c<D.P;c++){const v=Math.cos(2*Math.PI*4*(c-17)/D.P);el(s,'rect',{x:X(c)-.8,width:Math.max(1.6,W/220),y:Math.min(98,Y(v)),height:Math.max(.5,Math.abs(60*v)),fill:c===17?ORANGE:BLUE})}
     text(s,X(17),14,'正解 17時');text(s,X(17),32,'1');text(s,X(45),14,'45時');text(s,X(45),32,'0.998');text(s,4,184,'候補 0時',{'text-anchor':'start'});text(s,W-4,184,'112時',{'text-anchor':'end'})}
 };
@@ -125,7 +129,7 @@ F.g3=()=>growth('#g3',[200,5000],{to:10000,xt:XT,label:'200回から5000回ま�
 const ex=[0,30,100,17];let nw=1;
 function waves(){const K=D.ks,rh=58,top=22,H=top+3*rh+190,[s,W]=sheet($('#waves'),H,`輪${nw}つぶんの波を重ねた図。正解の17時がいちばん高い`),X=q=>4+(W-8)*q/(D.P-1),f=(k,x)=>Math.cos(2*Math.PI*k*(x-17)/D.P),sum=x=>K.slice(0,nw).reduce((t,k)=>t+f(k,x),0)/nw;
   el(s,'line',{x1:X(17),x2:X(17),y1:18,y2:top+3*rh+8,stroke:ORANGE,'stroke-width':2,'stroke-dasharray':'4 3'});text(s,X(17),14,'正解 17時');
-  K.forEach((k,i)=>{const y=top+i*rh+38,on=i<nw,p=[];for(let x=0;x<=D.P-1;x+=.25)p.push(X(x)+','+(y-15*f(k,x)));el(s,'polyline',{points:p.join(' '),fill:'none',stroke:on?BLUE:'var(--line)','stroke-width':1.5});text(s,W-4,y-21,`${k}回転の輪`+(on?'':'（まだ重ねない）'),{'text-anchor':'end'})});
+  K.forEach((k,i)=>{const y=top+i*rh+38,on=i<nw,p=[];for(let x=0;x<=D.P-1;x+=.25)p.push(X(x)+','+(y-15*f(k,x)));el(s,'polyline',{points:p.join(' '),fill:'none',stroke:on?BLUE:GRAY,opacity:on?1:.6,'stroke-width':1.5});text(s,W-4,y-21,`${k}回転の輪`+(on?'':'（まだ重ねない）'),{'text-anchor':'end'})});
   let b=-1;for(let x=0;x<D.P;x++)if(x!==17&&(b<0||sum(x)>sum(b)+1e-9))b=x;
   const y0=top+3*rh+106,h=64;text(s,W-4,y0-h-14,nw>1?`${nw}つを重ねた点数`:'輪1つの点数',{style:INK+HALO+';font-weight:700','text-anchor':'end'});line(s,4,y0,W-4,y0);
   for(let x=0;x<D.P;x++){const q=sum(x);el(s,'rect',{x:X(x)-Math.min(2,W/300),y:q>0?y0-h*q:y0,width:Math.min(4,W/150),height:Math.max(.5,h*Math.abs(q)),fill:x===17?ORANGE:BLUE})}
@@ -142,12 +146,18 @@ const cuts=[['そのまま',D.cut.whole,0],['輪だけ残して、ほかを全�
 // 描き直し
 const xs=C.step;
 function wide(){document.querySelectorAll('.eq,.calc,.pair').forEach(e=>{if(e.scrollWidth>e.clientWidth+1){e.tabIndex=0;e.setAttribute('role','region');e.setAttribute('aria-label','式。横に動かせます')}else for(const a of['tabindex','role','aria-label'])e.removeAttribute(a)})}
-function drawAll(){for(const id in F)F[id]($('#'+id));wide();paint();grid();rings();ring($('#r1'),D.frames[D.frames.length-1][0],0,ex);cuts.forEach(([cs,e])=>cs.forEach((c,i)=>ring(c,D.cutE[e][i],i)));
+function wideTables(){document.querySelectorAll('.scroll').forEach(e=>e.toggleAttribute('data-wide',e.scrollWidth>e.clientWidth+1))}
+// 上下に並べた式: 名前へ引く線を、文字の中央に合わせる（文字の幅は、開いてみないと決まらない）
+function aim(){document.querySelectorAll('.pg').forEach(p=>{const mid=e=>{const r=e.getBoundingClientRect();return(r.left+r.right)/2},le=[...p.querySelectorAll('.le')],all=[...p.querySelectorAll('.up,.ul,.dn,.dl')];if(!p.clientWidth)return;
+  for(const e of all)e.style.margin=e.style.minWidth='';
+  const todo=all.map(e=>{const r=e.getBoundingClientRect(),up=e.className[0]==='u',col=e.style.gridColumn.split('/').map(Number),j=up?(col[1]?col[1]-3:col[0]-2)/2:(col[0]-3)/2;return[e,up,mid(le[j])-(up?r.right:r.left)]});
+  for(const[e,up,d]of todo){if(up)e.style.marginRight=-d+'px';else e.style.marginLeft=d+'px';if(/up|dn/.test(e.className))e.style.minWidth=`calc(100% ${up?'+':'-'} ${d}px)`}})}
+function drawAll(){aim();wideTables();for(const id in F)F[id]($('#'+id));wide();paint();grid();rings();ring($('#r1'),D.frames[D.frames.length-1][0],0,ex);cuts.forEach(([cs,e])=>cs.forEach((c,i)=>ring(c,D.cutE[e][i],i)));
   lines($('#cn'),xs,[{n:'忘れる力あり',c:BLUE,y:D.norm},{n:'忘れる力なし',c:'var(--s3)',y:D.norm0}],{max:80,tags:[{x:6000,y:67,t:'忘れる力なし'},{x:3400,y:42,t:'忘れる力あり'}]});
   lines($('#c1'),xs,[{n:'見せた問題',c:BLUE,y:C.train},{n:'隠した問題',c:ORANGE,y:C.test},{n:'忘れる力なし',c:'var(--s3)',y:C.nowd}],
     {zones:[{a:0,b:200,t:'①暗記'},{a:200,b:5000,t:'②長い停滞'},{a:5000,b:D.grok,t:'③急に解ける'},{a:D.grok,b:10000,t:'④満点のまま'}],tags:[{x:2500,y:.92,t:'見せた問題'},{x:2500,y:.16,t:'隠した問題'},{x:8600,y:.07,t:'忘れる力なし'}]});
   const marks=[{x:4000,t:'4,000回'},{x:D.grok,t:num(D.grok)+'回で99%'}];lines($('#u1'),xs,[{n:'正解率',c:ORANGE,y:C.test}],{marks});lines($('#u2'),xs,[{n:'輪の割合',c:BLUE,y:C.share}],{marks});sweep()}
 drawAll();
 // 折りたたみの中の式も、開いたときに幅を測る。上の帯には、いまの歩も出す
-document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',wide));
+document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{aim();wide();wideTables()}));
 addEventListener('scroll',()=>{let n='';for(const h of document.querySelectorAll('h2,h3')){if(h.getBoundingClientRect().top>=80)break;n=h.tagName==='H3'?h.firstChild.textContent:''}$('#now-ho').textContent=n?'｜'+n:''},{passive:true});

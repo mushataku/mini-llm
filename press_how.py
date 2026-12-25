@@ -115,6 +115,11 @@ def layout(g, w):
         t.forEach(([a,p],i)=>{if(p.left<r.left-1||p.right>r.right+1||p.top<r.top-2||p.bottom>r.bottom+2)out.push(name+' 切れ: '+a);
           t.slice(i+1).forEach(([b,q])=>{const x=Math.min(p.right,q.right)-Math.max(p.left,q.left),y=Math.min(p.bottom,q.bottom)-Math.max(p.top,q.top);if(x>2&&y>5)out.push(name+' 重なり: '+a+' / '+b)})});return out})''')
     assert not faults, f'{w}px: ' + '\n'.join(faults)
+    off = g.evaluate('''[...document.querySelectorAll('.pg')].flatMap(p=>{const mid=r=>(r.left+r.right)/2,le=[...p.querySelectorAll('.le')];return[...p.querySelectorAll('.up,.dn')].flatMap(e=>{
+        const r=e.getBoundingClientRect(),m=e.querySelector('math'),x=e.className==='up'?r.right:r.left,c=le.find(k=>k.textContent===m.textContent);return c&&Math.abs(x-mid(c.getBoundingClientRect()))<4?[]:[e.textContent]})})''')
+    assert not off, f'{w}px で、式から出る線が文字の中央から外れている: {off}'
+    turn = g.evaluate('D.ks.map((_,i)=>{const q=D.frames[D.frames.length-1][i];return Math.abs(q[0][1])<.01&&q[0][0]>0&&q[1][1]<0})')
+    assert all(turn), '輪の図が、0が右・左回りになっていない'
     wide = g.locator(':is(.calc,.pair)[tabindex]')
     n = sum(wide.nth(i).is_visible() for i in range(wide.count()))
     if n:

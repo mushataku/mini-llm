@@ -5,7 +5,7 @@
 #ho kigou | 記号としての数字 | AIにとって、/数字は/ただの記号
 #tatoe 読めない外国の文字が、カードに1つずつ書いてあります。どれが大きいか、どれが隣かは、見ても分かりません。
 #fig f-kigou | トケイから見た「10」「5」「＝」 | 考
-<div class="memos"><div><b>◇</b>10のこと</div><div><b>△</b>5のこと</div><div><b>☆</b>「＝」のこと</div></div>
+<div class="memos"><div><b>◇</b>10のこと</div><div><b>△</b>5のこと</div><div><b>☆</b>＝のこと</div></div>
 #end
 <p>「10の次が11」も「10は5より大きい」も、AIは知りません。計算するには、記号を数に変える必要があります。</p>
 #tokei 記号は、0から{{last}}までの{{P}}種類と、「＝」の1種類です。
@@ -109,7 +109,7 @@ a:数字（記号） | (\cos A, \sin A):その数字の点
 #ho memo | 答えを書く「＝」のメモ | 3枚のメモと、/答えを書く場所
 #tatoe 3人が1枚ずつメモを持っています。3人目が答えを書く係ですが、ほかの2人のメモは、まだ見ていません。
 #fig f-memo | 3つの記号が、1枚ずつメモになる | 人
-<div class="memos"><div>1番目<b>10</b>(0.5, −0.87)</div><div>2番目<b>5</b>(−0.87, 0.5)</div><div>3番目<b>＝</b>まだ何も知らない</div></div>
+<div class="memos"><div>1番目<b>10</b>(0.5, −0.87)</div><div>2番目<b>5</b>(−0.87, 0.5)</div><div>3番目<b>＝</b>まだ空</div></div>
 #end
 <p>答えは「＝」のメモに書く決まりです。だから、10と5のメモの中身を、「＝」のメモへ運ばなければなりません。</p>
 #owari 「＝」のメモに、ほかの2枚の中身を集めるのが、この章の目標です。
@@ -298,7 +298,7 @@ e^{s_1}:1番目の点数から作った数 | e^{s_3}:3番目の点数から作�
 <div class="hb"><span>\(a\) のメモ</span><i style="width:{{att_a}}"></i><span>{{att_a}}</span><span>\(b\) のメモ</span><i style="width:{{att_b}}"></i><span>{{att_b}}</span><span>＝ のメモ</span><i style="width:{{att_eq}}"></i><span>{{att_eq}}</span></div>
 #end
 #more トケイの Attention の細かい形
-<p>探し物、名札、中身は、32個の数の並びです。並びが長いと内積が大きくなりやすいので、点を \(\sqrt{32}\) で割ってから割合にします。この計算を4組、別々のつまみで同時に行います。1組をヘッドと呼びます。組ごとに違う集め方ができます。100時の30時間後での、組ごとの割合です。</p>
+<p>探し物、名札、中身は、32個の数の並びです。並びが長いと内積が大きくなりやすいので、点数を \(\sqrt{32}\) で割ってから割合にします。この計算を4組、別々のつまみで同時に行います。1組をヘッドと呼びます。組ごとに違う集め方ができます。100時の30時間後での、組ごとの割合です。</p>
 <div class="scroll" tabindex="0" role="region" aria-label="組ごとの割合"><table><tr><th>組</th><th>100のメモ</th><th>30のメモ</th><th>＝のメモ</th></tr>{{headrows}}</table></div>
 <p>集めた物は、行列で128個の並びに戻し、「＝」のメモに足します。元の中身を捨てずに足すこの形を、残差接続といいます。</p>
 #endmore
@@ -459,7 +459,7 @@ e^{s_1}:1番目の点数から作った数 | e^{s_3}:3番目の点数から作�
 #ho oreme | 折れ目を増やして曲線に近づける（MLP） | 2乗の曲線を、/折れ線で/まねる
 #tatoe 丸いおわんの形は、まっすぐな板を何枚もつなげば、だんだん近づきます。
 #fig foldfig | 折れ目を増やすほど、2乗の曲線に近づく
-<div class="seg" id="fseg" role="group" aria-label="折れ目の数"><button type="button" aria-pressed="true">折れ目1個</button><button type="button" aria-pressed="false">3個</button><button type="button" aria-pressed="false">7個</button></div>
+<div class="seg" id="fseg" role="group" aria-label="折れ目の数"><button type="button" aria-pressed="true">1個</button><button type="button" aria-pressed="false">3個</button><button type="button" aria-pressed="false">7個</button></div>
 <div class="draw" id="folds"></div>
 <p class="out" id="foldout" aria-live="polite"></p>
 #end
@@ -600,7 +600,7 @@ g_y & * & x & = & g
 g_y:答えについての傾き | x:入れる数（答えの増え方） | g:つまみの傾き
 #end
 #fig chainfig | 出口から入り口へ、かけながら戻る | 人
-<div class="memos"><div>つまみ<b>−16</b></div><div>← 2をかける</div><div>答え<b>−8</b></div></div>
+<div class="memos"><div>つまみ<b>−16</b></div><div>←<br>2をかける</div><div>答え<b>−8</b></div></div>
 #end
 #more トケイの、実際の動かし方（AdamW）
 <p>傾きをそのまま使わず、つまみごとに、傾きの最近の平均 \(G\) と、傾きの2乗の最近の平均 \(R\) を持ちます。毎回、\(G\) は「0.9倍して、新しい傾きの0.1倍を足す」、\(R\) は「0.98倍して、新しい傾きの2乗の0.02倍を足す」と直します。</p>
