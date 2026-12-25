@@ -57,7 +57,7 @@ def split(seed, frac):
     return perm[:n], perm[n:]
 
 
-def train(seeds, wds, frac, steps, out, lr=1e-3, every=100, dev='cuda'):
+def train(seeds, wds, frac, steps, out, lr=1e-3, every=100, dev='cuda', stop=False):
     p = init(seeds, dev)
     ab, y = table(dev)
     sp = [split(s, frac) for s in seeds]
@@ -79,6 +79,8 @@ def train(seeds, wds, frac, steps, out, lr=1e-3, every=100, dev='cuda'):
                     row[n] = x.gather(1, i).mean(1).tolist()
                 log.append(row)
                 snaps[t] = p['E'][:, :P].detach().half().cpu()
+                if stop and all(a > 0.99 for a, w in zip(row['test_acc'], wds) if w):
+                    break  # 重み減衰のある全員が初見の問題を解けたら終える
         loss = nll(forward(p, ab[tr]), y[tr]).mean(1).sum()
         gs = torch.autograd.grad(loss, list(p.values()))
         with torch.no_grad():  # AdamW を手書き
@@ -103,6 +105,7 @@ if __name__ == '__main__':
     a.add_argument('--wds', default='1,1,1,0')
     a.add_argument('--frac', type=float, default=0.3)
     a.add_argument('--steps', type=int, default=10000)
+    a.add_argument('--stop', action='store_true')
     a.add_argument('--out', default='runs/main')
     z = a.parse_args()
-    train([int(s) for s in z.seeds.split(',')], [float(w) for w in z.wds.split(',')], z.frac, z.steps, z.out)
+    train([int(s) for s in z.seeds.split(',')], [float(w) for w in z.wds.split(',')], z.frac, z.steps, z.out, stop=z.stop)

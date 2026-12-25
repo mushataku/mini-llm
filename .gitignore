@@ -2,3 +2,5 @@ runs/*.pt
 runs/*.log
 __pycache__/
 .pytest_cache/
+runs/shots/
+runs/preview.html
