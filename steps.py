@@ -20,7 +20,9 @@ KINDS = {'人': '人が値を決めた例。学習で得た値ではありませ
 
 
 def math(src):
-    return mathml.inline(src.strip().replace('*', r'\times '))
+    out = mathml.inline(src.strip().replace('*', r'\times '))
+    # かっこは伸ばさない（右肩の数がつくと開き側だけが伸びる）。行列のかっこは伸ばす
+    return re.sub(r'(?<!</mtable>)<mo>([()])</mo>(?!<mtable)', r'<mo stretchy="false">\1</mo>', out)
 
 
 def fold(title):
@@ -133,7 +135,7 @@ def render(text):
     nav, body = [], []
     for i, c in enumerate(chs):
         mine = [n for n, h in enumerate(hos, 1) if h['ch'] == i + 1]
-        span = f' <span>歩{mine[0]}〜{mine[-1]}</span>' if mine else ''
+        span = f' <span>歩{mine[0]}' + (f'〜{mine[-1]}' if mine[1:] else '') + '</span>' if mine else ''
         nav.append(f'<li><a href="#{c["name"]}">{plain(c["title"])}{span}</a></li>')
         body += [f'<h2 id="{c["name"]}">{i + 1}. {fold(c["title"])}</h2>', chart(chs, i),
                  f'<p class="gain"><b class="lab">この章で分かること</b>{c["gain"]}</p>', *c['body']]

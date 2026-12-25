@@ -11,7 +11,7 @@ import pytest
 PAGE = pathlib.Path('docs/how-it-works.html').read_text(encoding='utf-8')
 BODY = PAGE[PAGE.index('<main>'):PAGE.index('<h2 id="words">')]
 OPS = {'×': '*', '·': '@', '÷': '/', '−': '-', '⁡': '', '°': '*DEG', '=': '==', '|': ''}
-MANY = ('かっこをほどく', '並べ替えた', '同じ位置どうしを足す形にする', '同じ位置どうしをかける形にする')  # 1つの操作で、式の何か所もが変わる行
+MANY = ('かっこをほどく', '並べ替えた', '同じ位置どうしを足す形にする', '1つ1つに0.5をかける形にする', '同じ位置どうしをかける形にする')  # 1つの操作で、式の何か所もが変わる行
 
 
 ENV = dict(cos=math.cos, sin=math.sin, ln=math.log, sqrt=math.sqrt, max=max, ReLU=lambda u: max(0, u), DEG=math.pi / 180, V=lambda *a: np.array(a, float), __builtins__={})
@@ -120,7 +120,7 @@ def test_numbers_and_letters_line_up():
 FIRST = {'mod': 'amari', 'つまみ': 'tumami', '誤差': 'gosa', '2乗': 'gosa', '微分': 'bibun', '傾き': 'bibun', 'η': 'haba', 'ベクトル': 'narabi', '内積': 'naiseki', '行列': 'gyoretu',
          'ReLU': 'relu', 'max': 'relu', '≒': 'marume', '隠した問題': 'kakusu', '正解率': 'seikai', '当てずっぽう': 'atezuppo', 'cos': 'cos', 'sin': 'sin', '埋め込み': 'umekomi',
          '128個': 'hyakunijuhachi', '名札': 'nafuda', '探し物': 'sagasi', 'softmax': 'softmax', 'α': 'softmax', 'Attention': 'mazeru', '加法定理': 'tate', 'MLP': 'oreme', '確率': 'kakuritu', 'ln': 'log',
-         '忘れる力': 'tidimu', 'グロッキング': 'kyuni', 'ω': 'hayasa', '回転の輪': 'hayasa', '干渉': 'kasane'}
+         '忘れる力': 'tidimu', 'グロッキング': 'kyuni', 'ω': 'hayasa', '回転の輪': 'hayasa', '干渉': 'kasane', '学習率': 'haba', 'フーリエ': 'nami'}
 
 
 def test_no_word_before_its_step():

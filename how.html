@@ -25,7 +25,7 @@ button:disabled{color:var(--sub);cursor:default;border-style:dashed}button.main:
 td,th{vertical-align:top}
 math{font-size:1.08em}.eq{overflow-x:auto;overflow-y:hidden;max-width:40em;margin:0 0 1.1em;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
 .eq math{display:block math;width:max-content;min-width:100%;margin:0}.eq mtd{padding:.25em 0;text-align:left}.eq mtd:first-child{text-align:right}.eq .mat mtd{padding:.1em .4em;text-align:center}
-.eq[tabindex]::after{content:"→ 横に動かせます";display:block;position:sticky;left:0;width:max-content;font-size:.875rem;line-height:1.6;color:var(--sub);margin-top:4px}
+:is(.eq,.calc,.pair)[tabindex]::after{content:"→ 横に動かせます";display:block;position:sticky;left:0;width:max-content;font-size:.875rem;line-height:1.6;color:var(--sub);margin-top:4px}
 .eq:focus-visible,.scroll:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
 td{font-variant-numeric:tabular-nums}.words :is(td,th):first-child{min-width:8em}
 a.open{display:inline-block;min-height:44px;padding:10px 16px;line-height:1.4;border-radius:8px;background:var(--btn);color:var(--onbtn);font-weight:700;text-decoration:none}
@@ -39,7 +39,7 @@ nav{margin:24px 0;background:var(--card);border:1px solid var(--line);border-rad
 .kind{font-size:.875rem;line-height:1.5;margin:12px 0 0;color:var(--sub);font-weight:700}
 .calc,.pair{max-width:40em;margin:0 0 1.4em;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);overflow-x:auto}
 .lhs{margin:4px 0 0;line-height:1.6}
-.ln{display:grid;grid-template-columns:1.4em max-content;gap:0 4px;padding:6px 0;line-height:1.5}.ln .why{grid-column:2;font-size:.875rem;color:var(--sub);width:0;min-width:100%}
+.ln{display:grid;grid-template-columns:1.4em minmax(max-content,1fr);gap:0 4px;padding:6px 0;line-height:1.5}.ln .why{grid-column:2;font-size:.875rem;color:var(--sub);width:0;min-width:100%}
 @media (min-width:640px){.ln{grid-template-columns:1.4em max-content minmax(9em,1fr);gap:0 24px;align-items:baseline}.ln .ex{margin-left:-20px}.ln .why{grid-column:3;width:auto;text-align:right}}
 .pg{display:grid;line-height:1.5;align-items:center}.pg .nu,.pg .le{text-align:center;padding:4px 2px;white-space:nowrap}.pg .le{padding-top:0}.pg .nu math{color:var(--ink)}
 .pg :is(.up,.ul,.dn,.dl){font-size:.875rem;align-self:stretch}.pg :is(.up,.dn) math{margin-right:.4em}
@@ -52,8 +52,9 @@ summary{padding:10px 0;cursor:pointer;line-height:1.6}summary:focus-visible{outl
 .memos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:.875rem;line-height:1.6}.memos div{border:1px solid var(--ctl);border-radius:6px;padding:8px 2px;min-width:0}.memos b{display:block;font-size:1rem}
 .loop{list-style:none;margin:0;padding:0;max-width:none}.loop li{margin:0;border:1px solid var(--ctl);border-radius:8px;padding:10px 12px;line-height:1.5}.loop li+li{margin-top:28px;position:relative}.loop li+li::before{content:"↓";position:absolute;top:-28px;left:0;right:0;text-align:center;line-height:28px}.loop small{display:block;font-size:.875rem;color:var(--sub)}.back{margin:8px 0 0;text-align:center;line-height:1.6}
 .cut{display:grid;gap:20px}.cut .r{display:grid;grid-template-columns:repeat(3,64px);gap:4px;margin:4px 0}.cut p{margin:0;line-height:1.5}
-@media (max-width:359px){.calc,.pair{padding:12px 8px;font-size:.9375rem}.ln{grid-template-columns:1.1em max-content}.pg .nu,.pg .le{padding-left:1px;padding-right:1px}}
-.scroll+p,.scroll+.more{margin-top:1.1em}td.now,tr.now td{font-weight:700}
+@media (max-width:420px){.pair{padding-left:8px;padding-right:8px}.pg .nu,.pg .le{padding-left:1px;padding-right:1px}}
+@media (max-width:359px){.calc,.pair{padding:12px 8px;font-size:.9375rem}.ln{grid-template-columns:1.1em minmax(max-content,1fr)}.pg .nu,.pg .le{padding-left:1px;padding-right:1px}}
+.scroll+p,.scroll+.more,.scroll+.calc,.scroll+figure{margin-top:1.1em}td.now,tr.now td{font-weight:700}
 </style>
 </head>
 <body>
@@ -61,7 +62,7 @@ summary{padding:10px 0;cursor:pointer;line-height:1.6}summary:focus-visible{outl
 <main>
 <h1>小さいAI<wbr>「トケイ（仮）」は、<wbr>何を<wbr>しているのか</h1>
 <p>「トケイ（仮）」という小さいAIの実験を、AIを初めて学ぶ人に向けて説明します。{{n_ho}}の「歩」に分けました。1歩で新しく出てくる物は、1つだけです。</p>
-<p>どの歩も、たとえ、図、小さい数での手計算、式、の順に進みます。前もって要るのは、高校数学の最初のほうまでです。微分や三角関数は、使う直前に説明します。</p>
+<p>どの歩も、たとえから始めます。計算のある歩では、小さい数での手計算を先に見せて、そのあとに、文字の式を出します。前もって要るのは、高校数学の最初のほうまでです。微分や三角関数は、使う直前に説明します。</p>
 <p>先に自分で予想したい人は、<a href="clock-1.html#guess">実験ページ</a>へどうぞ。このページには、答えが書いてあります。</p>
 <p>読む時間の目安は、{{minutes}}分です。章ごとに区切って読めます。「もっと詳しく」は、飛ばしても続きが読めます。実験のコードも、この説明も、AIのClaudeが作りました。</p>
 <nav aria-label="目次" data-chrome><b>目次</b><ol><!--NAV--></ol><a href="#words">言葉の一覧と出典</a></nav>

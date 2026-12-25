@@ -125,8 +125,8 @@ def facts(d, data, hero):
         return comma(next(r['step'] for r in main['log'] if r[key][hero] >= 1))
 
     f = dict(P=P, last=P - 1, n_params=comma(data['n_params']), n_all=comma(data['n_all']), n_train=comma(data['n_train']),
-             n_test=comma(len(te)), D=c.D, H=c.H, M=c.M, chance=pct(1 / P), run=comma(cfg['steps']),
-             grok=comma(g), memo=full('train_acc'), full=full('test_acc'), tr0=pct(at(main, hero, 'train_acc', 0)))
+             n_test=comma(len(te)), D=c.D, chance=pct(1 / P), run=comma(cfg['steps']),
+             grok=comma(g), memo=full('train_acc'), full=full('test_acc'))
     f |= dict(gdrows=one_knob(), hrows=slope_by_step(), gd_last=one_knob_end()) | twelve()
 
     # つまみの内訳: 行列の名前(本文の記号)・段・大きさ
@@ -141,8 +141,7 @@ def facts(d, data, hero):
         out, _, att = c.forward(p, torch.tensor([[[A, B_]]]), cache=True)
     f['headrows'] = rows([(h + 1, *(f'{x:.3f}' for x in att[0, h, 0])) for h in range(c.H)])
     top = out[0, 0].double().topk(2)
-    gap = (top.values[0] - top.values[1]).item()
-    f |= dict(y1=f'{top.values[0]:.2f}', y2=f'{top.values[1]:.2f}', c2=top.indices[1].item(), ygap=f'{gap:.2f}', yratio=f'{math.exp(gap) / 1e4:,.0f}万')
+    f |= dict(y1=f'{top.values[0]:.2f}', y2=f'{top.values[1]:.2f}', c2=top.indices[1].item())
     f |= dict(ln=f'{math.log(P):.2f}', l0=f"{at(main, hero, 'train_loss', 0):.2f}", lt1000=f"{at(main, hero, 'test_loss', 1000):.1f}")
 
     def small(x):
@@ -153,11 +152,10 @@ def facts(d, data, hero):
 
     # 学習の途中
     share = dict(zip(data['curves']['step'], data['curves']['share']))
-    for s, name in ((0, '0'), (200, '200'), (1000, '1000'), (4000, '4000'), (5000, '5000'), (6000, '6000'), (g, 'g'), (10000, 'e')):
-        f['te' + name] = pct(at(main, hero, 'test_acc', s))
-        f['sh' + name] = pct(share[s])
-        f['nm' + name] = f"{at(main, hero, 'norm', s):.1f}"
-        f['np' + name] = f"{at(pair, 0, 'norm', s):.1f}"
+    steps = {'0': 0, '200': 200, '1000': 1000, '4000': 4000, '5000': 5000, '6000': 6000, 'g': g, 'e': cfg['steps']}
+    f |= {'te' + n: pct(at(main, hero, 'test_acc', s)) for n, s in steps.items()}
+    f |= {'sh' + n: pct(share[steps[n]]) for n in ('0', '1000', '4000', 'g', 'e')}
+    f |= dict(nm200=f"{at(main, hero, 'norm', 200):.1f}", nme=f"{at(main, hero, 'norm', cfg['steps']):.1f}", npe=f"{at(pair, 0, 'norm', cfg['steps']):.1f}")
 
     # 忘れる力の有無(2組)。組の中は、最初のつまみも見せた問題も同じ（学習前の間違いの大きさが一致する）
     same = math.isclose
@@ -169,7 +167,7 @@ def facts(d, data, hero):
               second=comma(grok_step(main['log'], 1)), keep1000=f'{0.999 ** 1000:.3f}')
 
     # 教える量
-    for q in {x['frac'] for x in data['sweep']}:
+    for q in (0.3, 0.35, 0.6):
         st = sorted(x['step'] for x in data['sweep'] if x['frac'] == q and x['step'])
         f[f'q{round(q * 100)}'] = f'{comma(st[0])}〜{comma(st[-1])}回' if st else 'なし'
     end = few['log'][-1]
@@ -193,7 +191,7 @@ def facts(d, data, hero):
     x = cut(1, ks1)
     assert len(ks) == len(ks1) == 3
     f |= dict(one=f'{pct(min(one))}〜{pct(max(one))}', two=f'{pct(min(two))}〜{pct(max(two))}', ks1='・'.join(map(str, ks1)),
-              cut=pct(data['cut']['no_ring']), keep=pct(data['cut']['only_ring']), cut_rnd=pct(data['cut']['no_random']),
+              cut=pct(data['cut']['no_ring']), whole=pct(data['cut']['whole']), keep=pct(data['cut']['only_ring']), cut_rnd=pct(data['cut']['no_random']),
               cut1=pct(x['no_ring']), keep1=pct(x['only_ring'], 1), cut1_rnd=pct(x['no_random']))
 
     # 輪の上の点が、等間隔の角度からどれだけずれているか。回る向きは写す面しだいなので、合うほうを使う
@@ -208,12 +206,8 @@ def facts(d, data, hero):
             f |= dict(turn_a=f'{turn[0]:.0f}', turn_b=f'{turn[1]:.0f}')
     f['off'] = f'{math.degrees(sum(off) / len(off)):.1f}'
 
-    # ここから下は測定でなく計算: 例の角度と、波を重ねたときに2番目に高い所
-    u = 360 / P
-    f |= dict(one_deg=f'{u:.1f}', a_deg=f'{A * u:.1f}', b_deg=f'{B_ * u:.1f}', ab_deg=f'{(A + B_) * u:.1f}',
-              r_deg=f'{(A + B_) * u - 360:.1f}', k_deg=f'{ks[0] * u:.1f}')
-    f |= dict(w130=f'{130 * ks[0] * u:.1f}', w17=f'{17 * ks[0] * u:.1f}', turn_t=f'{ks[0] * B_ * u - 360:.0f}',
-              c13=f'{math.cos(2 * math.pi * ks[1] * 28 / P):.2f}', rand3=pct(3 / 56))
+    # ここから下は測定でなく計算: 波を重ねたときに2番目に高い候補の点数
+    f |= dict(rand3=pct(3 / 56), turn_t=f'{ks[0] * B_ * 360 / P - 360:.0f}')
     for m in (1, 2, 3):
         f[f'w{m}'] = f'{max(sum(math.cos(2 * math.pi * k * x / P) for k in ks[:m]) / m for x in range(1, P)):.3f}'
     # 出口の点数を波に分けた結果(look.py が測った物)

@@ -153,7 +153,7 @@ const lim=D.ks.map((_,i)=>Math.max(...D.frames.flatMap(f=>f[i].flat().map(Math.a
 let pos=0,raf=0,lastT=0;
 // 時計 i の向きから見た点 pts を1枚に描く。hi の数字は大きい点と名札で示す
 function ring(c,pts,i,hi=[]){
-  const r=devicePixelRatio||1,S=c.clientWidth,cs=getComputedStyle(document.documentElement);if(!S)return;if(c.width!==Math.round(S*r))c.width=c.height=Math.round(S*r);
+  const r=devicePixelRatio||1,S=c.clientWidth,cs=getComputedStyle(document.documentElement);if(!S)return;const px=Math.round(S*r);if(c.width!==px||c.height!==px)c.width=c.height=px;
   const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,S,S);
   const p=pts.map(q=>q.map(v=>S/2+v/lim[i]*S/2));
   g.strokeStyle=cs.getPropertyValue('--s1');g.globalAlpha=.55;g.lineWidth=1;g.beginPath();order[i].forEach((n,j)=>g[j?'lineTo':'moveTo'](...p[n]));g.closePath();g.stroke();
