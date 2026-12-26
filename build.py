@@ -2,7 +2,7 @@
 
 python build.py [出力先のフォルダ。既定は docs]
   story.html -> story.html（はじめに読むお話） / page.html -> clock-1.html（実験ページ） / how.html（枠）・how/*.txt（原稿）・how.js・gofun.js（図）・fold.js（章の開け閉め） -> how-it-works.html（解説ページ）
-  parts.css・parts.js は両方のページに入る
+  parts.css・parts.js は両方のページに入る。board.css・board.js（直接編集と、質問・独り言）はお話のページだけ
 """
 import glob
 import hashlib
@@ -133,7 +133,8 @@ def public_copy(src, out):
 
 def fill(html, out, data):
     """部品とデータを入れて書く。"""
-    html = html.replace('/*CSS*/', text('parts.css').rstrip()).replace('/*PARTS*/', text('parts.js').rstrip())
+    for mark, part in (('/*CSS*/', 'parts.css'), ('/*PARTS*/', 'parts.js'), ('/*BOARDCSS*/', 'board.css'), ('/*BOARD*/', 'board.js')):
+        html = html.replace(mark, text(part).rstrip())
     out.write_text(html.replace('/*DATA*/null', json.dumps(data, separators=(',', ':'))), encoding='utf-8', newline='\n')
 
 

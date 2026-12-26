@@ -24,6 +24,7 @@ figure{margin:24px 0 28px}
 .links{display:flex;flex-wrap:wrap;gap:12px}.links a{display:inline-block;min-height:44px;padding:10px 16px;line-height:1.4;border:1px solid var(--btn);border-radius:8px;font-weight:700;text-decoration:none}
 a:focus-visible,h2:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
 .small{font-size:.875rem;line-height:1.7;color:var(--sub)}
+/*BOARDCSS*/
 </style>
 <noscript><style>figure:has(.js),.quiz{display:none}</style></noscript>
 </head>
@@ -34,13 +35,13 @@ a:focus-visible,h2:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
 <p>テスト前に、過去問の答えを丸暗記したことはありませんか。同じ問題が出れば満点です。でも、数字を1つ変えられたら、もう解けません。</p>
 <p>AIにも、同じ疑いがあります。ChatGPTのようなAIは、大量の文章を例として見て、賢くなりました。質問に答えられるのは、分かっているからでしょうか。それとも、とんでもない量を丸暗記しているだけでしょうか。</p>
 <p>答えを見るだけでは、区別がつきません。どちらでも正解は出せるからです。確かめるには中をのぞくしかありませんが、ChatGPTは大きすぎて、とても全部は追えません。</p>
-<p>そこで、<b>中を全部のぞけるくらい小さいAI</b>を、一から作りました。知りたかったのは、これです。</p>
+<p>そこで、<b>中を全部のぞけるくらい小さいAI</b>を、一から作りました。実験そのものは自分で思いついたものではなく、<a href="https://arxiv.org/abs/2301.05217">2023年の論文</a>が調べた問題を、自分の手でやり直したものです。知りたかったのは、これです。</p>
 <p class="ask">丸暗記していたAIが、途中から「分かる」ようになることはあるのか。あるなら、そのとき中で何が変わるのか。</p>
 
 <h2>選んだのは、<wbr>時計の足し算</h2>
 <p>10時の5時間後は、15時ではなく3時です。1周したら0に戻る、この足し算をAIに解かせます。</p>
 <figure><p class="ft">10時から5時間進むと、3時</p><div class="dial js" id="dial"></div></figure>
-<p>言葉ではなく、わざわざこんな地味な問題にしたのには、理由が2つあります。</p>
+<p>言葉ではなく、わざわざこんな地味な問題なのには、理由が2つあります。</p>
 <ul class="why">
 <li><b>「見たことのない問題」を、はっきり決められる</b>実験では1周を{{P}}時間にしたので、問題は全部で{{n_all}}問です。どれを見せて、どれを見せていないかが、1問残らず分かります。言葉だと、「似た文をどこかで見たのでは」という疑いを消せません。</li>
 <li><b>正しい解き方を、人間が知っている</b>AIの中で何かを見つけたとき、それがちゃんとした解き方なのか、答え合わせができます。</li>
@@ -108,9 +109,9 @@ a:focus-visible,h2:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
 </ul>
 
 <h2>もっと知りたい人へ</h2>
-<p>この現象は、<a href="https://arxiv.org/abs/2201.02177">2022年の論文</a>で報告され、グロッキングと呼ばれています。同じ足し算をするAIの中を調べた<a href="https://arxiv.org/abs/2301.05217">2023年の論文</a>もあります。今回は、それを自分たちの手で起こして、中を確かめました。</p>
+<p>この現象は、<a href="https://arxiv.org/abs/2201.02177">2022年の論文</a>で報告され、グロッキングと呼ばれています。同じ足し算をするAIの中を調べた<a href="https://arxiv.org/abs/2301.05217">2023年の論文</a>もあります。問題の決め方も、中の調べ方も、この論文をもとにしています。発見は論文のもので、ここではそれを自分たちの手で起こして確かめました。</p>
 <p class="links"><a href="how-it-works.html">数式で確かめる</a><a href="clock-1.html">実験のデータを見る</a></p>
-<p class="small">実験のコードも、この文章も、AIのClaudeが作りました。</p>
+<p class="small">実験のコードと、この文章のもとは、AIのClaudeが作りました。</p>
 </div>
 </main>
 <script>
@@ -165,6 +166,7 @@ let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWid
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',draw);
 addEventListener('beforeprint',()=>{told=true;$('#rest').hidden=false;$('#gt').textContent='1万回までの正解率';draw()});
 addEventListener('scroll',()=>{let n='';document.querySelectorAll('h2').forEach(h=>{if(h.offsetParent&&h.getBoundingClientRect().top<80)n=h.textContent});$('#sec').textContent=n?'｜'+n:''},{passive:true});
+/*BOARD*/
 </script>
 </body>
 </html>
