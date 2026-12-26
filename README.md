@@ -9,6 +9,7 @@
   - お話のページは、作者が画面で直せて（左が Markdown、右が表示）、だれでも質問・独り言を書ける。見る側の画面は `board.js`・`board.css`、編集の画面は `editor.js`・`editor.css`（作者が「編集する」を押したときだけ読む `docs/editor.js` に、`build.py` がまとめる）、受け口は `board/src/Code.gs`（Google Apps Script・無料）。公開した文・下書き・書き込みは受け口の側にあり、この repo には入らない
     - **画面で一度「公開」すると、見る人に出る文は `story.html` ではなく公開した文になる。`story.html` の文を直す前に `python board/remote.py list <合言葉の控え>`** で公開中の文を見る。`story.html` の直しを出すには、取り込んでから画面の「前の版」→「ページの最初の文に戻す」
     - 図・クイズ・表・下の帯は、本文では `【図: 名前】` のような目印の1行。名前は `story.html` の `data-fig`。足す・変えるときは、公開中の文の目印も直す
+    - 公開した版は Markdown から組むので、`story.html` に HTML で足した書式（style・class・タグ）は公開版に出ない。見た目は CSS に書く（見出しの `<wbr>` だけは、文が同じなら引き継ぐ）
     - 試験: `press_board.py`（実ブラウザ。受け口は `board/fake.js` で手元に立てる）／公開中の受け口は `board/remote.py check`
     - 受け口を直したら `cd board && clasp push -f && clasp create-version "<一言>" && clasp update-deployment <board.js の /s/ と /exec の間> -V <版>`。前の版の番号を渡せば戻る。止めるときは `clasp delete-deployment <同じ id>`（お話はそのまま読める）
     - 公開の写しは、ページ（`docs/story-public.html`）と一緒に `docs/editor.js` も出す（公開先の名前は `build.py` の `EDITOR`）
