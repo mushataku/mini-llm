@@ -6,7 +6,7 @@ r"""式を書くための小さな記法を MathML に変える（外部の読�
 import html
 import re
 
-LETTERS = dict(alpha='α', theta='θ', eta='η', lambda_='λ', omega='ω', pi='π', phi='φ', psi='ψ', partial='∂', ell='ℓ', R='ℝ')
+LETTERS = dict(alpha='α', theta='θ', eta='η', lambda_='λ', omega='ω', pi='π', phi='φ', psi='ψ', partial='∂', Delta='Δ', ell='ℓ', R='ℝ')
 SIGNS = dict(cdot='·', times='×', in_='∈', le='≤', ge='≥', ne='≠', approx='≈', gets='←', to='→', then='⇒', dots='…', top='⊤', quad=' ')
 WORDS = {'cos', 'sin', 'ln', 'softmax', 'ReLU', 'mod', 'max', 'argmax'}
 TOKEN = re.compile(r'\\\\|\\[A-Za-z]+|\\[{}]|\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?|[぀-ヿ㐀-鿿々]+|\s+|.', re.S)
@@ -61,6 +61,8 @@ class Parser:
             return '<mo form="prefix" lspace="0" rspace="0">−</mo>'
         if t[0].isdigit():
             return f'<mn>{t}</mn>'
+        if t == '‖':
+            return '<mo stretchy="false" lspace="0" rspace="0">‖</mo>'
         if t[0] != '\\':
             if t.isalpha():
                 return f'<mi>{t}</mi>' if t.isascii() else f'<mtext>{t}</mtext>'

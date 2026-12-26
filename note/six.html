@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>数字6個で見る、ワカルの数式</title>
+<title>ワカルの定式化（N = 6）</title>
 <!-- 元は note/six.html。直したら python note/six.py -->
 <style>
 /*CSS*/
@@ -18,43 +18,67 @@ math{font-size:1.15em}
 @media(max-width:374px){.eq{padding:14px 10px}.eq math{font-size:1.02em}}
 .k{color:var(--btn)}.k mi{font-weight:700}
 .small{font-size:.875rem;line-height:1.7;color:var(--sub)}
+.t{overflow-x:auto}.t table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.t th,.t td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.t th:first-child,.t td:first-child{text-align:left}
+.eq math{font-size:1.12em}@media(max-width:374px){.eq math{font-size:.95em}}.t{overflow-x:auto}.t table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.t th,.t td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.t th:first-child,.t td:first-child{text-align:left}
+.eq math{font-size:1.12em}@media(max-width:374px){.eq math{font-size:.95em}}.eq mtd{math-style:normal}.t{overflow-x:auto;margin:12px 0 20px}.t table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.t table{font-size:.9375rem}.t th,.t td{padding:6px 5px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.t th:first-child,.t td:first-child{text-align:left}
+.eq math{font-size:1.12em}@media(max-width:374px){.eq math{font-size:.95em}}.eq mtd{math-style:normal}.t{overflow-x:auto;margin:12px 0 20px}.t table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.t table{font-size:.875rem}.t math{font-size:1em}.t th,.t td{padding:6px 5px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.t th:first-child,.t td:first-child{text-align:left}
 </style>
 </head>
 <body>
-<div class="bar">数字6個で見る、ワカルの数式</div>
+<div class="bar">ワカルの定式化（N = 6）</div>
 <main>
-<h1>数字6個で見る、<wbr>ワカルの数式</h1>
+<h1>ワカルの定式化<wbr>（N = 6）</h1>
+<p>巡回群 \(ℤ_N\) の足し算を、1層の Transformer に少数の例から推定させる問題です。式は \(N = 6\) で書きます。実際に走らせたのは \(N = 113\) で、式の形は同じです。</p>
 
-<h2>1. 解く問題</h2>
-<p>1周が6時間の時計で、\(a\) と \(b\) を足します。6をこえたら、6を引きます。</p>
-\[ 4 + 5 = 9 \quad \to \quad 9 - 6 = 3 \]
-<p>問題は全部で36問。11問だけ見せて、残りは隠します。</p>
+<h2>1. 問題</h2>
+<p>未知の関数</p>
+\[ f(a, b) = a + b \mod N \]
+<p>の値を、全 \(N^2 = 36\) 点のうち無作為に選んだ11点（集合 \(D\)）だけで与え、残り25点を当てさせます。\(a, b\) はただの番号として渡すので、大小や周期の情報は入りません。</p>
 
-<h2>2. 最小にしたい物</h2>
-<p>つまみ全部をまとめて \(\theta\) と書きます。</p>
-\[ L(\theta) = - \frac{1}{11} \sum_{\text{見せた11問}} \text{log}  p(\text{正解}) \]
-<p>\(p(\text{正解})\) は、ワカルが正解につけた確率。全問で1なら、\(L = 0\)。</p>
-<p>これに「つまみを小さく保つ」を足して、最小にします。</p>
-\[ L(\theta) + \frac{\lambda}{2} \sum_i \theta_i^2 \]
-
-<h2>3. 確率の出し方</h2>
-<p>\(a\) と \(b\) を入れてから、確率が出るまで。<b>青い文字が、つまみ</b>です。</p>
+<h2>2. モデル</h2>
+<p>条件付き確率 \(p(c | a, b)\) を、次の関数形で仮定します。<b>青がフィットするパラメータ</b>です。</p>
 <ol class="st">
-<li><b>① 数字を、点に置きかえる</b>\[ a \to 《z_a》 \quad b \to 《z_b》 \]</li>
-<li><b>② 2つの点を混ぜる</b>\[ r = 《z_0》 + w_a 《A》 z_a + w_b 《A》 z_b \]\(w_a\) と \(w_b\) は、どちらをどれだけ見るかの割合。</li>
-<li><b>③ 曲げる</b>\[ h = r + 《B》  \max(0,  《C》 r + 《d_1》) + 《d_2》 \]\(\max(0,  x)\) は、\(x\) がマイナスなら0にする計算。</li>
-<li><b>④ 1〜6の答えに、点数をつける</b>\[ s_c = 《u_c》 \cdot h \]</li>
-<li><b>⑤ 点数を、確率に直す</b>\[ p(c) = \frac{e^{s_c}}{e^{s_1} + e^{s_2} + \dots + e^{s_6}} \]</li>
+<li><b>入力:「a, b, =」の3つを ℝ<sup>128</sup> のベクトルに</b>\[ x_1 & = 《E_a》 + 《P_1》 \\ x_2 & = 《E_b》 + 《P_2》 \\ x_3 & = 《E_=》 + 《P_3》 \]</li>
+<li><b>Attention: 重みつき平均を4組</b>\[ q_j^{(i)} & = \frac{1}{\sqrt{32}} (《Q^{(i)}》 x_3) \cdot (《K^{(i)}》 x_j) \\ α_j^{(i)} & = \frac{e^{q_j^{(i)}}}{e^{q_1^{(i)}} + e^{q_2^{(i)}} + e^{q_3^{(i)}}} \\ r & = x_3 + \sum_{i=1}^{4} \sum_{j=1}^{3} α_j^{(i)} 《O^{(i)}》 《V^{(i)}》 x_j \]</li>
+<li><b>MLP: 成分ごとの非線形</b>\[ h = r & + 《W_2》 \max(0, 《W_1》 r + 《b_1》) \\ & + 《b_2》 \]</li>
+<li><b>出力: エネルギー −U<sub>c</sub>·h、温度1のボルツマン分布</b>\[ p(c | a, b) = \frac{e^{《U_c》 \cdot h}}{\sum_{c'=0}^{N-1} e^{《U_{c'}》 \cdot h}} \]</li>
 </ol>
 
-<h2>4. つまみの直し方</h2>
-<p>\(g\) は、つまみを少し上げたときに \(L\) がどれだけ増えるか。増えるなら下げ、減るなら上げます。</p>
-\[ \theta \gets \theta - \eta  g - \eta \lambda \theta \]
-<p>最後の \(\eta \lambda \theta\) が、0へ引き戻す分。<b>学習は、この1行を1万回くり返すだけ</b>です。</p>
+<h2>3. パラメータの数</h2>
+<div class="t"><table><thead><tr><th></th><th>形</th><th>N = 6</th><th>N = 113</th></tr></thead><tbody><tr><td>\(《E》\)</td><td>\((N+1) \times 128\)</td><td>896</td><td>14,592</td></tr><tr><td>\(《P》\)</td><td>\(3 \times 128\)</td><td>384</td><td>384</td></tr><tr><td>\(《Q》, 《K》, 《V》, 《O》\)</td><td>\(4 \times 4 \times 32 \times 128\)</td><td>65,536</td><td>65,536</td></tr><tr><td>\(《W_1》\)</td><td>\(512 \times 128\)</td><td>65,536</td><td>65,536</td></tr><tr><td>\(《b_1》\)</td><td>\(512\)</td><td>512</td><td>512</td></tr><tr><td>\(《W_2》\)</td><td>\(128 \times 512\)</td><td>65,536</td><td>65,536</td></tr><tr><td>\(《b_2》\)</td><td>\(128\)</td><td>128</td><td>128</td></tr><tr><td>\(《U》\)</td><td>\(N \times 128\)</td><td>768</td><td>14,464</td></tr><tr><td><b>合計</b></td><td></td><td><b>199,296</b></td><td><b>226,688</b></td></tr>
+<tr><td>データ点</td><td></td><td>11</td><td>3,831</td></tr></tbody></table></div>
+<p>データよりパラメータが桁違いに多い、ひどい劣決定問題です。\(D\) を完全に再現する解は無数にあり、その大半は残りの点を外します。</p>
 
-<h2>5. おもしろい所</h2>
-<p>どの式にも「角度」や「輪」は出てきません。それなのに、数字113個の本物では、①の点 \(z\) に輪ができました。</p>
-<p class="small">本物も同じ形の式で、数字が113個、つまみが226,688個になります。見やすくするために省いた物: 何番目の数字かの印、②が4組あること、割合 \(w\) の出し方（これもつまみで決まる）、\(g\) の大きさをそろえる工夫。</p>
+<h2>4. 目的関数</h2>
+<p>1点あたりの負の対数尤度です。</p>
+\[ L = - \frac{1}{11} \sum_{(a, b) \in D} \ln p(f(a, b) | a, b) \]
+<p>これに、全パラメータへの調和ポテンシャルを足します。原点中心のガウス事前分布を置いた、MAP推定と同じ形です。</p>
+\[ J = L & + \frac{\lambda}{2} ( ‖《E》‖^2 + ‖《P》‖^2 \\ & + \sum_i ‖《Q^{(i)}》‖^2 + \sum_i ‖《K^{(i)}》‖^2 \\ & + \sum_i ‖《V^{(i)}》‖^2 + \sum_i ‖《O^{(i)}》‖^2 \\ & + ‖《W_1》‖^2 + ‖《b_1》‖^2 \\ & + ‖《W_2》‖^2 + ‖《b_2》‖^2 \\ & + ‖《U》‖^2 ) \]
+
+<h2>5. 学習＝時間発展</h2>
+<p>ポテンシャル \(J\) の中の過減衰運動です。初期値は、行列の全成分が独立に平均0・分散1/128の正規乱数、\(《b_1》 = 《b_2》 = 0\)。</p>
+\[ \frac{d 《E》}{d t} & = - \frac{\partial L}{\partial 《E》} - \lambda 《E》 \\ \frac{d 《P》}{d t} & = - \frac{\partial L}{\partial 《P》} - \lambda 《P》 \\ \frac{d 《Q^{(i)}》}{d t} & = - \frac{\partial L}{\partial 《Q^{(i)}》} - \lambda 《Q^{(i)}》 \\ \frac{d 《K^{(i)}》}{d t} & = - \frac{\partial L}{\partial 《K^{(i)}》} - \lambda 《K^{(i)}》 \\ \frac{d 《V^{(i)}》}{d t} & = - \frac{\partial L}{\partial 《V^{(i)}》} - \lambda 《V^{(i)}》 \\ \frac{d 《O^{(i)}》}{d t} & = - \frac{\partial L}{\partial 《O^{(i)}》} - \lambda 《O^{(i)}》 \\ \frac{d 《W_1》}{d t} & = - \frac{\partial L}{\partial 《W_1》} - \lambda 《W_1》 \\ \frac{d 《b_1》}{d t} & = - \frac{\partial L}{\partial 《b_1》} - \lambda 《b_1》 \\ \frac{d 《W_2》}{d t} & = - \frac{\partial L}{\partial 《W_2》} - \lambda 《W_2》 \\ \frac{d 《b_2》}{d t} & = - \frac{\partial L}{\partial 《b_2》} - \lambda 《b_2》 \\ \frac{d 《U》}{d t} & = - \frac{\partial L}{\partial 《U》} - \lambda 《U》 \]
+<p>実際の計算は、これを \(\Delta t = \eta = 10^{-3}\)、\(\lambda = 1\) で1万ステップ進めます。ただし勾配の項だけは、成分ごとに「勾配の移動平均 ÷ 二乗平均の平方根」に置きかえます（AdamW）。そのため、厳密な \(J\) の勾配流ではありません。</p>
+
+<h2>6. 何が起きたか（N = 113）</h2>
+<div class="t"><table><thead><tr><th>ステップ</th><th>Dの正解率</th><th>残りの正解率</th><th>ノルム</th></tr></thead><tbody>
+<tr><td>0</td><td>0.9%</td><td>0.9%</td><td>42.0</td></tr>
+<tr><td>200</td><td>100%</td><td>1.5%</td><td>60.3</td></tr>
+<tr><td>5,000</td><td>100%</td><td>17.2%</td><td>48.5</td></tr>
+<tr><td>6,000</td><td>100%</td><td>57.8%</td><td>45.0</td></tr>
+<tr><td>7,000</td><td>100%</td><td>99.9%</td><td>37.3</td></tr>
+<tr><td>10,000</td><td>100%</td><td>100%</td><td>29.2</td></tr>
+</tbody></table></div>
+<p>200ステップで \(L \approx 0\) に落ち、そのあと何千ステップも残りの点は外したまま。それが急に全部当たります。\(\lambda = 0\) では、1万ステップでも2.2%のままでした。ノルムは、全パラメータを1本のベクトルと見た長さです。</p>
+<p>読み方としては、\(L \approx 0\) のほぼ縮退した谷に落ちたあと、弱い調和ポテンシャルに引かれて、ノルムの小さい解へ移った、と考えるのが自然です。</p>
+<p>移った先では、埋め込みに少数のフーリエ成分が立っていました。</p>
+\[ 《E_n》 \approx \sum_{k = 4, 13, 28} ( & A_k \cos \frac{2 \pi k n}{113} \\ & + B_k \sin \frac{2 \pi k n}{113} ) \]
+<p>\(ℤ_{113}\) の既約表現です。足し算が、位相の足し算に化けます。モデルにも目的関数にも、周期性は一切書いていません。この3成分を消すと正解率は0.9%に落ち、この3成分だけ残せば100%のままです。</p>
+<p class="small">結果の表と3成分は、同じ設定で乱数だけ変えた3体のうちの1体。ほかの2体のうち1体も1万ステップまでに100%に届き、もう1体は5.1%でした。N = 6 は式を書くための例で、この形では走らせていません。先行研究: arXiv 2201.02177、2301.05217。</p>
 </main>
 </body>
 </html>
