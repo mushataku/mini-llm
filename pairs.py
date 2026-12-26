@@ -48,13 +48,17 @@ class Net(torch.nn.Module):
             Q=r(d, d), K=r(d, d), V=r(d, d), O=r(d, d), W1=r(d, 4 * d), b1=torch.nn.Parameter(torch.zeros(4 * d)),
             W2=r(4 * d, d), b2=torch.nn.Parameter(torch.zeros(d)))) for _ in range(layers))
 
-    def forward(self, s, look=False):
+    def forward(self, s, look=False, hide=()):
+        """hide に入れた位置は、ほかの位置から見えなくする。"""
         x, (n, t), atts = self.E[s] + self.P, s.shape, []
         cut = lambda y: y.view(n, t, self.h, -1).transpose(1, 2)  # noqa: E731
+        shut = torch.ones(t, t, device=s.device).triu(1).bool()
+        shut[:, list(hide)] = True
+        shut.fill_diagonal_(False)
         for b in self.blocks:
             q, k, v = cut(x @ b['Q']), cut(x @ b['K']), cut(x @ b['V'])
             a = q @ k.mT / math.sqrt(k.shape[-1])
-            a = a.masked_fill(torch.ones(t, t, device=s.device).triu(1).bool(), -math.inf).softmax(-1)
+            a = a.masked_fill(shut, -math.inf).softmax(-1)
             x = x + (a @ v).transpose(1, 2).reshape(n, t, -1) @ b['O']
             x = x + torch.relu(x @ b['W1'] + b['b1']) @ b['W2'] + b['b2']
             atts.append(a[:, :, -1])  # 最後の文字が、どこを見たか
