@@ -104,8 +104,8 @@ def init(seeds, d, m):
     return {k: torch.stack([p[k] for p in out]).to(DEV).requires_grad_() for k in out[0]}
 
 
-def net(p, s):
-    """s (S,n,t) -> 最後の文字の次の数字の点数 (S,n,10)。個体は互いに混ざらない。"""
+def net(p, s, tap=lambda i, a: a):
+    """s (S,n,t) -> 最後の文字の次の数字の点数 (S,n,10)。個体は互いに混ざらない。tap(層, 見る割合) で覗く・替える。"""
     S, n, t = s.shape
     d = p['E'].shape[-1]
     x = p['E'][torch.arange(S, device=s.device)[:, None, None], s] + p['P'][:, None]
@@ -114,6 +114,7 @@ def net(p, s):
     for i in range(LAYERS):
         q, k, v = (mul(x, p[f'{c}{i}']).view(S, n, t, HEADS, -1).transpose(2, 3) for c in 'QKV')
         a = (q @ k.mT / math.sqrt(d // HEADS)).masked_fill(mask, -math.inf).softmax(-1)
+        a = tap(i, a)
         x = x + mul((a @ v).transpose(2, 3).reshape(S, n, t, d), p[f'O{i}'])
         x = x + mul(torch.relu(mul(x, p[f'W{i}']) + p[f'b{i}'][:, None]), p[f'w{i}']) + p[f'c{i}'][:, None]
     return x[:, :, -1] @ p['U']
