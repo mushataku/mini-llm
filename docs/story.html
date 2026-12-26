@@ -225,7 +225,7 @@ addEventListener('scroll',()=>{let n='';document.querySelectorAll('h2').forEach(
 // お話ページの「公開した版の表示」「質問・独り言（だれでも）」と、作者の帯。受け口は board/src/Code.gs、編集の画面は editor.js。$・draw は story.html が持つ
 (()=>{
 const API='https://script.google.com/macros/s/AKfycbymJRRD9USf1Wn146H5Fc11slBYZTccDlr5SHSiQ3a3nkbAyLRzScTNaXfss51274o/exec';
-const SAY={key:'作者用の合言葉が合いませんでした。',busy:'混み合っています。少し待って、もう一度送ってください。',fast:'書き込みが続いたので、少し止めています。10分ほど待ってください。',full:'書き込みがいっぱいです。今は新しく書けません。',closed:'今は、書き込みを止めています。',name:'その名前は使えません。別の名前にしてください。',empty:'文を入れてください。',long:'文が長すぎます。',gone:'相手が、もう消えています。',bad:'うまく読み取れませんでした。',disk:'受け口の保存場所がいっぱいで、保存できませんでした。',net:'送れませんでした。文は残してあります。もう一度押してください。'};
+const SAY={key:'作者用の合言葉が合いませんでした。',busy:'混み合っています。少し待って、もう一度送ってください。',fast:'書き込みが続いたので、少し止めています。10分ほど待ってください。',full:'書き込みがいっぱいです。今は新しく書けません。',closed:'今は、書き込みを止めています。',name:'その名前は使えません。別の名前にしてください。',empty:'文を入れてください。',long:'文が長すぎます。',gone:'相手が、もう消えています。',bad:'うまく読み取れませんでした。',disk:'受け口で保存できませんでした（保存場所がいっぱいのこともあります）。少し待って、もう一度送ってください。',net:'送れませんでした。文は残してあります。もう一度押してください。'};
 const mem={get(k){try{return localStorage.getItem('mini-llm.'+k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem('mini-llm.'+k):localStorage.setItem('mini-llm.'+k,v)}catch{}}};
 const json=(k,d)=>{try{return JSON.parse(mem.get(k))||d}catch{return d}};
 const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
@@ -251,7 +251,7 @@ const norm=s=>s.replace(/\s/g,''),mark=s=>norm(s.normalize('NFKC'));
 const figs=new Map([...main.querySelectorAll('[data-fig]')].map(e=>[mark(e.dataset.fig),e]));
 const orig={top:[...main.childNodes].filter(n=>n!==rest),rest:[...rest.childNodes]};
 const stash=make('div');stash.hidden=true;document.body.append(stash);  // 本文に無い図の置き場。図を描くコードが見失わないように
-const LINK=/^(https:\/\/[^\s"<>]+|(story|how-it-works|clock-1)\.html(#[\w-]*)?)$/;
+const LINK=/^https:\/\/[^\s"<>]+$/;
 function inline(s){const out=[],re=/\*\*([^]+?)\*\*|~~([^]+?)~~|\*(?![\s*])([^*\n]+?)\*|\[([^\]\n]*)\]\(((?:[^()\s]|\([^()\s]*\))*)\)/g;let at=0,m;
   const plain=t=>t.split('\n').forEach((x,i)=>{if(i)out.push(make('br'));if(x)out.push(document.createTextNode(x))});
   while(m=re.exec(s)){plain(s.slice(at,m.index));at=re.lastIndex;const[all,b,del,i,label,href]=m;
@@ -290,7 +290,7 @@ function render(md){const top=[],low=[],used=new Set;let out=top,small=false;
     else{const bold=c.t==='ul'&&c.v.every(x=>/^\*\*[^\n]+\*\*\n/.test(x)),e=make(c.t,bold?'why':'');
       for(const x of c.v){const li=make('li'),i=bold?x.indexOf('**\n'):-1;li.append(...(bold?[wrap('b',x.slice(2,i)),...inline(x.slice(i+3))]:inline(x)));e.append(li)}
       push(e,c)}}
-  if(low.length)low.splice(low.findIndex(e=>/^H/.test(e.nodeName))+1,0,yours);  // 予想の答え合わせは、最初の見出しのすぐ下
+  if(low.length)low.splice(low.findIndex(e=>/^H\d$/.test(e.nodeName))+1,0,yours);  // 予想の答え合わせは、最初の見出しのすぐ下
   return{top,rest:low}}
 
 // 節の札。書き込みは札で行き先を覚える。公開した版は版が札を持ち、最初の文は見出しの文から作る
@@ -311,12 +311,12 @@ function drawBar(){bar.hidden=!owner||editing;document.body.classList.toggle('ow
   const row=make('div','row');
   row.append(btn('編集する',edit,'main'),
     btn(closed?'書き込みを再開':'書き込みを止める',async e=>{const b=e.currentTarget;b.disabled=true;try{take(await call({a:'open',v:closed}))}catch(x){tell(why(x))}b.disabled=false}),
-    btn('この端末の編集をやめる',()=>{if(!confirm('この端末から編集ボタンを消します。また編集するには、専用リンクを開いてください。'))return;key=null;owner=false;mem.set('key',null);mem.set('edit',null);drawBar();drawNotes()}));
+    btn('この端末の編集をやめる',()=>{if(!confirm('この端末から編集ボタンを消します。また編集するには、専用リンクを開いてください。'))return;key=null;owner=false;mem.set('key',null);drawBar();drawNotes()}));
   bar.replaceChildren(make('p','msg','編集モード（拓也だけに見えます）'),row)}
 function tell(t){const m=bar.querySelector('.msg');if(m)m.textContent=t}
 let loading;
 async function edit(){tell('開いています…');
-  try{loading||=new Promise((ok,ng)=>{const s=make('script');s.src='editor.js?v=9afa61d1';s.onload=ok;s.onerror=()=>{loading=null;s.remove();ng(Error('net'))};document.head.append(s)});await loading}
+  try{loading||=new Promise((ok,ng)=>{const s=make('script');s.src='editor.js?v=ec181748';s.onload=ok;s.onerror=()=>{loading=null;s.remove();ng(Error('net'))};document.head.append(s)});await loading}
   catch{return tell('編集の画面を読み込めませんでした。もう一度押してください。')}
   if(editing)return;
   try{take(await call({a:'list'}))}catch{}  // つながらなければ、読み込み済みの版から始める

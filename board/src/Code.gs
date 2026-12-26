@@ -21,7 +21,7 @@ function doPost(e) {
     const owner = typeof q.key === 'string' && hash_(q.key) === OWNER_HASH;
     if (q.key && !owner) return reply_({ error: 'key' });
     let error;
-    try { error = act_(q, owner, store, Date.now()); } catch (_) { error = 'disk'; }
+    try { error = act_(q, owner, store, Date.now()); } catch (e) { console.error(e); error = 'disk'; }
     return reply_(error ? { error } : list_(store.getProperties(), owner));
   } finally {
     lock.releaseLock();
@@ -86,7 +86,8 @@ function advance_(q, store, make) {
   if (hist.some(h => h.id === q.id)) return null;  // 送り直し
   if (!q.force && q.base !== (hist.length ? hist[0].id : '')) return 'moved';
   store.setProperty('hist', JSON.stringify([make(), ...hist].slice(0, MAX.versions)));
-  store.deleteProperty('draft');
+  const draft = JSON.parse(store.getProperty('draft') || 'null');
+  if (draft && Array.isArray(q.was) && q.was.includes(draft.id)) store.deleteProperty('draft');  // 別の端末の下書きは残す
   sweep_(store);
   return null;
 }

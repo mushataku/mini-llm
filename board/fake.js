@@ -14,6 +14,7 @@ const props = {
   deleteProperty: k => data.delete(k),
 };
 const box = vm.createContext({
+  console,
   PropertiesService: { getScriptProperties: () => props },
   LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock() {} }) },
   Utilities: { DigestAlgorithm: {}, Charset: {}, computeDigest: (_, s) => [...sha(s)].map(b => (b > 127 ? b - 256 : b)) },

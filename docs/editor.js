@@ -117,6 +117,7 @@ function save(asked){clearTimeout(timer);return run(async()=>{
   was=[id];ctx.take(r);settled(text);say('下書きを保存しました（見る人には出ません）。')})}
 
 /* ---- 公開 ---- */
+const others=r=>r.draft?'別の端末の下書きは、消さずに残しています。':'';
 /** 公開の前に目印を確かめる。stop は公開できない理由、ask は確かめてから公開する物 */
 function check(text){
   const blocks=chunks(text),marks=blocks.filter(c=>c.t==='fig').map(c=>mark(c.v)),ask=[],stop=[];
@@ -133,14 +134,16 @@ function publish(){clearTimeout(timer);return run(async()=>{
   if(ask.length&&!confirm(`${ask.join('\n')}\n\nこのまま公開しますか？`))return say('公開していません。');
   const now=ctx.data(),keys=inherit(ctx.pairs(now.doc,now.keys),ctx.pairs(text,[]).map(p=>p[1]),ctx.hash);
   if(sent?.text!==text)sent={text,id:rid()};  // 返事が来なかった公開の押し直しは、同じ版として扱う
-  const send=force=>call({a:'publish',id:sent.id,text,keys,base,force});
+  const send=force=>call({a:'publish',id:sent.id,text,keys,base,was,force});
   say('公開しています…');
   let r;
   try{r=await send(false)}catch(x){
     if(x.message!=='moved')return say(`公開できません。${why(x)}`);
     if(!confirm('別の端末で先に公開されています。このまま公開すると、その版の上に重ねます（前の版は「前の版」に残ります）。公開しますか？'))return say('公開していません。');
     try{r=await send(true)}catch(y){return say(`公開できません。${why(y)}`)}}
-  base=r.v;was=[''];ctx.take(r);settled(text);say('公開しました。見る人のページに出ています。')})}
+  const id=sent.id;sent=null;base=r.v;was=[''];ctx.take(r);
+  if(r.v!==id)return say('この文は前に公開できていて、今はそのあとの版が出ています。もう一度「公開する」を押すと、この文が出ます。');
+  settled(text);say('公開しました。見る人のページに出ています。'+others(r))})}
 
 /* ---- 前の版 ---- */
 const when=t=>new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(t);
@@ -154,11 +157,13 @@ function list(){
   if(r.doc)acts.append(btn('ページの最初の文に戻す',()=>restore('')));
   if(r.draft||dirty)acts.append(btn('下書きを捨てる',()=>discard()));
   hist.replaceChildren(make('p','hint',rows.length?'戻すと、その版が見る人に出ます。版は直近の6つまで残ります。':'まだ一度も公開していません。'),...rows,acts)}
-function restore(v){if(!confirm('この版を、見る人に出しますか？編集欄の文もこの版に置き換わります（下書きは消えます）。'))return;
+function restore(v){if(!confirm('この版を、見る人に出しますか？編集欄の文もこの版に置き換わります（この端末の下書きは消えます）。'))return;
   clearTimeout(timer);return run(async()=>{
-    let r;try{r=await call({a:'restore',v,id:rid(),base:ctx.data().v})}catch(x){return say(`戻せません。${why(x)}`)}
-    ctx.take(r);base=r.v;was=[''];load(r.doc||initial());hist.hidden=true;say('前の版に戻しました。')})}
-function discard(){if(!confirm('下書きを捨てて、公開中の文に戻しますか？'))return;
+    let r;try{r=await call({a:'restore',v,id:rid(),base:ctx.data().v,was})}catch(x){
+      if(x.message!=='moved')return say(`戻せません。${why(x)}`);
+      ctx.take(await call({a:'list'}));list();return say('別の端末で先に公開されていました。一覧を取り直したので、もう一度選んでください。')}
+    ctx.take(r);base=r.v;was=[''];load(r.doc||initial());hist.hidden=true;say('前の版に戻しました。'+others(r))})}
+function discard(){const d=ctx.data().draft;if(!confirm(`${d&&!was.includes(d.id)?'別の端末で保存した下書きがあります。':''}下書きを捨てて、公開中の文に戻しますか？`))return;
   clearTimeout(timer);return run(async()=>{
     let r;try{r=await call({a:'draft',id:rid(),text:null,was,force:true})}catch(x){return say(`捨てられません。${why(x)}`)}
     ctx.take(r);base=r.v;was=[''];load(r.doc||initial());hist.hidden=true;say('下書きを捨てました。')})}

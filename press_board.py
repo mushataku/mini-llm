@@ -81,10 +81,10 @@ def rules():
     assert api(a='draft', id='draft002', text='別の端末', base='', was=[''], key=KEY) == {'error': 'draft'}
     assert api(a='draft', id='draft003', text='続き', base='', was=['draft001', 'lost0000'], key=KEY)['draft']['text'] == '続き'
     assert api(a='restore', id='restore1', v='pubver01', base='', key=KEY) == {'error': 'moved'}
-    r = api(a='restore', id='restore1', v='pubver01', base='pubver02', key=KEY)
-    assert r['doc'] == long and r['draft'] is None
-    r = api(a='restore', id='restore2', v='', base='restore1', key=KEY)
-    assert r['doc'] == '' and r['history'][0]['original']
+    r = api(a='restore', id='restore1', v='pubver01', base='pubver02', was=[''], key=KEY)
+    assert r['doc'] == long and r['draft']['text'] == '続き'  # この端末が知らない下書きは、版を進めても残る
+    r = api(a='restore', id='restore2', v='', base='restore1', was=['draft003'], key=KEY)
+    assert r['doc'] == '' and r['history'][0]['original'] and r['draft'] is None
     base = 'restore2'
     for i in range(10, 18):
         base = pub(i, f'版{i}', base)['v']
@@ -393,15 +393,16 @@ def editing(b):
     g.yes = True
 
     # 危ない HTML とリンクは、ただの文字
-    bad = '<img src=x onerror=alert(1)><script>alert(2)</script> [a](javascript:alert(3)) [b](http://example.com/) [c](data:text/html,x) [d](https://example.com/ok) [e](how-it-works.html)'
+    bad = '<img src=x onerror=alert(1)><script>alert(2)</script> [a](javascript:alert(3)) [b](http://example.com/) [c](data:text/html,x) [d](https://example.com/ok) [e](how-it-works.html)'  # 相対の名前は公開先で切れるので、リンクにしない
     put(g, first + '\n' + bad + '\n')
     publish(g)
     n = len(g.ask)
     v.reload()
     shows(v, '<img src=x')
+    shows(v, '[e](how-it-works.html)')
     v.locator('#quiz button').nth(0).click()
     assert v.locator('main img,main script').count() == 0
-    assert [a for a in v.locator('main a').evaluate_all('x=>x.map(a=>a.getAttribute("href"))') if 'example' in a or 'how' in a or ':' in a][-2:] == ['https://example.com/ok', 'how-it-works.html']
+    assert [a for a in v.locator('main a').evaluate_all('x=>x.map(a=>a.getAttribute("href"))') if 'example' in a or 'how' in a or ':' in a][-1:] == ['https://example.com/ok']
     assert not v.locator('main a[href^="javascript"],main a[href^="data"],main a[href^="http:"]').count() and len(g.ask) == n
     quiet(g, v)
     v.context.close(), g.context.close()
@@ -493,6 +494,51 @@ def two_devices(b):
     c.yes = True
     publish(c)
     assert 'Cの下書き' in api(a='list')['doc'] and len(api(a='list', key=KEY)['history']) == 2
+    quiet(a, c)
+    a.context.close(), c.context.close()
+
+    # 下書きだけある端末の文は、別の端末が公開しても消えない
+    wipe()
+    a, c = open_editor(author(b)), open_editor(author(b))
+    put(a, first + '\nAの書きかけ。\n')
+    said(a, '下書きを保存しました')
+    put(c, first + '\nCの公開文。\n')
+    said(c, '別の端末の下書きがある')
+    publish(c)
+    said(c, '別の端末の下書きは、消さずに残しています')
+    now = api(a='list', key=KEY)
+    assert 'Cの公開文' in now['doc'] and 'Aの書きかけ' in now['draft']['text']
+
+    # 「この版に戻す」の間に別の端末が公開していたら、一覧を取り直して、もう一度で戻る
+    put(c, first + '\nCの二つめ。\n')
+    said(c, '別の端末の下書きがある')
+    publish(c)
+    c.get_by_role('button', name='前の版').click()
+    c.locator('.ed-hist button', has_text='この版に戻す').first.wait_for()
+    api(a='publish', id='other001', text='よその公開。', keys=[], base=api(a='list')['v'], was=[''], key=KEY)
+    c.locator('.ed-hist button', has_text='この版に戻す').first.click()
+    said(c, '一覧を取り直した')
+    assert api(a='list')['doc'] == 'よその公開。'
+    c.locator('.ed-hist button', has_text='この版に戻す').first.click()
+    said(c, '前の版に戻しました')
+    assert 'Cの二つめ' in api(a='list')['doc'] and 'Aの書きかけ' in api(a='list', key=KEY)['draft']['text']
+
+    # 公開した文をいちど戻してから、同じ文をもう一度公開しても、ちゃんと出る
+    put(c, first + '\nもう一度出す文。\n')
+    publish(c)
+    c.get_by_role('button', name='前の版').click()
+    c.get_by_role('button', name='ページの最初の文に戻す').click()
+    said(c, '前の版に戻しました')
+    put(c, first + '\nもう一度出す文。\n')
+    publish(c)
+    assert 'もう一度出す文' in api(a='list')['doc']
+
+    # クイズのすぐ下に区切り線を置いても、予想の答え合わせは見出しの下のまま
+    divided = re.sub('(【クイズ[^】]*】)', lambda m: m[1] + '\n\n---', first)
+    assert divided != first
+    put(c, divided)
+    c.wait_for_function("document.querySelector('#rest hr')")
+    assert c.evaluate("document.getElementById('yours').previousElementSibling.tagName") in ('H1', 'H2', 'H3')
     quiet(a, c)
     a.context.close(), c.context.close()
 
