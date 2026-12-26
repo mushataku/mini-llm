@@ -1,0 +1,2245 @@
+{
+ "results": {
+  "env.network.apply": {
+   "state": "ok",
+   "evidence": "Chrome のプロファイルが在る: User Data",
+   "at": "2026-12-26T05:14:48+09:00",
+   "ms": 672,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "gcloud.active_account.gooner-recruit-tools": {
+   "state": "ok",
+   "evidence": "ACTIVE takuya_mushano@gooner.space（gooner-recruit-tools）",
+   "at": "2026-12-24T21:49:28+09:00",
+   "ms": 10365,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "bin.gcloud": {
+   "state": "ok",
+   "evidence": "C:\\Users\\musha\\AppData\\Local\\Google\\Cloud SDK\\google-cloud-sdk\\bin\\gcloud.CMD",
+   "at": "2026-12-24T21:49:29+09:00",
+   "ms": 564,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "bin.gh": {
+   "state": "ok",
+   "evidence": "C:\\Program Files\\GitHub CLI\\gh.EXE",
+   "at": "2026-12-24T21:49:29+09:00",
+   "ms": 667,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "bin.git": {
+   "state": "ok",
+   "evidence": "C:\\Program Files\\Git\\mingw64\\bin\\git.EXE",
+   "at": "2026-12-24T21:49:29+09:00",
+   "ms": 607,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "bin.node": {
+   "state": "ok",
+   "evidence": "C:\\Program Files\\nodejs\\node.EXE",
+   "at": "2026-12-24T21:49:30+09:00",
+   "ms": 602,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.ab-hc.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 ab-hc.co.jp",
+   "at": "2026-12-24T21:49:32+09:00",
+   "ms": 1237,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.actias.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 actias.co.jp",
+   "at": "2026-12-24T21:49:32+09:00",
+   "ms": 581,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.akariinc.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 akariinc.co.jp",
+   "at": "2026-12-24T21:49:34+09:00",
+   "ms": 2145,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.akijapan.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 akijapan.co.jp",
+   "at": "2026-12-24T21:49:34+09:00",
+   "ms": 2050,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.alfa-ene-formation.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 alfa-ene-formation.com",
+   "at": "2026-12-24T21:49:36+09:00",
+   "ms": 3700,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.alpha-international.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 alpha-international.co.jp",
+   "at": "2026-12-24T21:49:36+09:00",
+   "ms": 1963,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.api-data.line.me": {
+   "state": "ok",
+   "evidence": "HTTP 200 api-data.line.me",
+   "at": "2026-12-24T21:49:36+09:00",
+   "ms": 1891,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.api.cloudflare.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 api.cloudflare.com",
+   "at": "2026-12-24T21:49:36+09:00",
+   "ms": 581,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.api.ipify.org": {
+   "state": "ok",
+   "evidence": "HTTP 520 api.ipify.org（届いた）",
+   "at": "2026-12-24T21:49:40+09:00",
+   "ms": 3872,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.api.line.me": {
+   "state": "ok",
+   "evidence": "HTTP 200 api.line.me",
+   "at": "2026-12-24T21:49:38+09:00",
+   "ms": 2316,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.api.modal.com": {
+   "state": "unknown",
+   "evidence": "rc=3 timeout: _ssl.c:1011: The handshake operation timed out",
+   "at": "2026-12-24T21:49:42+09:00",
+   "ms": 5885,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.api.nelke.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 403 api.nelke.co.jp（届いた）",
+   "at": "2026-12-24T21:49:38+09:00",
+   "ms": 658,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.api.sms-gate.app": {
+   "state": "ok",
+   "evidence": "HTTP 200 api.sms-gate.app",
+   "at": "2026-12-24T21:49:42+09:00",
+   "ms": 4636,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.api.zoom.us": {
+   "state": "ok",
+   "evidence": "HTTP 200 api.zoom.us",
+   "at": "2026-12-24T21:49:40+09:00",
+   "ms": 2218,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.arciel.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 arciel.co.jp",
+   "at": "2026-12-24T21:49:40+09:00",
+   "ms": 1719,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.ascent-biz.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 ascent-biz.com",
+   "at": "2026-12-24T21:49:41+09:00",
+   "ms": 3152,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.atmarkit.itmedia.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 atmarkit.itmedia.co.jp",
+   "at": "2026-12-24T21:49:40+09:00",
+   "ms": 661,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.axis-company.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 axis-company.jp",
+   "at": "2026-12-24T21:49:40+09:00",
+   "ms": 596,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.axiscreate.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 axiscreate.com",
+   "at": "2026-12-24T21:49:41+09:00",
+   "ms": 1558,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.azoom.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 azoom.jp",
+   "at": "2026-12-24T21:49:41+09:00",
+   "ms": 1219,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.b--r.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 b--r.co.jp",
+   "at": "2026-12-24T21:49:42+09:00",
+   "ms": 1407,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.baudroie.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 baudroie.jp",
+   "at": "2026-12-24T21:49:42+09:00",
+   "ms": 731,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.bee-jobsharing.com": {
+   "state": "ok",
+   "evidence": "rc=0",
+   "at": "2026-12-26T17:22:43+09:00",
+   "ms": 1618,
+   "via": "python3",
+   "layer": "repo",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.bellpark.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 bellpark.co.jp",
+   "at": "2026-12-24T21:49:48+09:00",
+   "ms": 6807,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.best-career.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 best-career.co.jp",
+   "at": "2026-12-24T21:49:48+09:00",
+   "ms": 6595,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.bm-sms.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 bm-sms.co.jp",
+   "at": "2026-12-24T21:49:48+09:00",
+   "ms": 6262,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.boast-investment.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 boast-investment.com",
+   "at": "2026-12-24T21:49:47+09:00",
+   "ms": 4563,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.bot-lab-linksmate-trpn7kfx7q-an.a.run.app": {
+   "state": "ok",
+   "evidence": "HTTP 200 bot-lab-linksmate-trpn7kfx7q-an.a.run.app",
+   "at": "2026-12-24T21:49:48+09:00",
+   "ms": 6416,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.brexa.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 brexa.com",
+   "at": "2026-12-24T21:49:50+09:00",
+   "ms": 8056,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.buysell-technologies.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 buysell-technologies.com",
+   "at": "2026-12-24T21:49:49+09:00",
+   "ms": 2360,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.cdn.discordapp.com": {
+   "state": "ok",
+   "evidence": "HTTP 403 cdn.discordapp.com（届いた）",
+   "at": "2026-12-24T21:49:48+09:00",
+   "ms": 640,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.cdn.jsdelivr.net": {
+   "state": "ok",
+   "evidence": "HTTP 200 cdn.jsdelivr.net",
+   "at": "2026-12-24T21:49:48+09:00",
+   "ms": 647,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.cdn.playwright.dev": {
+   "state": "ok",
+   "evidence": "HTTP 400 cdn.playwright.dev（届いた）",
+   "at": "2026-12-24T21:49:51+09:00",
+   "ms": 2580,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.cdnjs.cloudflare.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 cdnjs.cloudflare.com",
+   "at": "2026-12-24T21:49:50+09:00",
+   "ms": 1909,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.chi-full.jp": {
+   "state": "unknown",
+   "evidence": "timeout 8s",
+   "at": "2026-12-24T21:50:15+09:00",
+   "ms": 26847,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.client.vwsbiz.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 client.vwsbiz.com",
+   "at": "2026-12-24T21:49:50+09:00",
+   "ms": 1835,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.cocoo.co.jp": {
+   "state": "unknown",
+   "evidence": "timeout 8s",
+   "at": "2026-12-24T21:50:15+09:00",
+   "ms": 26818,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.code.claude.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 code.claude.com",
+   "at": "2026-12-24T21:49:51+09:00",
+   "ms": 2240,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.codeload.github.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 codeload.github.com",
+   "at": "2026-12-24T21:49:51+09:00",
+   "ms": 2051,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.correc.co.jp": {
+   "state": "unknown",
+   "evidence": "timeout 8s",
+   "at": "2026-12-24T21:50:15+09:00",
+   "ms": 25020,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.cs.arizona.edu": {
+   "state": "unknown",
+   "evidence": "timeout 8s",
+   "at": "2026-12-24T21:50:01+09:00",
+   "ms": 11146,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.cyberbuzz.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 cyberbuzz.co.jp",
+   "at": "2026-12-24T21:49:51+09:00",
+   "ms": 599,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.cygnus-trust.com": {
+   "state": "unknown",
+   "evidence": "timeout 8s",
+   "at": "2026-12-24T21:50:15+09:00",
+   "ms": 24460,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.data-x.co.jp": {
+   "state": "unknown",
+   "evidence": "timeout 8s",
+   "at": "2026-12-24T21:50:15+09:00",
+   "ms": 24397,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.datatracker.ietf.org": {
+   "state": "unknown",
+   "evidence": "timeout 8s",
+   "at": "2026-12-24T21:50:15+09:00",
+   "ms": 24378,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.deedriveinc.co.jp": {
+   "state": "unknown",
+   "evidence": "timeout 8s",
+   "at": "2026-12-24T21:50:15+09:00",
+   "ms": 24184,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.deita.co.jp": {
+   "state": "unknown",
+   "evidence": "timeout 8s",
+   "at": "2026-12-24T21:50:15+09:00",
+   "ms": 13773,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.dev.to": {
+   "state": "ok",
+   "evidence": "HTTP 200 dev.to",
+   "at": "2026-12-24T21:50:17+09:00",
+   "ms": 1559,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.developers.line.biz": {
+   "state": "ok",
+   "evidence": "HTTP 200 developers.line.biz",
+   "at": "2026-12-24T21:50:17+09:00",
+   "ms": 1496,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.discord.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 discord.com",
+   "at": "2026-12-24T21:50:17+09:00",
+   "ms": 1357,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.dl.google.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 dl.google.com",
+   "at": "2026-12-24T21:50:17+09:00",
+   "ms": 1762,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.docs.claude.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 docs.claude.com",
+   "at": "2026-12-24T21:50:17+09:00",
+   "ms": 1853,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.docs.stripe.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 docs.stripe.com",
+   "at": "2026-12-24T21:50:18+09:00",
+   "ms": 2974,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.dymcareer.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 dymcareer.jp",
+   "at": "2026-12-24T21:50:17+09:00",
+   "ms": 1608,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.e-bcc.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 e-bcc.jp",
+   "at": "2026-12-24T21:50:17+09:00",
+   "ms": 1629,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.e-fran.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 e-fran.jp",
+   "at": "2026-12-24T21:50:20+09:00",
+   "ms": 3524,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.e-tenki.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 e-tenki.co.jp",
+   "at": "2026-12-24T21:50:20+09:00",
+   "ms": 3067,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.ecolinkone.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 ecolinkone.co.jp",
+   "at": "2026-12-24T21:50:20+09:00",
+   "ms": 3391,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.ecoring.co.jp": {
+   "state": "unknown",
+   "evidence": "timeout 8s",
+   "at": "2026-12-24T21:50:25+09:00",
+   "ms": 8087,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.eightbit.co.jp": {
+   "state": "unknown",
+   "evidence": "timeout 8s",
+   "at": "2026-12-24T21:50:25+09:00",
+   "ms": 8073,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.en-hyouban.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 en-hyouban.com",
+   "at": "2026-12-24T21:50:18+09:00",
+   "ms": 1158,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.en-japan.com": {
+   "state": "ng",
+   "evidence": "名前が引けない: [Errno 11001] getaddrinfo failed",
+   "at": "2026-12-24T21:50:18+09:00",
+   "ms": 812,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.en-power.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 en-power.jp",
+   "at": "2026-12-24T21:50:20+09:00",
+   "ms": 2218,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.en.wikipedia.org": {
+   "state": "unknown",
+   "evidence": "rc=3 timeout: _ssl.c:1011: The handshake operation timed out",
+   "at": "2026-12-24T21:50:24+09:00",
+   "ms": 6116,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.f-a-c.co.jp": {
+   "state": "unknown",
+   "evidence": "rc=3 つながらない（判定できず）: [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1028)",
+   "at": "2026-12-24T21:50:20+09:00",
+   "ms": 1924,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.f-ship.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 f-ship.jp",
+   "at": "2026-12-24T21:50:22+09:00",
+   "ms": 2251,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.fidia.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 fidia.jp",
+   "at": "2026-12-24T21:50:24+09:00",
+   "ms": 4041,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.file.notion.so": {
+   "state": "ok",
+   "evidence": "HTTP 403",
+   "at": "2026-12-26T17:22:43+09:00",
+   "ms": 3620,
+   "via": "python3",
+   "layer": "repo",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.files.slack.com": {
+   "state": "ok",
+   "evidence": "rc=0",
+   "at": "2026-12-26T17:22:43+09:00",
+   "ms": 3001,
+   "via": "python3",
+   "layer": "repo",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.flatline-hd.com": {
+   "state": "unknown",
+   "evidence": "timeout 8s",
+   "at": "2026-12-24T21:50:28+09:00",
+   "ms": 8065,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.fonts.googleapis.com": {
+   "state": "ok",
+   "evidence": "HTTP 404 fonts.googleapis.com（届いた）",
+   "at": "2026-12-24T21:50:24+09:00",
+   "ms": 2130,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.fonts.gstatic.com": {
+   "state": "ok",
+   "evidence": "HTTP 404 fonts.gstatic.com（届いた）",
+   "at": "2026-12-24T21:50:25+09:00",
+   "ms": 1446,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.freemova.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 freemova.com",
+   "at": "2026-12-24T21:50:25+09:00",
+   "ms": 1018,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.funclock.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 funclock.co.jp",
+   "at": "2026-12-24T21:50:31+09:00",
+   "ms": 6527,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.gateway.discord.gg": {
+   "state": "ok",
+   "evidence": "HTTP 404 gateway.discord.gg（届いた）",
+   "at": "2026-12-24T21:50:25+09:00",
+   "ms": 1323,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.genova.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 genova.co.jp",
+   "at": "2026-12-24T21:50:27+09:00",
+   "ms": 2342,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.goku-tech.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 goku-tech.jp",
+   "at": "2026-12-24T21:50:27+09:00",
+   "ms": 2088,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.good-crew.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 good-crew.co.jp",
+   "at": "2026-12-24T21:50:28+09:00",
+   "ms": 3134,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.gooner-recruit-server-596845085053.asia-northeast1.run.app": {
+   "state": "ok",
+   "evidence": "HTTP 404 gooner-recruit-server-596845085053.asia-northeast1.run.app（届いた）",
+   "at": "2026-12-24T21:50:26+09:00",
+   "ms": 728,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.gooner-recruit-server-vlu26jpgea-an.a.run.app": {
+   "state": "ok",
+   "evidence": "HTTP 404 gooner-recruit-server-vlu26jpgea-an.a.run.app（届いた）",
+   "at": "2026-12-24T21:50:27+09:00",
+   "ms": 1758,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.gooya.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 gooya.co.jp",
+   "at": "2026-12-24T21:50:28+09:00",
+   "ms": 2786,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.graph.threads.com": {
+   "state": "ok",
+   "evidence": "HTTP 400 graph.threads.com（届いた）",
+   "at": "2026-12-24T21:50:28+09:00",
+   "ms": 2634,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.graph.threads.net": {
+   "state": "ok",
+   "evidence": "HTTP 400 graph.threads.net（届いた）",
+   "at": "2026-12-24T21:50:27+09:00",
+   "ms": 720,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.group.kibou-pharmacy.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 group.kibou-pharmacy.com",
+   "at": "2026-12-24T21:50:28+09:00",
+   "ms": 1426,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.grow-community.net": {
+   "state": "ok",
+   "evidence": "HTTP 200 grow-community.net",
+   "at": "2026-12-24T21:50:28+09:00",
+   "ms": 1497,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.growth777.co.jp": {
+   "state": "unknown",
+   "evidence": "rc=3 つながらない（判定できず）: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'growth777.co.jp'. (_ssl.c:1028)",
+   "at": "2026-12-24T21:50:28+09:00",
+   "ms": 1085,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.handy.school": {
+   "state": "ok",
+   "evidence": "HTTP 200 handy.school",
+   "at": "2026-12-24T21:50:31+09:00",
+   "ms": 2830,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.hit-esports.com": {
+   "state": "unknown",
+   "evidence": "timeout 8s",
+   "at": "2026-12-24T21:50:36+09:00",
+   "ms": 8036,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.hit-rc.com": {
+   "state": "unknown",
+   "evidence": "rc=3 timeout: _ssl.c:1011: The handshake operation timed out",
+   "at": "2026-12-24T21:50:33+09:00",
+   "ms": 4625,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.hn.algolia.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 hn.algolia.com",
+   "at": "2026-12-24T21:50:30+09:00",
+   "ms": 2230,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.honest-staff.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 honest-staff.com",
+   "at": "2026-12-24T21:50:31+09:00",
+   "ms": 2281,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.host.api.sms-gate.app": {
+   "state": "unknown",
+   "evidence": "rc=3 nxdomain: host.api.sms-gate.app は DNS に無い（[Errno 11001] getaddrinfo failed）",
+   "at": "2026-12-24T21:50:30+09:00",
+   "ms": 2017,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.host.zoom.us": {
+   "state": "unknown",
+   "evidence": "rc=3 nxdomain: host.zoom.us は DNS に無い（[Errno 11001] getaddrinfo failed）",
+   "at": "2026-12-24T21:50:30+09:00",
+   "ms": 1950,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.hr-provision.jp": {
+   "state": "unknown",
+   "evidence": "rc=3 timeout: timed out",
+   "at": "2026-12-24T21:50:35+09:00",
+   "ms": 4610,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.huggingface.co": {
+   "state": "unknown",
+   "evidence": "rc=3 timeout: _ssl.c:1011: The handshake operation timed out",
+   "at": "2026-12-24T21:50:35+09:00",
+   "ms": 4589,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.idom-inc.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 idom-inc.com",
+   "at": "2026-12-24T21:50:35+09:00",
+   "ms": 4440,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.ietf.org": {
+   "state": "ok",
+   "evidence": "HTTP 200 ietf.org",
+   "at": "2026-12-24T21:50:35+09:00",
+   "ms": 4447,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.impeccable.style": {
+   "state": "ok",
+   "evidence": "HTTP 200 impeccable.style",
+   "at": "2026-12-24T21:50:35+09:00",
+   "ms": 4363,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.integrated-app.liquid-ekyc.com": {
+   "state": "unknown",
+   "evidence": "timeout 8s",
+   "at": "2026-12-24T21:50:39+09:00",
+   "ms": 8075,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.ipa.go.jp": {
+   "state": "ng",
+   "evidence": "名前が引けない: [Errno 11001] getaddrinfo failed",
+   "at": "2026-12-24T21:50:35+09:00",
+   "ms": 2133,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.jcos.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 jcos.jp",
+   "at": "2026-12-24T21:50:38+09:00",
+   "ms": 2926,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.jobins.jp": {
+   "state": "ok",
+   "evidence": "HTTP 403",
+   "at": "2026-12-26T17:22:44+09:00",
+   "ms": 1242,
+   "via": "python3",
+   "layer": "repo",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.k-pcd.com": {
+   "state": "unknown",
+   "evidence": "rc=3 timeout: timed out",
+   "at": "2026-12-24T21:50:41+09:00",
+   "ms": 6225,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.kai-toru.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 kai-toru.com",
+   "at": "2026-12-24T21:50:37+09:00",
+   "ms": 2436,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.kaitori-daikichi.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 kaitori-daikichi.jp",
+   "at": "2026-12-24T21:50:38+09:00",
+   "ms": 2553,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.kentaku.co.jp": {
+   "state": "ng",
+   "evidence": "名前が引けない: [Errno 11001] getaddrinfo failed",
+   "at": "2026-12-24T21:50:37+09:00",
+   "ms": 2220,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.kikkakecreation.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 kikkakecreation.com",
+   "at": "2026-12-24T21:50:37+09:00",
+   "ms": 1075,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.kimballgroup.com": {
+   "state": "unknown",
+   "evidence": "rc=3 timeout: _ssl.c:1011: The handshake operation timed out",
+   "at": "2026-12-24T21:50:42+09:00",
+   "ms": 4686,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.kishun.co.jp": {
+   "state": "unknown",
+   "evidence": "rc=3 timeout: The read operation timed out",
+   "at": "2026-12-24T21:50:42+09:00",
+   "ms": 4658,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.kts.ksk.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 kts.ksk.co.jp",
+   "at": "2026-12-24T21:50:40+09:00",
+   "ms": 2541,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.kuranoya-kobe.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 kuranoya-kobe.com",
+   "at": "2026-12-24T21:50:40+09:00",
+   "ms": 2592,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.kusurinomadoguchi.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 kusurinomadoguchi.co.jp",
+   "at": "2026-12-24T21:50:40+09:00",
+   "ms": 2161,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.l-tike.com": {
+   "state": "unknown",
+   "evidence": "rc=3 timeout: The read operation timed out",
+   "at": "2026-12-24T21:50:44+09:00",
+   "ms": 5015,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.last-data.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 last-data.co.jp",
+   "at": "2026-12-24T21:50:42+09:00",
+   "ms": 2453,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.learn.microsoft.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 learn.microsoft.com",
+   "at": "2026-12-24T21:50:43+09:00",
+   "ms": 2826,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.learningift.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 learningift.com",
+   "at": "2026-12-24T21:50:42+09:00",
+   "ms": 2029,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.leverages.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 leverages.jp",
+   "at": "2026-12-24T21:50:42+09:00",
+   "ms": 1906,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.lim-group.jp": {
+   "state": "unknown",
+   "evidence": "rc=3 つながらない（判定できず）: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1028)",
+   "at": "2026-12-24T21:50:42+09:00",
+   "ms": 939,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.lime-fit.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 lime-fit.com",
+   "at": "2026-12-24T21:50:43+09:00",
+   "ms": 800,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.linksmate.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 linksmate.jp",
+   "at": "2026-12-24T21:50:43+09:00",
+   "ms": 815,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.lline-group.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 lline-group.co.jp",
+   "at": "2026-12-24T21:50:45+09:00",
+   "ms": 2369,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.log.tailscale.io": {
+   "state": "ok",
+   "evidence": "HTTP 200 log.tailscale.io",
+   "at": "2026-12-24T21:50:47+09:00",
+   "ms": 4828,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.m-digi.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 m-digi.co.jp",
+   "at": "2026-12-24T21:50:46+09:00",
+   "ms": 4262,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.manpowerjobnet.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 manpowerjobnet.com",
+   "at": "2026-12-24T21:50:45+09:00",
+   "ms": 2126,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.martinfowler.com": {
+   "state": "unknown",
+   "evidence": "rc=3 timeout: The read operation timed out",
+   "at": "2026-12-24T21:50:49+09:00",
+   "ms": 6206,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.maruyama-ss.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 maruyama-ss.co.jp",
+   "at": "2026-12-24T21:50:47+09:00",
+   "ms": 3831,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.mcp.so": {
+   "state": "ok",
+   "evidence": "HTTP 200 mcp.so",
+   "at": "2026-12-24T21:50:48+09:00",
+   "ms": 5492,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.medium.com": {
+   "state": "ok",
+   "evidence": "HTTP 403 medium.com（届いた）",
+   "at": "2026-12-24T21:50:45+09:00",
+   "ms": 697,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.meldia.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 meldia.co.jp",
+   "at": "2026-12-24T21:50:47+09:00",
+   "ms": 2006,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.mercury-group.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 mercury-group.co.jp",
+   "at": "2026-12-24T21:50:47+09:00",
+   "ms": 2057,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.miduno.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 miduno.jp",
+   "at": "2026-12-24T21:50:47+09:00",
+   "ms": 2034,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.mireve.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 mireve.co.jp",
+   "at": "2026-12-24T21:50:48+09:00",
+   "ms": 1947,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.mism.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 mism.co.jp",
+   "at": "2026-12-24T21:50:48+09:00",
+   "ms": 1924,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.monox-japan.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 monox-japan.com",
+   "at": "2026-12-24T21:50:48+09:00",
+   "ms": 1935,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.mushataku.github.io": {
+   "state": "ok",
+   "evidence": "HTTP 404 mushataku.github.io（届いた）",
+   "at": "2026-12-24T21:50:49+09:00",
+   "ms": 2034,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.mynavi-works.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 mynavi-works.jp",
+   "at": "2026-12-24T21:50:49+09:00",
+   "ms": 1984,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.n-arcx.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 n-arcx.com",
+   "at": "2026-12-24T21:50:49+09:00",
+   "ms": 1787,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.nahato.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 nahato.co.jp",
+   "at": "2026-12-24T21:50:49+09:00",
+   "ms": 701,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.natsuba.com": {
+   "state": "unknown",
+   "evidence": "rc=3 timeout: timed out",
+   "at": "2026-12-24T21:50:53+09:00",
+   "ms": 4770,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.nect.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 nect.jp",
+   "at": "2026-12-24T21:50:50+09:00",
+   "ms": 2063,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.neo-career.co.jp": {
+   "state": "ng",
+   "evidence": "名前が引けない: [Errno 11001] getaddrinfo failed",
+   "at": "2026-12-24T21:50:49+09:00",
+   "ms": 512,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.news.ycombinator.com": {
+   "state": "ok",
+   "evidence": "HTTP 405 news.ycombinator.com（届いた）",
+   "at": "2026-12-24T21:50:51+09:00",
+   "ms": 2291,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.nextcons.jp": {
+   "state": "ok",
+   "evidence": "HTTP 403 nextcons.jp（届いた）",
+   "at": "2026-12-24T21:50:51+09:00",
+   "ms": 2041,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.nextengineer.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 nextengineer.com",
+   "at": "2026-12-24T21:50:51+09:00",
+   "ms": 1855,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.nihonglobal.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 nihonglobal.com",
+   "at": "2026-12-24T21:50:53+09:00",
+   "ms": 4317,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.nj-enex.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 nj-enex.co.jp",
+   "at": "2026-12-24T21:50:53+09:00",
+   "ms": 3896,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.no-wall.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 no-wall.co.jp",
+   "at": "2026-12-24T21:50:51+09:00",
+   "ms": 1940,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.nogic.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 nogic.co.jp",
+   "at": "2026-12-24T21:50:53+09:00",
+   "ms": 2268,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.note.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 note.com",
+   "at": "2026-12-24T21:50:54+09:00",
+   "ms": 3678,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.nts-ariake.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 nts-ariake.co.jp",
+   "at": "2026-12-24T21:50:53+09:00",
+   "ms": 2081,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.onfleek.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 onfleek.jp",
+   "at": "2026-12-24T21:50:53+09:00",
+   "ms": 2036,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.openaipublic.azureedge.net": {
+   "state": "ok",
+   "evidence": "HTTP 400 openaipublic.azureedge.net（届いた）",
+   "at": "2026-12-24T21:50:55+09:00",
+   "ms": 3915,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.openup-construction.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 openup-construction.co.jp",
+   "at": "2026-12-24T21:50:55+09:00",
+   "ms": 2100,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.openupgroup.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 openupgroup.co.jp",
+   "at": "2026-12-24T21:50:54+09:00",
+   "ms": 1620,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.openupitengineer.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 openupitengineer.co.jp",
+   "at": "2026-12-24T21:50:56+09:00",
+   "ms": 3096,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.openwork.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 openwork.jp",
+   "at": "2026-12-24T21:50:55+09:00",
+   "ms": 2140,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.p-m-g.tokyo": {
+   "state": "ok",
+   "evidence": "HTTP 200 p-m-g.tokyo",
+   "at": "2026-12-24T21:50:55+09:00",
+   "ms": 1882,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.p-up.world": {
+   "state": "ok",
+   "evidence": "HTTP 200 p-up.world",
+   "at": "2026-12-24T21:50:56+09:00",
+   "ms": 2710,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.peees.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 peees.co.jp",
+   "at": "2026-12-24T21:50:55+09:00",
+   "ms": 443,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.plex.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 plex.co.jp",
+   "at": "2026-12-24T21:50:56+09:00",
+   "ms": 1964,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.proud-g.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 proud-g.jp",
+   "at": "2026-12-24T21:50:56+09:00",
+   "ms": 1739,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.prtimes.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 prtimes.jp",
+   "at": "2026-12-24T21:50:57+09:00",
+   "ms": 1870,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.prum.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 prum.jp",
+   "at": "2026-12-24T21:50:58+09:00",
+   "ms": 2711,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.qiita.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 qiita.com",
+   "at": "2026-12-24T21:50:58+09:00",
+   "ms": 2723,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.r-staffing.co.jp": {
+   "state": "ng",
+   "evidence": "名前が引けない: [Errno 11001] getaddrinfo failed",
+   "at": "2026-12-24T21:50:58+09:00",
+   "ms": 2494,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.raw.githubusercontent.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 raw.githubusercontent.com",
+   "at": "2026-12-24T21:50:56+09:00",
+   "ms": 509,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.recruit-rds.co.jp": {
+   "state": "ng",
+   "evidence": "名前が引けない: [Errno 11001] getaddrinfo failed",
+   "at": "2026-12-24T21:50:56+09:00",
+   "ms": 442,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.recruit.co.jp": {
+   "state": "unknown",
+   "evidence": "rc=3 つながらない（判定できず）: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)",
+   "at": "2026-12-24T21:50:58+09:00",
+   "ms": 1268,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.recruit.vivid-grp.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 recruit.vivid-grp.co.jp",
+   "at": "2026-12-24T21:50:58+09:00",
+   "ms": 1804,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.reddit.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 reddit.com",
+   "at": "2026-12-24T21:50:58+09:00",
+   "ms": 1305,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.replus-w.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 replus-w.co.jp",
+   "at": "2026-12-24T21:50:59+09:00",
+   "ms": 2773,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.ryo-ma.art": {
+   "state": "ok",
+   "evidence": "HTTP 200 ryo-ma.art",
+   "at": "2026-12-24T21:50:58+09:00",
+   "ms": 1007,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.sasugaya.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 sasugaya.co.jp",
+   "at": "2026-12-24T21:50:58+09:00",
+   "ms": 619,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.secom.co.jp": {
+   "state": "unknown",
+   "evidence": "rc=3 つながらない（判定できず）: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'secom.co.jp'. (_ssl.c:1028)",
+   "at": "2026-12-24T21:50:58+09:00",
+   "ms": 493,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.secondgame.net": {
+   "state": "ok",
+   "evidence": "HTTP 200 secondgame.net",
+   "at": "2026-12-24T21:51:02+09:00",
+   "ms": 4364,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.servcorp.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 servcorp.co.jp",
+   "at": "2026-12-24T21:50:58+09:00",
+   "ms": 676,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.shop.elsevier.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 shop.elsevier.com",
+   "at": "2026-12-24T21:51:00+09:00",
+   "ms": 1769,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.skills.sh": {
+   "state": "ok",
+   "evidence": "HTTP 200 skills.sh",
+   "at": "2026-12-24T21:50:58+09:00",
+   "ms": 568,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.slack.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 slack.com",
+   "at": "2026-12-24T21:51:00+09:00",
+   "ms": 1900,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.smithery.ai": {
+   "state": "ok",
+   "evidence": "HTTP 200 smithery.ai",
+   "at": "2026-12-24T21:51:00+09:00",
+   "ms": 1869,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.softbank.jp": {
+   "state": "ok",
+   "evidence": "HTTP 404 softbank.jp（届いた）",
+   "at": "2026-12-24T21:51:00+09:00",
+   "ms": 1774,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.sougo-career.co.jp": {
+   "state": "unknown",
+   "evidence": "rc=3 timeout: timed out",
+   "at": "2026-12-24T21:51:04+09:00",
+   "ms": 5788,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.speee.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 speee.jp",
+   "at": "2026-12-24T21:51:02+09:00",
+   "ms": 3748,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.spintechnology.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 spintechnology.jp",
+   "at": "2026-12-24T21:51:00+09:00",
+   "ms": 640,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.staffservice-engineering.jp": {
+   "state": "ok",
+   "evidence": "HTTP 403 staffservice-engineering.jp（届いた）",
+   "at": "2026-12-24T21:51:00+09:00",
+   "ms": 493,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.staffservice.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 403 staffservice.co.jp（届いた）",
+   "at": "2026-12-24T21:51:02+09:00",
+   "ms": 1761,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.stripe.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 stripe.com",
+   "at": "2026-12-24T21:51:02+09:00",
+   "ms": 2159,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.symphoneed.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 symphoneed.co.jp",
+   "at": "2026-12-24T21:51:02+09:00",
+   "ms": 2087,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.tailscale.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 tailscale.com",
+   "at": "2026-12-24T21:51:02+09:00",
+   "ms": 1994,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.tanoya.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 tanoya.jp",
+   "at": "2026-12-24T21:51:02+09:00",
+   "ms": 1789,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.technopro.com": {
+   "state": "unknown",
+   "evidence": "rc=3 timeout: _ssl.c:1011: The handshake operation timed out",
+   "at": "2026-12-24T21:51:08+09:00",
+   "ms": 5920,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.tele-nishi.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 tele-nishi.co.jp",
+   "at": "2026-12-24T21:51:04+09:00",
+   "ms": 2128,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.teleportmobile.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 teleportmobile.co.jp",
+   "at": "2026-12-24T21:51:04+09:00",
+   "ms": 2050,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.telmick.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 telmick.com",
+   "at": "2026-12-24T21:51:04+09:00",
+   "ms": 2174,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.terrasky-tech.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 terrasky-tech.co.jp",
+   "at": "2026-12-24T21:51:04+09:00",
+   "ms": 1723,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.topline-jp.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 topline-jp.com",
+   "at": "2026-12-24T21:51:04+09:00",
+   "ms": 1647,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.total-solutions.rakuten.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 total-solutions.rakuten.co.jp",
+   "at": "2026-12-24T21:51:04+09:00",
+   "ms": 1490,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.tslaw.or.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 tslaw.or.jp",
+   "at": "2026-12-24T21:51:06+09:00",
+   "ms": 2669,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.tunnel.cloudproxy.app": {
+   "state": "ok",
+   "evidence": "HTTP 404 tunnel.cloudproxy.app（届いた）",
+   "at": "2026-12-24T21:51:06+09:00",
+   "ms": 2320,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.unpkg.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 unpkg.com",
+   "at": "2026-12-24T21:51:06+09:00",
+   "ms": 2344,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.uzuz.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 uzuz.jp",
+   "at": "2026-12-24T21:51:06+09:00",
+   "ms": 1611,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.vixage.co.jp": {
+   "state": "ng",
+   "evidence": "名前が引けない: [Errno 11001] getaddrinfo failed",
+   "at": "2026-12-24T21:51:06+09:00",
+   "ms": 1777,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.w-c.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 w-c.co.jp",
+   "at": "2026-12-24T21:51:08+09:00",
+   "ms": 3499,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.willof-construction.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 willof-construction.co.jp",
+   "at": "2026-12-24T21:51:06+09:00",
+   "ms": 1707,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.wonderful-cereal-968.notion.site": {
+   "state": "ok",
+   "evidence": "HTTP 403",
+   "at": "2026-12-26T17:22:42+09:00",
+   "ms": 2892,
+   "via": "python3",
+   "layer": "repo",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.worldcorp-jp.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 worldcorp-jp.com",
+   "at": "2026-12-24T21:51:06+09:00",
+   "ms": 445,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.www.anthropic.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 www.anthropic.com",
+   "at": "2026-12-24T21:51:06+09:00",
+   "ms": 504,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.www.martinfowler.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 www.martinfowler.com",
+   "at": "2026-12-24T21:51:08+09:00",
+   "ms": 2083,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.www.npmjs.com": {
+   "state": "ok",
+   "evidence": "HTTP 403 www.npmjs.com（届いた）",
+   "at": "2026-12-24T21:51:08+09:00",
+   "ms": 1441,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.xaiondata.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 xaiondata.co.jp",
+   "at": "2026-12-24T21:51:08+09:00",
+   "ms": 1682,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.xmile.co.jp": {
+   "state": "ng",
+   "evidence": "名前が引けない: [Errno 11001] getaddrinfo failed",
+   "at": "2026-12-24T21:51:08+09:00",
+   "ms": 1270,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.yell-inc.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 yell-inc.com",
+   "at": "2026-12-24T21:51:11+09:00",
+   "ms": 5090,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.youtube.com": {
+   "state": "ok",
+   "evidence": "HTTP 200 youtube.com",
+   "at": "2026-12-24T21:51:08+09:00",
+   "ms": 1589,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.yukizaki.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200 yukizaki.co.jp",
+   "at": "2026-12-24T21:51:08+09:00",
+   "ms": 479,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.zenn.dev": {
+   "state": "ok",
+   "evidence": "HTTP 200 zenn.dev",
+   "at": "2026-12-24T21:51:08+09:00",
+   "ms": 425,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.zoom.us": {
+   "state": "ok",
+   "evidence": "HTTP 405",
+   "at": "2026-12-26T17:22:31+09:00",
+   "ms": 2042,
+   "via": "python3",
+   "layer": "repo",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "bin.churn_rederive": {
+   "state": "ok",
+   "evidence": "churn_rederive.py を撃てる overlay=-",
+   "at": "2026-12-25T21:54:12+09:00",
+   "ms": 3646,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "env.dotfiles.direct": {
+   "state": "ok",
+   "evidence": "push の口が開いている: origin",
+   "at": "2026-12-26T17:26:56+09:00",
+   "ms": 4102,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "github.write.mushataku/claude-ops": {
+   "state": "ok",
+   "evidence": "push の口が開いている: https://github.com/mushataku/claude-ops",
+   "at": "2026-12-26T17:26:58+09:00",
+   "ms": 5507,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "github.write.mushataku/claude-dotfiles": {
+   "state": "ok",
+   "evidence": "push の口が開いている: https://github.com/mushataku/claude-dotfiles",
+   "at": "2026-12-26T17:26:58+09:00",
+   "ms": 5464,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "github.write.mushataku/pub": {
+   "state": "ok",
+   "evidence": "push の口が開いている: https://github.com/mushataku/pub",
+   "at": "2026-12-26T17:26:58+09:00",
+   "ms": 5429,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "github.write.mushataku/bot-lab": {
+   "state": "ok",
+   "evidence": "push の口が開いている: https://github.com/mushataku/bot-lab",
+   "at": "2026-12-26T17:26:59+09:00",
+   "ms": 6142,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "gcloud.active_account.bot-lab": {
+   "state": "ok",
+   "evidence": "ACTIVE takuya_mushano@gooner.space（bot-lab）",
+   "at": "2026-12-26T17:26:59+09:00",
+   "ms": 6345,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "gcloud.active_account.claude-ops": {
+   "state": "ok",
+   "evidence": "ACTIVE takuya_mushano@gooner.space（claude-ops）",
+   "at": "2026-12-26T17:26:59+09:00",
+   "ms": 6491,
+   "via": "caps_probes",
+   "layer": "env",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "bin.adb": {
+   "state": "ok",
+   "evidence": "C:\\Users\\musha\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Google.PlatformTools_Microsoft.Winget.Source_8wekyb3d8bbwe\\platform-tools\\adb.EXE",
+   "at": "2026-12-26T17:26:53+09:00",
+   "ms": 1101,
+   "via": "caps_probes",
+   "layer": "env",
+   "scoped_repo": "mini-llm",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "bin.scrcpy": {
+   "state": "ok",
+   "evidence": "C:\\Users\\musha\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Genymobile.scrcpy_Microsoft.Winget.Source_8wekyb3d8bbwe\\scrcpy-win64-v4.1\\scrcpy.EXE",
+   "at": "2026-12-26T17:26:54+09:00",
+   "ms": 473,
+   "via": "caps_probes",
+   "layer": "env",
+   "scoped_repo": "mini-llm",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "bin.aapt2": {
+   "state": "ng",
+   "evidence": "aapt2 が PATH にも repo の _bin_dirs にも無い",
+   "at": "2026-12-26T17:26:55+09:00",
+   "ms": 877,
+   "via": "caps_probes",
+   "layer": "env",
+   "scoped_repo": "mini-llm",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "py.tk": {
+   "state": "ok",
+   "evidence": "tkinter 8.6（C:\\Python313\\python.exe）",
+   "at": "2026-12-26T17:26:57+09:00",
+   "ms": 1437,
+   "via": "caps_probes",
+   "layer": "env",
+   "scoped_repo": "mini-llm",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "gcs.recruit-pdfs.rw": {
+   "state": "ok",
+   "evidence": "gcs write/read/delete ok（gs://gooner-recruit-pdfs）",
+   "at": "2026-12-26T17:22:40+09:00",
+   "ms": 11562,
+   "via": "caps_probe_recruit",
+   "layer": "repo",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "state.recruit-firestore.read": {
+   "state": "ok",
+   "evidence": "firestore read ok（delivery-knowledge-bot）",
+   "at": "2026-12-26T17:22:38+09:00",
+   "ms": 9888,
+   "via": "caps_probe_recruit",
+   "layer": "repo",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "gcloud.logging.read-recruit": {
+   "state": "ok",
+   "evidence": "logging read ok",
+   "at": "2026-12-26T17:22:44+09:00",
+   "ms": 15540,
+   "via": "caps_probe_recruit",
+   "layer": "repo",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "gcloud.secret.line-bot-credentials": {
+   "state": "ok",
+   "evidence": "secret line-bot-credentials 経路=adc ok",
+   "at": "2026-12-26T17:22:36+09:00",
+   "ms": 7857,
+   "via": "caps_probe_recruit",
+   "layer": "repo",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "state.yield-sheet.read": {
+   "state": "ok",
+   "evidence": "sheets.yield: 1タブ読めた ok",
+   "at": "2026-12-26T17:22:50+09:00",
+   "ms": 21324,
+   "via": "caps_probe_recruit",
+   "layer": "repo",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "state.yield-sheet.ms-read": {
+   "state": "ok",
+   "evidence": "sheets.ms（12月MS）: 読み取り権限あり・タブ未作成（権限の不足ではない）",
+   "at": "2026-12-26T17:22:45+09:00",
+   "ms": 16804,
+   "via": "caps_probe_recruit",
+   "layer": "repo",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "state.loggedin-chrome": {
+   "state": "ok",
+   "evidence": "browser.loggedin-chrome ok（profile=Profile 5・ポート 9333 は既に開いている）",
+   "at": "2026-12-26T17:22:35+09:00",
+   "ms": 6309,
+   "via": "caps_probe_recruit",
+   "layer": "repo",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "state.console.session-sign": {
+   "state": "ok",
+   "evidence": "この機械で署名 cookie を作れる（鍵あり・値は出さない。本番が受け付ける鍵かは read で測る）",
+   "at": "2026-12-26T17:22:45+09:00",
+   "ms": 14549,
+   "via": "console_prod_read",
+   "layer": "repo",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "state.decision-inbox.answered": {
+   "state": "ok",
+   "evidence": "decision_inbox answered 1083件 ok",
+   "at": "2026-12-26T17:22:39+09:00",
+   "ms": 3981,
+   "via": "caps_probe_recruit",
+   "layer": "repo",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "env.mobile-control.checkout": {
+   "state": "ok",
+   "evidence": "rc=0",
+   "at": "2026-12-26T17:22:37+09:00",
+   "ms": 341,
+   "via": "python",
+   "layer": "repo",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "env.slack-prod-post.outside-dev-shell": {
+   "state": "ok",
+   "evidence": "rc=0",
+   "at": "2026-12-26T17:22:39+09:00",
+   "ms": 1889,
+   "via": "python3",
+   "layer": "repo",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "host.www.kts.ksk.co.jp": {
+   "state": "ok",
+   "evidence": "HTTP 200",
+   "at": "2026-12-26T17:22:42+09:00",
+   "ms": 3334,
+   "via": "python3",
+   "layer": "repo",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "state.pc-candidates-files": {
+   "state": "ok",
+   "evidence": "candidates の PDF を読める ok",
+   "at": "2026-12-26T17:22:44+09:00",
+   "ms": 2862,
+   "via": "caps_probe_recruit",
+   "layer": "repo",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  },
+  "state.bee-jobsharing-body": {
+   "state": "ok",
+   "evidence": "HTTP 200",
+   "at": "2026-12-26T17:22:44+09:00",
+   "ms": 1452,
+   "via": "python3",
+   "layer": "repo",
+   "boot_id": "2026-12-24T21:44:00+09:00"
+  }
+ },
+ "env_id": "pc-0e9cac30",
+ "account": "gooner.space（takuya_mushano）",
+ "repo": "mini-llm",
+ "boot_id": "2026-12-24T21:44:00+09:00",
+ "measured_at": "2026-12-26T17:26:59+09:00"
+}
