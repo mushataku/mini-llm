@@ -26,6 +26,8 @@ const norm=s=>s.replace(/\s/g,''),mark=s=>norm(s.normalize('NFKC'));
 // 図・クイズ・表・下の帯は、本文では1行の目印で指す。名前は story.html の data-fig
 const figs=new Map([...main.querySelectorAll('[data-fig]')].map(e=>[mark(e.dataset.fig),e]));
 const orig={top:[...main.childNodes].filter(n=>n!==rest),rest:[...rest.childNodes]};
+// 見出しの折り返し位置（<wbr>）は Markdown に書けないので、最初の文と同じ文の見出しには story.html の物を使う
+const hinted=new Map([...orig.top,...orig.rest].filter(n=>/^H\d$/.test(n.nodeName)).map(n=>[n.textContent,[...n.childNodes].map(c=>c.cloneNode(true))]));
 const stash=make('div');stash.hidden=true;document.body.append(stash);  // 本文に無い図の置き場。図を描くコードが見失わないように
 const LINK=/^https:\/\/[^\s"<>]+$/;
 function inline(s){const out=[],re=/\*\*([^]+?)\*\*|~~([^]+?)~~|\*(?![\s*])([^*\n]+?)\*|\[([^\]\n]*)\]\(((?:[^()\s]|\([^()\s]*\))*)\)/g;let at=0,m;
@@ -59,7 +61,7 @@ function render(md){const top=[],low=[],used=new Set;let out=top,small=false;
     if(c.t==='fig'){const k=mark(c.v),f=figs.get(k);
       if(!f||used.has(k)){push(make('p','nofig',f?`この目印は2つあります（2つ目には何も出ません）：${c.v}`:`この目印の図はありません：${c.v}`),c);continue}
       used.add(k);push(f,c);small||=f.matches('.links');if(f.id==='quiz')out=low}
-    else if(c.t==='h')push(phrase(wrap('h'+c.n,c.v)),c);
+    else if(c.t==='h'){const e=wrap('h'+c.n,c.v),h=!e.firstElementChild&&hinted.get(e.textContent);if(h)e.replaceChildren(...h.map(x=>x.cloneNode(true)));push(h?e:phrase(e),c)}
     else if(c.t==='hr')push(make('hr'),c);
     else if(c.t==='p')push(wrap('p',c.v,small?'small':''),c);
     else if(c.t==='quote')push(wrap('p',c.v,'ask'),c);

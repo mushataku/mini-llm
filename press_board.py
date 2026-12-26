@@ -550,6 +550,8 @@ def keeping_notes(b):
         api(a='del', id=n['id'], key=KEY)
     v = visit(b)
     box = v.locator('h2:has-text("3割だけ見せて") ~ .talk').first
+    title = v.locator('main h1').inner_html()
+    assert '<wbr>' in title
     write(v, box, 'ここの節への質問')
     box.locator('.note').wait_for()
 
@@ -567,6 +569,7 @@ def keeping_notes(b):
     put(g, renamed)
     publish(g)
     assert under() == '見せるのは3割だけ'
+    assert v.locator('main h1').inner_html() == title  # 直していない見出しは、折り返し位置も同じ
     start = renamed.index('## 見せるのは3割だけ')
     end = renamed.index('## ', start + 3)
     section, rest = renamed[start:end], renamed[:start] + renamed[end:]
