@@ -3,6 +3,7 @@
 問い: AIは「なぜ・いつ」賢くなるのか。大きくせず、小さいモデルを解剖して確かめる。
 
 - 1体目: 時計の足し算 `(a + b) mod 113`。1周が113時間の時計で「a時のb時間後は何時?」を解く
+- `kotoba.py` 言い換えに強いAIほど立ち止まれるかの実験（判定 `kotoba_hantei.py`・後からの確かめ `kotoba_naka.py` `kotoba_kibishii.py`・線と予想 `runs/kotoba_yosoku.json`）。ページは `note/kotoba.html` を直して `python note/kotoba_build.py` → `docs/kotoba.html`
 - `clock.py` モデルと学習 / `sweep.sh` 教える量の実験 / `look.py` 頭の中の解析と輪の抜き取り / `test_clock.py` 検算
 - `build.py` 3枚のページを作る。`docs/story.html`（はじめに読むお話。元は `story.html`）・`docs/clock-1.html`（実験ページ）・`docs/how-it-works.html`（数式で確かめる説明）と、公開用の写し `docs/*-public.html`（ページどうしのリンクだけ違う）は生成物なので、手で直さない
   - お話の試験は `test_story.py`（数字とリンク）と `press_story.py`（実ブラウザ）

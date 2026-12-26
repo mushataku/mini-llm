@@ -131,12 +131,18 @@ def train(d, steps, hide=1, batch=512, every=250):
 
 
 @torch.no_grad()
+def chance(p, s, size=500):
+    """数字それぞれの確率 (S,n,10)。GPU のメモリをあふれさせないよう、小分けに計算する。"""
+    return torch.cat([net(p, x).double().softmax(-1) for x in s.split(size, 1)], 1)
+
+
+@torch.no_grad()
 def look(p, tab, n, g, half):
     """bundle の問題ごとに: top=いちばん高い確率 / ok=正解か / pa, pb=候補2つの確率"""
     out = {}
     for _ in range(n // 4000):
         for k, (s, y, z) in bundle(tab, 4000, g, half).items():
-            q = net(p, s).double().softmax(-1)
+            q = chance(p, s)
             got = dict(top=q.amax(-1), ok=q.argmax(-1) == y, pa=q.gather(-1, y[..., None])[..., 0], pb=q.gather(-1, z[..., None])[..., 0])
             out.setdefault(k, []).append(got)
     return {k: {f: torch.cat([x[f] for x in v], 1) for f in v[0]} for k, v in out.items()}
