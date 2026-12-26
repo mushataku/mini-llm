@@ -37,6 +37,11 @@ def test_two_and_same():
     assert (dup == 1).all() and (y == z).all() and (val[hit].view(2, 500, 2) == y[..., None]).all() and not used.any()
 
 
+def test_other_asks_the_letter_that_appears_once():
+    y, _, val, hit, dup, used = check('other')
+    assert (dup == 1).all() and (hit.sum(-1) == 1).all() and (val[hit] == y.flatten()).all() and not used.any()
+
+
 def test_new_asks_a_held_out_pair(size):
     if size == 'small':
         return  # 小さい版は、組でなく列を隠す

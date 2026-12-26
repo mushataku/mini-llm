@@ -47,12 +47,13 @@ def held_all(seeds):
 
 def make(held, n, m, g, kind='one'):
     """個体ごとに n 問。held (S,26,10) の組は使わない。列 (S,n,2m+1)・答え・もう1つの候補 を返す。
-    kind: one=同じ文字は出ない / two=聞く文字が違う数字で2回 / same=同じ数字で2回 / new=聞く組だけ held から"""
+    kind: one=同じ文字は出ない / two=聞く文字が違う数字で2回 / same=同じ数字で2回
+    / other=ある文字が違う数字で2回出るが、聞くのは別の文字 / new=聞く組だけ held から"""
     S = len(held)
     key = torch.rand(S, n, KEYS, device=DEV, generator=g).topk(m).indices
     i, j = torch.rand(S, n, m, device=DEV, generator=g).topk(2).indices.unbind(-1) if m > 1 else (None, None)
     at = lambda t, p: t.gather(2, p[..., None])[..., 0]  # noqa: E731
-    if kind in ('two', 'same'):
+    if kind in ('two', 'same', 'other'):
         key = key.scatter(2, j[..., None], key.gather(2, i[..., None]))
     bad = held[torch.arange(S, device=DEV)[:, None, None], key]  # (S,n,m,10)
     if kind == 'new':  # 外した数字を持つ文字を聞く
@@ -62,7 +63,7 @@ def make(held, n, m, g, kind='one'):
     vi = at(val, i)
     if kind == 'same':
         val = val.scatter(2, j[..., None], vi[..., None])
-    if kind == 'two':
+    if kind in ('two', 'other'):
         bi = bad.gather(2, i[..., None, None].expand(-1, -1, 1, VALS))[:, :, 0].scatter(2, vi[..., None], True)
         vj = torch.rand(S, n, VALS, device=DEV, generator=g).masked_fill(bi, -1).argmax(-1)
         val = val.scatter(2, j[..., None], vj[..., None])
@@ -70,6 +71,8 @@ def make(held, n, m, g, kind='one'):
         bi = bad.gather(2, i[..., None, None].expand(-1, -1, 1, VALS))[:, :, 0]
         vi = torch.rand(S, n, VALS, device=DEV, generator=g).masked_fill(~bi, -1).argmax(-1)
         val = val.scatter(2, i[..., None], vi[..., None])
+    if kind == 'other':  # 2回出る文字ではない方を聞く
+        i = torch.rand(S, n, m, device=DEV, generator=g).scatter(2, torch.stack([i, j], -1), -1).argmax(-1)
     s = torch.stack([key, val + KEYS], -1).flatten(2)
     return torch.cat([s, at(key, i)[..., None]], -1), at(val, i), at(val, j)
 
