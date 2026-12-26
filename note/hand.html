@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>「4＋5＝」を手で計算する</title>
+<!-- 元は note/hand.html。直したら python note/build.py -->
+<style>
+/*CSS*/
+main{max-width:640px}
+h2{margin:52px 0 8px}
+h3{margin:28px 0 4px;font-size:1rem}
+math{font-size:1.1em}
+.eq{overflow-x:auto;overflow-y:hidden;margin:12px 0;padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.eq math{font-size:1.1em;display:block math;width:max-content;min-width:100%;margin:0}
+.eq mtable.al>mtr>mtd{padding:.45em 0;text-align:left;math-style:normal}.eq mtable.al>mtr>mtd:first-child{text-align:right}
+/* 行列のかっこは、書体によって伸びないので線で描く */
+.eq mo:has(+mtable.mat),.eq mtable.mat+mo{display:none}
+.eq mtable.mat{border:solid currentColor;border-width:0 1.5px;border-radius:.6em;margin:0 .12em;padding:.1em .15em}
+.eq mtable.mat>mtr>mtd,.eq mtable.al>mtr>mtd mtable.mat>mtr>mtd{padding:.12em .28em;text-align:right!important}
+@media(max-width:374px){.eq{padding:14px 8px}.eq math{font-size:.88em}}
+.k{color:var(--btn)}.k mi{font-weight:700}
+.t{overflow-x:auto;margin:12px 0 20px}.t table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.t th,.t td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.t .hit td{font-weight:700;background:var(--card)}
+.small{font-size:.875rem;line-height:1.7;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="bar">「4＋5＝」を手で計算する</div>
+<main>
+<h1>「4＋5＝」を<wbr>手で計算する</h1>
+<p>ワカルの計算を3次元に縮めて、行列の中身を全部書きます。1周が6の足し算なので、答えは \(4 + 5 - 6 = 3\)。</p>
+<p><b>青が、フィットで決めるパラメータ</b>です。ここの数字は、計算しやすいように手で決めた物で、学習の結果ではありません。</p>
+
+<h2>1. 数字をベクトルに置きかえる</h2>
+<p>\(《E》\) は数字ごと、\(《P》\) は「何番目に書いてあるか」ごとに決まったベクトルです。</p>
+<h3>4（1番目）</h3>
+\[ x_1 = 《E_4》 + 《P_1》 = 《\mat{2 \\ 1 \\ 0}》 + 《\mat{0 \\ 0 \\ 1}》 = \mat{2 \\ 1 \\ 1} \]
+<h3>5（2番目）</h3>
+\[ x_2 = 《E_5》 + 《P_2》 = 《\mat{1 \\ 3 \\ 0}》 + 《\mat{0 \\ 0 \\ 1}》 = \mat{1 \\ 3 \\ 1} \]
+<h3>＝（3番目）</h3>
+\[ x_3 = 《E_=》 + 《P_3》 = 《\mat{1 \\ 0 \\ 0}》 + 《\mat{0 \\ 0 \\ -1}》 = \mat{1 \\ 0 \\ -1} \]
+
+<h2>2. 混ぜる重みを決める</h2>
+<p>「＝」が、4・5・＝ のどれをどれだけ見るかを決めます。まず、\(x_3\) に \(《Q》\) をかけます。</p>
+\[ 《Q》 x_3 & = 《\mat{0 & 0 & -1 \\ 1 & 0 & 0 \\ 0 & 0 & 0}》 \mat{1 \\ 0 \\ -1} = \mat{1 \\ 1 \\ 0} \]
+<p>3つのベクトルには、\(《K》\) をかけます。</p>
+\[ 《K》 x_1 & = 《\mat{0 & 0 & 1 \\ 0 & 0 & 1 \\ 1 & 0 & 0}》 \mat{2 \\ 1 \\ 1} = \mat{1 \\ 1 \\ 2} \\ 《K》 x_2 & = 《\mat{0 & 0 & 1 \\ 0 & 0 & 1 \\ 1 & 0 & 0}》 \mat{1 \\ 3 \\ 1} = \mat{1 \\ 1 \\ 1} \\ 《K》 x_3 & = 《\mat{0 & 0 & 1 \\ 0 & 0 & 1 \\ 1 & 0 & 0}》 \mat{1 \\ 0 \\ -1} = \mat{-1 \\ -1 \\ 1} \]
+<p>\(《Q》 x_3\) との内積が、それぞれの点数 \(q\) です。</p>
+\[ q_1 & = 1 \times 1 + 1 \times 1 + 0 \times 2 = 2 \\ q_2 & = 1 \times 1 + 1 \times 1 + 0 \times 1 = 2 \\ q_3 & = 1 \times (-1) + 1 \times (-1) + 0 \times 1 = -2 \]
+<p>点数を \(e\) の肩に乗せ、合計で割ると、足して1になる重み \(α\) になります。</p>
+\[ \text{合計} & = e^2 + e^2 + e^{-2} \\ & = 7.39 + 7.39 + 0.14 = 14.91 \\ α_1 & = 7.39 / 14.91 = 0.495 \\ α_2 & = 7.39 / 14.91 = 0.495 \\ α_3 & = 0.14 / 14.91 = 0.01 \]
+<p>4と5を半分ずつ見て、「＝」はほぼ見ない、という重みです。</p>
+
+<h2>3. 混ぜる</h2>
+<p>混ぜる前に、それぞれに \(《V》\) をかけます。</p>
+\[ 《V》 x_1 & = 《\mat{1 & 0 & 0 \\ 0 & 1 & 0 \\ 1 & 1 & 0}》 \mat{2 \\ 1 \\ 1} = \mat{2 \\ 1 \\ 3} \\ 《V》 x_2 & = 《\mat{1 & 0 & 0 \\ 0 & 1 & 0 \\ 1 & 1 & 0}》 \mat{1 \\ 3 \\ 1} = \mat{1 \\ 3 \\ 4} \\ 《V》 x_3 & = 《\mat{1 & 0 & 0 \\ 0 & 1 & 0 \\ 1 & 1 & 0}》 \mat{1 \\ 0 \\ -1} = \mat{1 \\ 0 \\ 1} \]
+<p>重み \(α\) で平均します。</p>
+\[ & 0.495 \mat{2 \\ 1 \\ 3} + 0.495 \mat{1 \\ 3 \\ 4} + 0.01 \mat{1 \\ 0 \\ 1} \\ & ≈ \mat{1.5 \\ 2 \\ 3.5} \]
+<p>\(《O》\) をかけて、最後に \(x_3\) を足します。</p>
+\[ 《\mat{2 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 2}》 \mat{1.5 \\ 2 \\ 3.5} & = \mat{3 \\ 2 \\ 7} \\ r = \mat{1 \\ 0 \\ -1} + \mat{3 \\ 2 \\ 7} & = \mat{4 \\ 2 \\ 6} \]
+<p><b>4と5の情報が、ここで初めて1本のベクトル \(r\) に入りました。</b></p>
+
+<h2>4. 曲げる</h2>
+<p>\(《W_1》\) をかけて \(《b_1》\) を足します。</p>
+\[ & 《\mat{1 & 0 & 0 \\ 0 & 1 & -1 \\ 0 & 0 & 1}》 \mat{4 \\ 2 \\ 6} + 《\mat{-3 \\ 1 \\ -4}》 \\ & = \mat{4 \\ -4 \\ 6} + \mat{-3 \\ 1 \\ -4} = \mat{1 \\ -3 \\ 2} \]
+<p>マイナスの成分だけ、0にします。</p>
+\[ \mat{1 \\ -3 \\ 2} \to \mat{1 \\ 0 \\ 2} \]
+<p>\(《W_2》\) をかけて \(《b_2》\) を足します。</p>
+\[ & 《\mat{1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & -1}》 \mat{1 \\ 0 \\ 2} + 《\mat{0 \\ 1 \\ 0}》 \\ & = \mat{1 \\ 0 \\ -2} + \mat{0 \\ 1 \\ 0} = \mat{1 \\ 1 \\ -2} \]
+<p>最後に \(r\) を足します。</p>
+\[ h = \mat{4 \\ 2 \\ 6} + \mat{1 \\ 1 \\ -2} = \mat{5 \\ 3 \\ 4} \]
+
+<h2>5. 答え1〜6の確率を出す</h2>
+<p>\(《U》\) は1行が1つの答えに対応します。\(h\) をかけると、答えごとの点数が出ます。</p>
+\[ 《U》 h = 《\mat{0 & 1 & -1 \\ 1 & 0 & -1 \\ 1 & 1 & -1 \\ -1 & 1 & 0 \\ 0 & -1 & 1 \\ 1 & -1 & 0}》 \mat{5 \\ 3 \\ 4} = \mat{-1 \\ 1 \\ 4 \\ -2 \\ 1 \\ 2} \]
+<p>確率への直し方は、手順2の重みと同じです。\(e\) の肩に乗せて、合計で割ります。</p>
+<div class="t"><table><thead><tr><th>答え</th><th>点数 s</th><th>e の s 乗</th><th>確率</th></tr></thead><tbody>
+<tr><td>1</td><td>−1</td><td>0.37</td><td>0.5%</td></tr>
+<tr><td>2</td><td>1</td><td>2.72</td><td>4.0%</td></tr>
+<tr class="hit"><td>3</td><td>4</td><td>54.60</td><td>80.4%</td></tr>
+<tr><td>4</td><td>−2</td><td>0.14</td><td>0.2%</td></tr>
+<tr><td>5</td><td>1</td><td>2.72</td><td>4.0%</td></tr>
+<tr><td>6</td><td>2</td><td>7.39</td><td>10.9%</td></tr>
+<tr><td>合計</td><td></td><td>67.93</td><td>100%</td></tr>
+</tbody></table></div>
+<p>いちばん確率が高い3が、ワカルの答えです。</p>
+
+<h2>6. 学習で動かすのは、青い数字</h2>
+<p>青い数字は、使わなかった1・2・3・6のベクトルも入れて、全部で108個。問題が変わっても、同じ108個を使います。</p>
+<div class="t"><table><thead><tr><th>パラメータ</th><th>形</th><th>個数</th></tr></thead><tbody>
+<tr><td>\(《E》\)</td><td>\(7 \times 3\)</td><td>21</td></tr>
+<tr><td>\(《P》\)</td><td>\(3 \times 3\)</td><td>9</td></tr>
+<tr><td>\(《Q》, 《K》, 《V》, 《O》\)</td><td>\(4 \times 3 \times 3\)</td><td>36</td></tr>
+<tr><td>\(《W_1》, 《W_2》\)</td><td>\(2 \times 3 \times 3\)</td><td>18</td></tr>
+<tr><td>\(《b_1》, 《b_2》\)</td><td>\(2 \times 3\)</td><td>6</td></tr>
+<tr><td>\(《U》\)</td><td>\(6 \times 3\)</td><td>18</td></tr>
+<tr class="hit"><td>合計</td><td></td><td>108</td></tr>
+</tbody></table></div>
+<p>学習は、見せた問題で正解の確率（ここでは80.4%）が上がるように、この108個を少しずつ動かす作業です。</p>
+<p class="small">本物のワカルとの違いは4つ。ベクトルは128次元（手順4の途中だけ512次元）。手順2と3を、別々の行列で4組やって全部足す。手順2の点数を \(\sqrt{32}\) で割る。数字は113個。文字式のままの説明は<a href="https://mushataku.github.io/pub/mini-llm-six-3c4733620f69.html">ワカルの定式化</a>にあります。</p>
+</main>
+</body>
+</html>
