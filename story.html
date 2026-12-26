@@ -40,7 +40,7 @@ a:focus-visible,h2:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
 
 <h2>選んだのは、<wbr>時計の足し算</h2>
 <p>10時の5時間後は、15時ではなく3時です。1周したら0に戻る、この足し算をAIに解かせます。</p>
-<figure><p class="ft">10時から5時間進むと、3時</p><div class="dial js" id="dial"></div></figure>
+<figure data-fig="図: 時計の文字盤"><p class="ft">10時から5時間進むと、3時</p><div class="dial js" id="dial"></div></figure>
 <p>言葉ではなく、わざわざこんな地味な問題なのには、理由が2つあります。</p>
 <ul class="why">
 <li><b>「見たことのない問題」を、はっきり決められる</b>実験では1周を{{P}}時間にしたので、問題は全部で{{n_all}}問です。どれを見せて、どれを見せていないかが、1問残らず分かります。言葉だと、「似た文をどこかで見たのでは」という疑いを消せません。</li>
@@ -50,20 +50,20 @@ a:focus-visible,h2:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
 <h2>3割だけ見せて、<wbr>7割は隠した</h2>
 <p>練習に使ったのと同じ問題でテストをしたら、丸暗記でも満点になります。それでは見分けられません。</p>
 <p>だから、AIに見せるのは全体の3割だけにして、残りの7割は隠しておきます。<b>隠した問題まで解けたら、丸暗記では説明がつきません。</b></p>
-<figure><p class="ft">問題の分け方（イメージ）</p><div class="cells js" id="cells" aria-hidden="true"></div><div class="key"><span><i class="on"></i>練習に使う 3割</span><span><i></i>テスト用に隠す 7割</span></div></figure>
+<figure data-fig="図: 問題の分け方"><p class="ft">問題の分け方（イメージ）</p><div class="cells js" id="cells" aria-hidden="true"></div><div class="key"><span><i class="on"></i>練習に使う 3割</span><span><i></i>テスト用に隠す 7割</span></div></figure>
 <p>足し算のやり方は、いっさい教えません。同じ練習問題をくり返し解かせて、正解に近づくように、AIの中の数字を少しずつ直していきます。</p>
 <p>そのとき、もう1つだけ決まりを付けました。<b>「中の数字は、なるべく小さくしておく」</b>という決まりです。地味ですが、あとで大事な役目をします。</p>
 
 <h2>{{memo}}回で満点。<wbr>でも、丸暗記だった</h2>
 <p>練習問題をひと通り解くのを1回と数えます。{{memo}}回くり返すと、練習問題は全問正解になりました。では、隠しておいた問題はどうでしょう。</p>
-<figure><p class="ft">{{memo}}回練習したときの正解率</p><div class="bars"><div><p>練習した問題</p><div><i class="on" style="width:100%"></i><span>100%</span></div></div><div><p>初めて見る問題</p><div><i style="width:{{te200}}"></i><span>{{te200}}</span></div></div></div></figure>
+<figure data-fig="図: 丸暗記のときの正解率"><p class="ft">{{memo}}回練習したときの正解率</p><div class="bars"><div><p>練習した問題</p><div><i class="on" style="width:100%"></i><span>100%</span></div></div><div><p>初めて見る問題</p><div><i style="width:{{te200}}"></i><span>{{te200}}</span></div></div></div></figure>
 <p>ほぼ全滅です。でたらめに答えても{{chance}}は当たるので、何も分かっていないのとほとんど同じです。過去問の答えだけを覚えた生徒と、同じ状態でした。</p>
 
 <h2>ここで予想。<wbr>このまま<wbr>続けたら？</h2>
 <p>練習問題は、もう満点です。間違いは1つもありません。新しい問題も、ヒントも足しません。練習のしかたも変えません。<b>すでに満点の問題を、1万回までひたすら解かせ続けます。</b></p>
 <p>初めて見る問題の正解率は、どうなると思いますか。</p>
-<figure><p class="ft" id="gt">1,000回までの正解率</p><div class="js" id="grow"></div></figure>
-<div class="quiz choices" id="quiz"><button type="button">ほぼ0%のまま変わらない</button><button type="button">練習した分だけ、少しずつ上がる</button><button type="button">ずっとあとになって、急に上がる</button></div>
+<figure data-fig="図: 予想の前のグラフ"><p class="ft" id="gt">1,000回までの正解率</p><div class="js" id="grow"></div></figure>
+<div class="quiz choices" id="quiz" data-fig="クイズ: このまま続けたら"><button type="button">ほぼ0%のまま変わらない</button><button type="button">練習した分だけ、少しずつ上がる</button><button type="button">ずっとあとになって、急に上がる</button></div>
 
 <div id="rest">
 <h2 id="answer" tabindex="-1">満点のずっとあとで、<wbr>急に解けた</h2>
@@ -76,7 +76,7 @@ a:focus-visible,h2:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
 
 <h2>中をのぞいたら、<wbr>輪ができていた</h2>
 <p>このAIは、0から{{last}}までの数字を、1つずつ「点」として中に置いています。その並び方を、練習の回数ごとに見てみます。</p>
-<figure><p class="ft">AIの中での、数字の並び方</p><canvas class="js" id="ring" role="img" aria-label="はじめはばらばらだった点が、練習を続けると輪に並ぶ"></canvas>
+<figure data-fig="図: 数字が輪に並ぶ" data-late><p class="ft">AIの中での、数字の並び方</p><canvas class="js" id="ring" role="img" aria-label="はじめはばらばらだった点が、練習を続けると輪に並ぶ"></canvas>
 <p class="now" id="now" aria-live="off" style="text-align:center;margin-top:12px"></p>
 <div class="ctl"><button type="button" class="main" id="play">再生</button><input type="range" id="t" min="0" value="0" aria-label="練習した回数"></div>
 <figcaption>点1つが、数字1つ。オレンジは0。線は、輪が完成したときに隣どうしになる点を、先に結んでおいたもの</figcaption></figure>
@@ -86,20 +86,20 @@ a:focus-visible,h2:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
 
 <h2>その輪は、<wbr>ただの飾りでは<wbr>ないのか</h2>
 <p>輪が見えたからといって、それを使って解いているとは限りません。そこで、点の置き場所のうち、3つの輪を作っている分だけを取りのぞいてみました。逆に、輪を作っている分だけを残して、それ以外を取りのぞくことも試しました。</p>
-<figure><p class="ft">初めて見る問題の正解率</p><div class="bars"><div><p>そのまま</p><div><i style="width:{{whole}}"></i><span>{{whole}}</span></div></div><div><p>3つの輪を消す</p><div><i style="width:{{cut}}"></i><span>{{cut}}</span></div></div><div><p>3つの輪だけを残す</p><div><i style="width:{{keep}}"></i><span>{{keep}}</span></div></div></div></figure>
+<figure data-fig="図: 輪を消す実験" data-late><p class="ft">初めて見る問題の正解率</p><div class="bars"><div><p>そのまま</p><div><i style="width:{{whole}}"></i><span>{{whole}}</span></div></div><div><p>3つの輪を消す</p><div><i style="width:{{cut}}"></i><span>{{cut}}</span></div></div><div><p>3つの輪だけを残す</p><div><i style="width:{{keep}}"></i><span>{{keep}}</span></div></div></div></figure>
 <p>輪を消すと、でたらめに答えるのと同じになりました。輪さえ残せば、満点のままです。輪は飾りではなく、<b>このAIが問題を解くのに欠かせないもの</b>でした。</p>
 
 <h2>なぜ、満点のあとも<wbr>変わり続けたのか</h2>
 <p>間違いがないなら、もう直す所はなさそうです。ここで思い出してほしいのが、はじめに付けた<b>「中の数字は、なるべく小さくしておく」</b>という決まりです。満点を取ったあとも、AIは数字を小さくしようとし続けます。</p>
 <p>丸暗記は、問題ごとに答えを覚えるので、大きな数字がたくさん要ります。輪なら1つの仕組みで全部解けるので、小さい数字で済みます。だから、数字を小さくしていくうちに、丸暗記から輪へ少しずつ乗りかわった。これが、<a href="https://arxiv.org/abs/2309.02390">2023年の論文</a>などが挙げる、有力な説明です。</p>
 <p>では、この決まりだけをなくしたら、どうなるでしょうか。</p>
-<figure><p class="ft">初めて見る問題の正解率</p><div class="js" id="force"></div></figure>
+<figure data-fig="図: 決まりをなくす実験" data-late><p class="ft">初めて見る問題の正解率</p><div class="js" id="force"></div></figure>
 <p>1万回続けても{{nowd}}でした。<b>決まりをなくしたAIは、丸暗記のまま</b>だったのです。</p>
 
 <h2>満点は、<wbr>分かった証拠に<wbr>ならない</h2>
 <p>最初の疑問に戻ります。丸暗記していたAIが、途中から「分かる」ようになることは、ありました。ただし、数字を小さくする決まりを付けたときの話です。そのとき中では、教えてもいない輪ができていました。</p>
 <p>いちばんおもしろいのは、ここです。</p>
-<div class="scroll" tabindex="0" role="region" aria-label="{{memo}}回と{{full}}回の比べ"><table class="sum"><tr><th></th><th>{{memo}}回</th><th>{{full}}回</th></tr><tr><th>練習問題</th><td>100%</td><td>100%</td></tr><tr><th>初めて見る問題</th><td>{{te200}}</td><td>100%</td></tr><tr><th>中身</th><td>丸暗記</td><td>輪で解く</td></tr></table></div>
+<div class="scroll" data-fig="表: 2つの満点の比べ" data-late tabindex="0" role="region" aria-label="{{memo}}回と{{full}}回の比べ"><table class="sum"><tr><th></th><th>{{memo}}回</th><th>{{full}}回</th></tr><tr><th>練習問題</th><td>100%</td><td>100%</td></tr><tr><th>初めて見る問題</th><td>{{te200}}</td><td>100%</td></tr><tr><th>中身</th><td>丸暗記</td><td>輪で解く</td></tr></table></div>
 <p style="margin-top:1.1em">練習問題の点数だけを見ていたら、この2つは同じ「満点のAI」です。{{memo}}回で「もう伸びない」とやめていたら、輪ができることにも気づけませんでした。<b>同じ満点でも、中身はまったくの別物だった。</b>だから、中をのぞく意味があります。</p>
 <h2>まだ<wbr>言えないこと</h2>
 <ul>
@@ -110,7 +110,7 @@ a:focus-visible,h2:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
 
 <h2>もっと知りたい人へ</h2>
 <p>この現象は、<a href="https://arxiv.org/abs/2201.02177">2022年の論文</a>で報告され、グロッキングと呼ばれています。同じ足し算をするAIの中を調べた<a href="https://arxiv.org/abs/2301.05217">2023年の論文</a>もあります。問題の決め方も、中の調べ方も、この論文をもとにしています。発見は論文のもので、ここではそれを自分たちの手で起こして確かめました。</p>
-<p class="links"><a href="how-it-works.html">数式で確かめる</a><a href="clock-1.html">実験のデータを見る</a></p>
+<p class="links" data-fig="リンク: 下の帯"><a href="how-it-works.html">数式で確かめる</a><a href="clock-1.html">実験のデータを見る</a></p>
 <p class="small">実験のコードと、この文章のもとは、AIのClaudeが作りました。</p>
 </div>
 </main>
@@ -149,7 +149,7 @@ function ring(){const c=$('#ring'),S=c.clientWidth;if(!S)return;const r=devicePi
   const st=D.steps[Math.round(pos)];$('#now').textContent=`${num(st)}回　初めて見る問題の正解率 ${pct(D.test[D.step.indexOf(st)])}`;$('#t').value=Math.round(pos);$('#t').setAttribute('aria-valuetext',num(st)+'回')}
 const END=D.steps.length-1;$('#t').max=END;
 function stop(){cancelAnimationFrame(raf);raf=0;$('#play').textContent=pos>=END?'もう一度':'再生'}
-function tick(t){pos=Math.min(END,pos+Math.min(200,t-last)/1000*8);last=t;ring();if(pos>=END)return stop();raf=requestAnimationFrame(tick)}
+function tick(t){pos=Math.min(END,pos+Math.max(0,Math.min(200,t-last))/1000*8);last=t;ring();if(pos>=END)return stop();raf=requestAnimationFrame(tick)}
 $('#play').onclick=()=>{if(raf)return stop();if(pos>=END)pos=0;$('#play').textContent='止める';last=performance.now();raf=requestAnimationFrame(tick)};
 $('#t').oninput=e=>{pos=+e.target.value;stop();ring()};
 

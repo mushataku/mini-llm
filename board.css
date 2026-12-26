@@ -14,8 +14,10 @@
 .pen :focus-visible{outline:3px solid var(--s1);outline-offset:2px}
 .own{position:fixed;inset:auto 0 0;z-index:6;background:var(--card);border-top:2px solid var(--btn);padding:8px 16px 10px;max-height:45vh;overflow:auto}.own .msg{margin:0 0 6px}.own button{padding:6px 12px;font-size:.875rem}
 .owned main{padding-bottom:220px}
-.cut{display:none}.mode .cut{display:block}.mode .cut::before{content:'（消した文。押すと書き直せます）';color:var(--sub)}
-.mode main :is(h1,h2,p:not([id],.links,.links *,.bars p,.talk p,.tools p),li,figcaption){outline:1px dashed var(--ctl);outline-offset:4px;cursor:text}
-.mode main [contenteditable]{outline:3px solid var(--s1)!important;background:var(--card)}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px}.tools .msg{flex-basis:100%}
-@media print{.talk .add,.note .row,.pen,.own,.tools{display:none}}
+/* 公開した版で使える書き方の見た目 */
+main :is(p,li){overflow-wrap:anywhere}
+main ol{max-width:36em}
+main h3{font-size:1.125rem;line-height:1.5;margin:40px 0 8px}
+main hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+.nofig{display:none}
+@media print{.talk .add,.note .row,.pen,.own{display:none}}

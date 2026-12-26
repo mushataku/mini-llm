@@ -1,6 +1,7 @@
 """公開中の受け口を、作者の合言葉で読む・確かめる。
-python board/remote.py list  <控えのファイル>   拓也が直した文を、直す前の文と並べて出す（story.html を直す前に必ず見る）
-python board/remote.py check <控えのファイル>   書く・直す・断る・消すを1回ずつ試し、試した書き込みと直しを消す（作者だけに見える「1つ前の文」に、確認用の1件が残る）"""
+python board/remote.py list  <控えのファイル>   画面で公開した文と下書きを出す（story.html を直す前に必ず見る）
+python board/remote.py check <控えのファイル>   書く・消す・下書き・断るを1回ずつ試して、試した跡を消す（見る人に出る文は変えない）"""
+import datetime
 import json
 import pathlib
 import re
@@ -10,6 +11,7 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).parent.parent
 API = re.search(r"API='([^']+)'", (ROOT / 'board.js').read_text(encoding='utf-8'))[1]
+JST = datetime.timezone(datetime.timedelta(hours=9))
 
 
 def call(**q):
@@ -19,22 +21,39 @@ def call(**q):
     return r
 
 
+def when(ms):
+    return datetime.datetime.fromtimestamp(ms / 1000, JST).strftime('%m-%d %H:%M')
+
+
+def show(r):
+    for i, h in enumerate(r['history']):
+        print(f"版 {when(h['at'])} {'最初の文' if h['original'] else str(h['n']) + '字'}{'（公開中）' if not i else ''}")
+    d = r['draft']
+    for name, text in (('公開中の文', r['doc']), ('下書き', d and d['text'])):
+        if text:
+            print(f'\n----- {name} -----\n{text}')
+    print(f"\n公開中: {'画面で直した文' if r['doc'] else 'story.html のまま'}・下書き: {'あり' if d else 'なし'}・書き込み {len(r['notes'])}件")
+
+
 def main(what, key):
     if what == 'list':
-        r = call(a='list', key=key)
-        for i, t in r['edits'].items():
-            print(f"\n[{i}]\n  前: {r['orig'].get(i)}\n  後: {t or '（消した）'}")
-        return print(f"\n直した文 {len(r['edits'])}件・書き込み {len(r['notes'])}件")
-    assert 'owner' not in call()
-    assert call(a='edit', id='livecheck', t='x', orig='y') == {'error': 'key'} == call(a='edit', id='livecheck', t='x', orig='y', key='x' * 32)
+        return show(call(a='list', key=key))
+    before = call(a='list', key=key)
+    assert 'owner' not in call() and 'draft' not in call()
+    draft = dict(a='draft', id='livecheck', text='確認', base=before['v'], was=[''])
+    assert call(**draft) == {'error': 'key'} == call(**draft, key='x' * 32)
     note = dict(a='note', id='livecheck', s='livecheck', k='m', n='動作確認', x='すぐ消します', c='livecheck', kill='livecheck-livecheck')
     try:
         assert any(n['id'] == 'livecheck' and not n['o'] for n in call(**note)['notes'])
-        assert call(a='edit', id='livecheck', t='直し', orig='元', key=key)['edits']['livecheck'] == '直し'
+        if before['draft']:
+            print('下書きがあるので、下書きの確認は飛ばす')
+        else:
+            assert call(**draft, key=key)['draft']['text'] == '確認' and 'draft' not in call()
     finally:
-        call(a='reset', id='livecheck', key=key)
+        call(a='draft', id='livecheckend', text=None, was=['livecheck'], key=key)  # 消えるのは、試した下書きだけ
         left = call(a='del', id='livecheck', kill=note['kill'])
-    assert 'livecheck' not in left['edits'] and all(n['id'] != 'livecheck' for n in left['notes'])
+    after = call(a='list', key=key)
+    assert all(n['id'] != 'livecheck' for n in left['notes']) and after['draft'] == before['draft'] and after['v'] == before['v']
     print('LIVE=0')
 
 

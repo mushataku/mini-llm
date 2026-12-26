@@ -1,7 +1,7 @@
-// お話ページの「直接編集（作者だけ）」と「質問・独り言（だれでも）」。受け口は board/src/Code.gs。$ は story.html が持つ
+// お話ページの「公開した版の表示」「質問・独り言（だれでも）」と、作者の帯。受け口は board/src/Code.gs、編集の画面は editor.js。$・draw は story.html が持つ
 (()=>{
 const API='https://script.google.com/macros/s/AKfycbymJRRD9USf1Wn146H5Fc11slBYZTccDlr5SHSiQ3a3nkbAyLRzScTNaXfss51274o/exec';
-const SAY={key:'作者用の合言葉が合いませんでした。',busy:'混み合っています。少し待って、もう一度送ってください。',fast:'書き込みが続いたので、少し止めています。10分ほど待ってください。',full:'書き込みがいっぱいです。今は新しく書けません。',closed:'今は、書き込みを止めています。',name:'その名前は使えません。別の名前にしてください。',empty:'文を入れてください。',long:'文か名前が長すぎます。',gone:'返事の相手の書き込みは、もう消えています。',bad:'うまく読み取れませんでした。',net:'送れませんでした。文は残してあります。もう一度押してください。'};
+const SAY={key:'作者用の合言葉が合いませんでした。',busy:'混み合っています。少し待って、もう一度送ってください。',fast:'書き込みが続いたので、少し止めています。10分ほど待ってください。',full:'書き込みがいっぱいです。今は新しく書けません。',closed:'今は、書き込みを止めています。',name:'その名前は使えません。別の名前にしてください。',empty:'文を入れてください。',long:'文が長すぎます。',gone:'相手が、もう消えています。',bad:'うまく読み取れませんでした。',disk:'受け口の保存場所がいっぱいで、保存できませんでした。',net:'送れませんでした。文は残してあります。もう一度押してください。'};
 const mem={get(k){try{return localStorage.getItem('mini-llm.'+k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem('mini-llm.'+k):localStorage.setItem('mini-llm.'+k,v)}catch{}}};
 const json=(k,d)=>{try{return JSON.parse(mem.get(k))||d}catch{return d}};
 const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
@@ -13,76 +13,102 @@ const long=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(v=>v.toString
 const given=/^#k=([\w-]{20,})$/.exec(location.hash);
 let key=given?given[1]:mem.get('key');
 if(given)history.replaceState(null,'',location.pathname+location.search);
-let owner=false,closed=false,editing=null,mode=false,data=null;
+let owner=false,closed=false,editing=false,data=null;
 async function call(q){
   let r;try{r=await(await fetch(API,q?{method:'POST',body:JSON.stringify({...q,...(key?{key}:{})})}:{})).json()}catch{throw Error('net')}
   if(r.error)throw Error(r.error);
   return r}
 const why=e=>SAY[e.message]||SAY.net;
 
-/* ---- 文のかたまり ---- */
-function hash(s){let a=0xdeadbeef,b=0x41c6ce57;for(const ch of s){const c=ch.codePointAt(0);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36).padStart(11,'0')}
-// 名札は元の文から作る。元の文が変わると、古い直しは当たらなくなる（帯の「外れた直し」に出る）
-const blocks=new Map,idOf=new Map;
-for(const e of document.querySelectorAll('main h1,main h2,main p:not([id],.links,.bars p),main li,main figcaption')){
-  let id=hash(e.textContent.replace(/\s/g,''));while(blocks.has(id))id+='x';
-  blocks.set(id,{e,orig:[...e.childNodes].map(n=>n.cloneNode(true)),text:write(e).trim()});idOf.set(e,id)}
-const HREF=/^(https:\/\/[^\s"<>]+|[\w.-]+\.html(#[\w-]+)?)$/;
-// 太字は **、リンクは [文](行き先)、改行は \n。保存するのはこの形だけで、HTML は保存しない
-function write(e){let s='';for(const n of e.childNodes){
-  if(n.nodeType===3)s+=n.data.replace(/[\u00a0\n]/g,' ');
-  else if(n.nodeName==='BR')s+='\n';
-  else if(n.nodeName==='B'||n.nodeName==='STRONG'){const t=write(n);s+=t.trim()?'**'+t+'**':t}
-  else if(n.nodeName==='A')s+='['+write(n)+']('+n.getAttribute('href')+')';
-  else if(n.nodeType===1)s+=write(n)}
-  return s}
-function read(s){const out=[],re=/\*\*([^]+?)\*\*|\[([^\]\n]+)\]\(([^)\s]+)\)/g;let at=0,m;
+/* ---- 本文: 公開した版は Markdown。HTML としては読まず、要素を1つずつ作る ---- */
+const main=document.querySelector('main'),rest=$('#rest'),yours=$('#yours');
+const norm=s=>s.replace(/\s/g,''),mark=s=>norm(s.normalize('NFKC'));
+// 図・クイズ・表・下の帯は、本文では1行の目印で指す。名前は story.html の data-fig
+const figs=new Map([...main.querySelectorAll('[data-fig]')].map(e=>[mark(e.dataset.fig),e]));
+const orig={top:[...main.childNodes].filter(n=>n!==rest),rest:[...rest.childNodes]};
+const stash=make('div');stash.hidden=true;document.body.append(stash);  // 本文に無い図の置き場。図を描くコードが見失わないように
+const LINK=/^(https:\/\/[^\s"<>]+|(story|how-it-works|clock-1)\.html(#[\w-]*)?)$/;
+function inline(s){const out=[],re=/\*\*([^]+?)\*\*|~~([^]+?)~~|\*(?![\s*])([^*\n]+?)\*|\[([^\]\n]*)\]\(((?:[^()\s]|\([^()\s]*\))*)\)/g;let at=0,m;
   const plain=t=>t.split('\n').forEach((x,i)=>{if(i)out.push(make('br'));if(x)out.push(document.createTextNode(x))});
-  while(m=re.exec(s)){plain(s.slice(at,m.index));at=re.lastIndex;
-    if(m[1]!=null){const b=make('b');b.append(...read(m[1]));out.push(b)}
-    else if(HREF.test(m[3])){const a=make('a',null,m[2]);a.href=m[3];out.push(a)}
-    else plain(m[0])}
+  while(m=re.exec(s)){plain(s.slice(at,m.index));at=re.lastIndex;const[all,b,del,i,label,href]=m;
+    if(href==null)out.push(b!=null?wrap('b',b):del!=null?wrap('s',del):wrap('i',i));
+    else if(LINK.test(href)){const a=wrap('a',label||href);a.setAttribute('href',href);out.push(a)}
+    else plain(all)}
   plain(s.slice(at));return out}
-function apply(edits){for(const[id,b]of blocks){if(editing&&editing.id===id)continue;const t=edits[id];if(t===b.shown)continue;b.shown=t;
-  b.e.replaceChildren(...(t==null?b.orig.map(n=>n.cloneNode(true)):read(t)));b.e.classList.toggle('cut',t==='');b.e.classList.toggle('fixed',t!=null)}}
+function wrap(tag,text,cls){const e=make(tag,cls);e.append(...inline(text));return e}
+// 文節で折り返せない端末（iPhone など）のために、見出しには切れ目を入れる
+function phrase(e){const walk=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),texts=[];while(walk.nextNode())texts.push(walk.currentNode);
+  for(const n of texts){const parts=n.data.split(/(?<=[ぁ-ん、。？！」])(?<![おご])(?=[一-龠々ァ-ヶA-Za-z0-9「])/);if(parts.length>1)n.replaceWith(...parts.flatMap((x,i)=>i?[make('wbr'),x]:[x]))}return e}
+const FIG=/^\s*【\s*(?:図|クイズ|表|リンク)\s*[:：][^】]*】\s*$/,HEAD=/^(#{1,3})\s+(.*\S)\s*$/,HR=/^\s*([-*_])(?:\s*\1){2,}\s*$/,QUOTE=/^\s*>\s?/,UL=/^\s{0,3}[-*+]\s+/,OL=/^\s{0,3}\d+[.)]\s+/;
+function chunks(md){const L=md.replace(/\r/g,'').split('\n'),out=[],starts=l=>!l.trim()||[FIG,HEAD,HR,QUOTE,UL,OL].some(r=>r.test(l));let i=0,m;
+  while(i<L.length){const l=L[i];
+    if(!l.trim())i++;
+    else if(FIG.test(l)){out.push({t:'fig',v:l.trim().slice(1,-1).trim(),line:i});i++}
+    else if(m=HEAD.exec(l)){out.push({t:'h',n:m[1].length,v:m[2],line:i});i++}
+    else if(HR.test(l)){out.push({t:'hr',line:i});i++}
+    else if(QUOTE.test(l)){const line=i,v=[];while(i<L.length&&QUOTE.test(L[i]))v.push(L[i++].replace(QUOTE,''));out.push({t:'quote',v:v.join('\n'),line})}
+    else if(UL.test(l)||OL.test(l)){const re=UL.test(l)?UL:OL,line=i,v=[];
+      while(i<L.length){if(re.test(L[i])&&!HR.test(L[i]))v.push(L[i++].replace(re,''));else if(/^\s{2,}\S/.test(L[i]))v[v.length-1]+='\n'+L[i++].trim();else break}
+      out.push({t:re===UL?'ul':'ol',v,line})}
+    else{const line=i,v=[l];i++;while(i<L.length&&!starts(L[i]))v.push(L[i++]);out.push({t:'p',v:v.join('\n'),line})}}
+  return out}
+/** Markdown から、見る人のページの要素を作る。クイズより後ろは、予想を選ぶまで隠れる方に入る */
+function render(md){const top=[],low=[],used=new Set;let out=top,small=false;
+  const push=(e,c)=>{e.dataset.line=c.line;out.push(e)};  // 行の番号は、編集の画面が左右の位置をそろえるのに使う
+  for(const c of chunks(md)){
+    if(c.t==='fig'){const k=mark(c.v),f=figs.get(k);
+      if(!f||used.has(k)){push(make('p','nofig',f?`この目印は2つあります（2つ目には何も出ません）：${c.v}`:`この目印の図はありません：${c.v}`),c);continue}
+      used.add(k);push(f,c);small||=f.matches('.links');if(f.id==='quiz')out=low}
+    else if(c.t==='h')push(phrase(wrap('h'+c.n,c.v)),c);
+    else if(c.t==='hr')push(make('hr'),c);
+    else if(c.t==='p')push(wrap('p',c.v,small?'small':''),c);
+    else if(c.t==='quote')push(wrap('p',c.v,'ask'),c);
+    else{const bold=c.t==='ul'&&c.v.every(x=>/^\*\*[^\n]+\*\*\n/.test(x)),e=make(c.t,bold?'why':'');
+      for(const x of c.v){const li=make('li'),i=bold?x.indexOf('**\n'):-1;li.append(...(bold?[wrap('b',x.slice(2,i)),...inline(x.slice(i+3))]:inline(x)));e.append(li)}
+      push(e,c)}}
+  if(low.length)low.splice(low.findIndex(e=>/^H/.test(e.nodeName))+1,0,yours);  // 予想の答え合わせは、最初の見出しのすぐ下
+  return{top,rest:low}}
 
-/* ---- 作者の編集 ---- */
+// 節の札。書き込みは札で行き先を覚える。公開した版は版が札を持ち、最初の文は見出しの文から作る
+function hash(s){let a=0xdeadbeef,b=0x41c6ce57;for(const ch of s){const c=ch.codePointAt(0);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36).padStart(11,'0')}
+const heads=()=>[...main.querySelectorAll('h1,h2')];
+function tag(keys){const used=new Set;heads().forEach((h,i)=>{let k=keys&&keys[i];if(!k||used.has(k)){k=hash(norm(h.textContent));while(used.has(k))k+='x'}used.add(k);h.dataset.s=k})}
+/** 本文を差し替える。md が空なら、ページに焼いてある最初の文 */
+function show(md,keys){const r=md?render(md):orig;
+  main.replaceChildren(...r.top,rest);rest.replaceChildren(...r.rest);
+  for(const e of[...figs.values(),yours])if(!main.contains(e))stash.append(e);
+  tag(keys);talk();draw()}
+let shown=JSON.stringify(['',[]]);
+function apply(r){const now=JSON.stringify([r.doc||'',r.keys||[]]);if(now===shown)return;shown=now;show(r.doc,r.keys)}
+
+/* ---- 作者の帯 ---- */
 const bar=make('div','own');bar.hidden=true;document.body.append(bar);
-function drawBar(){bar.hidden=!owner;document.body.classList.toggle('owned',owner);document.body.classList.toggle('mode',mode);if(!owner)return;
-  const lost=Object.keys(data.edits).filter(id=>!blocks.has(id)),row=make('div','row');
-  row.append(btn(mode?'編集を終わる':'本文を直す',()=>{if(editing&&!leave())return;mode=!mode;if(mode)showAll();drawBar()},'main'),
+function drawBar(){bar.hidden=!owner||editing;document.body.classList.toggle('owned',owner&&!editing);if(!owner)return;
+  const row=make('div','row');
+  row.append(btn('編集する',edit,'main'),
     btn(closed?'書き込みを再開':'書き込みを止める',async e=>{const b=e.currentTarget;b.disabled=true;try{take(await call({a:'open',v:closed}))}catch(x){tell(why(x))}b.disabled=false}),
-    btn('この端末の編集をやめる',()=>{if(editing&&!leave())return;if(!confirm('この端末から編集ボタンを消します。また編集するには、専用リンクを開いてください。'))return;key=null;owner=mode=false;mem.set('key',null);drawBar();drawNotes()}));
-  bar.replaceChildren(make('p','msg',mode?'直したい文を押してください。':'編集モード（拓也だけに見えます）'),row);
-  if(lost.length){const d=make('details');d.append(make('summary',null,`外れた直し ${lost.length}件`),make('p',null,'元の文が変わったため、ページに出ていません。'));
-    for(const id of lost){const p=make('p',null,data.edits[id]||'（消した段落）');p.append(' ',btn('この直しを捨てる',async()=>{if(!confirm('この直しを捨てますか？'))return;try{take(await call({a:'reset',id}))}catch(x){tell(why(x))}}));d.append(p)}bar.append(d)}}
+    btn('この端末の編集をやめる',()=>{if(!confirm('この端末から編集ボタンを消します。また編集するには、専用リンクを開いてください。'))return;key=null;owner=false;mem.set('key',null);mem.set('edit',null);drawBar();drawNotes()}));
+  bar.replaceChildren(make('p','msg','編集モード（拓也だけに見えます）'),row)}
 function tell(t){const m=bar.querySelector('.msg');if(m)m.textContent=t}
-function showAll(){if($('#rest').hidden)$('#quiz button:last-child').click()}
-const dirty=()=>editing&&write(editing.e).trim()!==editing.was;
-function leave(){if(dirty()&&!confirm('保存していない直しがあります。捨てますか？'))return false;close();return true}
-function close(){const{e,tools,id}=editing;editing=null;e.removeAttribute('contenteditable');e.removeAttribute('role');e.removeAttribute('aria-label');tools.remove();blocks.get(id).shown=NaN;apply(data.edits)}
-function open(e){const id=idOf.get(e),tools=make('div','tools'),msg=make('p','msg');msg.setAttribute('role','status');
-  const send=async(q,b)=>{b.disabled=true;msg.textContent='保存しています…';try{const r=await call(q);data=r;close();take(r);tell('保存しました。')}catch(x){b.disabled=false;msg.textContent=why(x)}};
-  const save=btn('保存',ev=>{const t=write(e).trim();if(t.length>2000)return void(msg.textContent='2,000字までです。');if(t===editing.was)return close();if(!t&&!confirm('この文を消しますか？あとで元に戻せます。'))return;send({a:'edit',id,t,orig:blocks.get(id).text.slice(0,2000)},ev.currentTarget)},'main');
-  tools.append(save,btn('やめる',leave));
-  if(!/^H/.test(e.nodeName)){const b=btn('太字',()=>document.execCommand('bold'));b.onpointerdown=b.onmousedown=ev=>ev.preventDefault();tools.append(b)}
-  if(data.edits[id]!=null)tools.append(btn('元の文に戻す',ev=>{const b=ev.currentTarget;if(confirm('最初の文に戻しますか？'))send({a:'reset',id},b)}));
-  tools.append(msg);
-  if(e.nodeName==='LI')e.parentNode.after(tools);else e.after(tools);
-  e.contentEditable='true';e.setAttribute('role','textbox');e.setAttribute('aria-label','本文を直す');e.classList.remove('cut');
-  editing={e,id,tools,was:write(e).trim()};try{document.execCommand('styleWithCSS',false,false)}catch{}e.focus()}
-document.addEventListener('click',ev=>{if(!mode)return;const e=ev.target.closest('main h1,main h2,main p,main li,main figcaption');if(!e||!idOf.has(e))return;ev.preventDefault();if(editing&&editing.e===e)return;if(editing&&!leave())return;open(e)});
-document.addEventListener('beforeinput',ev=>{if(editing&&ev.target===editing.e&&ev.inputType==='insertParagraph'){ev.preventDefault();document.execCommand('insertLineBreak')}});
-document.addEventListener('paste',ev=>{if(!editing||!editing.e.contains(ev.target))return;ev.preventDefault();document.execCommand('insertText',false,ev.clipboardData.getData('text/plain').replace(/\s*\n\s*/g,' '))});
-document.addEventListener('drop',ev=>{if(editing&&editing.e.contains(ev.target))ev.preventDefault()});
-addEventListener('beforeunload',ev=>{if(dirty()||[...document.querySelectorAll('.pen textarea')].some(t=>t.value.trim()))ev.preventDefault()});
+let loading;
+async function edit(){tell('開いています…');
+  try{loading||=new Promise((ok,ng)=>{const s=make('script');s.src='/*EDITOR*/';s.onload=ok;s.onerror=()=>{loading=null;s.remove();ng(Error('net'))};document.head.append(s)});await loading}
+  catch{return tell('編集の画面を読み込めませんでした。もう一度押してください。')}
+  if(editing)return;
+  try{take(await call({a:'list'}))}catch{}  // つながらなければ、読み込み済みの版から始める
+  if(editing)return;editing=true;drawBar();window.storyEditor(ctx)}
 
 /* ---- 質問・独り言 ---- */
-const places=new Map;let lastId;
-for(const[id,b]of[...blocks])if(/^H[12]$/.test(b.e.nodeName)){let n=b.e.nextElementSibling,quiz=false;while(n&&!n.matches('h1,h2,#rest')){quiz||=n.id==='quiz';n=n.nextElementSibling}
-  if(quiz)continue;  // 予想を選ぶ前に、結果を書いた書き込みが見えないようにする
-  const box=make('section','talk');box.setAttribute('aria-label','質問・独り言');b.e.parentNode.insertBefore(box,n);
-  const list=make('div'),add=btn('＋ 質問・独り言を書く',()=>pen(add,{s:id}),'add');box.append(list,add);places.set(id,{list,add,all:false});lastId=id}
+const places=new Map,boxes=new Map;let lastId,offline=false;
+function box(id){let p=boxes.get(id);if(p)return p;
+  const box=make('section','talk');box.setAttribute('aria-label','質問・独り言');
+  const list=make('div'),add=btn('＋ 質問・独り言を書く',()=>pen(add,{s:id}),'add');box.append(list,add);boxes.set(id,p={box,list,add,all:false});return p}
+function talk(){for(const p of boxes.values())p.box.remove();places.clear();lastId=null;
+  for(const h of heads()){let n=h.nextElementSibling,quiz=false;while(n&&!n.matches('h1,h2,#rest')){quiz||=n.id==='quiz';n=n.nextElementSibling}
+    if(quiz)continue;  // 予想を選ぶ前に、結果を書いた書き込みが見えないようにする
+    const id=h.dataset.s,p=box(id);h.parentNode.insertBefore(p.box,n);places.set(id,p);lastId=id}
+  if(data)drawNotes();else if(offline)unread()}
+function unread(){for(const p of places.values()){p.add.hidden=true;p.list.replaceChildren(make('p','hint','質問・独り言を読み込めませんでした。ページを開き直してください。'))}}
 const day=t=>new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'}).format(t);
 function note(n,s){const e=make('article','note'+(n.o?' mine':''));e.dataset.id=n.id;
   if(n.gone){e.append(make('p','x','（この書き込みは消されました）'));return e}
@@ -114,10 +140,17 @@ function pen(after,to){const had=after.nextElementSibling;if(had?.classList.cont
     go.disabled=true;msg.textContent='送っています…';
     try{const r=await call({a:'note',id,...to,k:kind?pick('k'):'m',n,x:text.value,c,kill});mem.set('kill',JSON.stringify({...json('kill',{}),[id]:kill}));if(!owner)mem.set('name',pick('w')?'':n);f.remove();take(r)}catch(x){go.disabled=false;msg.textContent=why(x)}};
   after.after(f);text.focus()}
+addEventListener('beforeunload',ev=>{if([...document.querySelectorAll('.pen textarea')].some(t=>t.value.trim()))ev.preventDefault()});
 
-function take(r){data=r;owner=!!r.owner;closed=r.closed;mem.set('edits',JSON.stringify(r.edits));apply(r.edits);drawNotes();drawBar()}
-apply(json('edits',{}));  // 前に見たときの直しを先に出して、文がちらつくのを減らす
+function take(r){data=r;owner=!!r.owner;closed=r.closed;mem.set('doc',JSON.stringify({doc:r.doc,keys:r.keys}));if(!editing)apply(r);drawNotes();drawBar()}
+tag();talk();
+// 最初の文の見出しと札。版が札を引き継ぐ元になる
+const first=heads().map(h=>[h.dataset.s,norm(h.textContent)]);
+const ctx={call,why,make,btn,rid,mem,json,show,chunks,mark,norm,hash,figs,orig,main,data:()=>data,take,
+  pairs:(md,keys)=>md?chunks(md).filter(c=>c.t==='h'&&c.n<3).map((c,i)=>{const t=norm(wrap('p',c.v).textContent);return[keys[i]||hash(t),t]}):first,
+  close(){editing=false;shown='';apply(data);drawNotes();drawBar()}};
+apply(json('doc',{}));  // 前に見たときの版を先に出して、文がちらつくのを減らす
 call(key?{a:'list'}:null).then(r=>{if(given)mem.set('key',key);take(r)}).catch(async e=>{
-  if(e.message!=='key'){for(const p of places.values())p.add.replaceWith(make('p','hint','質問・独り言を読み込めませんでした。ページを開き直してください。'));return}
+  if(e.message!=='key'){offline=true;return unread()}
   key=null;if(!given)mem.set('key',null);alert(SAY.key);try{take(await call())}catch{}});
 })();

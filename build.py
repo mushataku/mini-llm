@@ -2,7 +2,8 @@
 
 python build.py [出力先のフォルダ。既定は docs]
   story.html -> story.html（はじめに読むお話） / page.html -> clock-1.html（実験ページ） / how.html（枠）・how/*.txt（原稿）・how.js・gofun.js（図）・fold.js（章の開け閉め） -> how-it-works.html（解説ページ）
-  parts.css・parts.js は両方のページに入る。board.css・board.js（直接編集と、質問・独り言）はお話のページだけ
+  parts.css・parts.js は両方のページに入る。board.css・board.js（公開した版の表示と、質問・独り言）はお話のページだけ
+  editor.js・editor.css・vendor/easymde -> editor.js（作者が「編集する」を押したときだけ読む編集の画面）
 """
 import glob
 import hashlib
@@ -23,6 +24,7 @@ HERO = 2  # 主役にする種(runs/main の3番目)
 PUB = 'https://mushataku.github.io/pub/'
 PUBLIC = {'clock-1.html': PUB + 'mini-llm-clock-d14531f345fe.html', 'story.html': PUB + 'mini-llm-how-c9fc75e5b000.html',
           'how-it-works.html': PUB + 'mini-llm-math-7b41e0d95c26.html'}  # 公開先ではページの名前が違う
+EDITOR = 'mini-llm-editor-c9fc75e5b000.js'  # 公開先での editor.js の名前
 
 
 def rnd(xs, n=4):
@@ -128,7 +130,18 @@ def public_copy(src, out):
     html = text(src)
     for name, url in PUBLIC.items():
         html = html.replace(f'href="{name}', f'href="{url}')
+    html = html.replace("s.src='editor.js?", f"s.src='{EDITOR}?")
     out.write_text(html, encoding='utf-8', newline='\n')
+
+
+def editor(out):
+    """編集の画面を1つの JS にまとめる。返すのは中身の印（直したときに、ブラウザが古い控えを使わないように URL に付ける）。"""
+    css = json.dumps(text('vendor/easymde/easymde.min.css') + text('editor.css'))
+    js = '\n'.join(['/* EasyMDE (MIT License, vendor/easymde/LICENSE) https://github.com/Ionaru/easy-markdown-editor */',
+                    f"document.head.append(Object.assign(document.createElement('style'),{{textContent:{css}}}));",
+                    text('vendor/easymde/easymde.min.js').rstrip(), text('editor.js')])
+    out.write_text(js, encoding='utf-8', newline='\n')
+    return hashlib.sha256(js.encode()).hexdigest()[:8]
 
 
 def fill(html, out, data):
@@ -146,6 +159,9 @@ def main(out):
     fill(manuscript(n['facts']), how, n['data'] | n['figures'])
     page, data = story(n)
     fill(page, out / 'story.html', data)
+    html, version = text(out / 'story.html'), editor(out / 'editor.js')
+    assert "s.src='/*EDITOR*/'" in html
+    (out / 'story.html').write_text(html.replace("s.src='/*EDITOR*/'", f"s.src='editor.js?v={version}'"), encoding='utf-8', newline='\n')
     public_copy(how, out / 'how-public.html')
     public_copy(out / 'story.html', out / 'story-public.html')
 

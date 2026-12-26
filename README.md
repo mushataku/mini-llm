@@ -6,10 +6,13 @@
 - `clock.py` モデルと学習 / `sweep.sh` 教える量の実験 / `look.py` 頭の中の解析と輪の抜き取り / `test_clock.py` 検算
 - `build.py` 3枚のページを作る。`docs/story.html`（はじめに読むお話。元は `story.html`）・`docs/clock-1.html`（実験ページ）・`docs/how-it-works.html`（数式で確かめる説明）と、公開用の写し `docs/*-public.html`（ページどうしのリンクだけ違う）は生成物なので、手で直さない
   - お話の試験は `test_story.py`（数字とリンク）と `press_story.py`（実ブラウザ）
-  - お話のページは、作者が画面で直接直せて、だれでも質問・独り言を書ける。画面は `board.js`・`board.css`、受け口は `board/src/Code.gs`（Google Apps Script・無料）。直した文と書き込みは受け口の側にあり、この repo には入らない
-    - **`story.html` の文を直す前に `python board/remote.py list <合言葉の控え>`** で、画面から直された文を見る。元の文が変わると、その文の直しは外れる（作者の帯の「外れた直し」に残る）。取り込むときは `story.html` に写してから、画面で「元の文に戻す」
+  - お話のページは、作者が画面で直せて（左が Markdown、右が表示）、だれでも質問・独り言を書ける。見る側の画面は `board.js`・`board.css`、編集の画面は `editor.js`・`editor.css`（作者が「編集する」を押したときだけ読む `docs/editor.js` に、`build.py` がまとめる）、受け口は `board/src/Code.gs`（Google Apps Script・無料）。公開した文・下書き・書き込みは受け口の側にあり、この repo には入らない
+    - **画面で一度「公開」すると、見る人に出る文は `story.html` ではなく公開した文になる。`story.html` の文を直す前に `python board/remote.py list <合言葉の控え>`** で公開中の文を見る。`story.html` の直しを出すには、取り込んでから画面の「前の版」→「ページの最初の文に戻す」
+    - 図・クイズ・表・下の帯は、本文では `【図: 名前】` のような目印の1行。名前は `story.html` の `data-fig`。足す・変えるときは、公開中の文の目印も直す
     - 試験: `press_board.py`（実ブラウザ。受け口は `board/fake.js` で手元に立てる）／公開中の受け口は `board/remote.py check`
     - 受け口を直したら `cd board && clasp push -f && clasp create-version "<一言>" && clasp update-deployment <board.js の /s/ と /exec の間> -V <版>`。前の版の番号を渡せば戻る。止めるときは `clasp delete-deployment <同じ id>`（お話はそのまま読める）
+    - 公開の写しは、ページ（`docs/story-public.html`）と一緒に `docs/editor.js` も出す（公開先の名前は `build.py` の `EDITOR`）
+    - エディタは EasyMDE（MIT）。`vendor/easymde/` に版ごと置き、外の配信元は読まない。上げるときは npm の配布物から3ファイルを差し替える（版は `easymde.min.js` の頭）
     - 専用リンクが漏れたら `python board/new_key.py <合言葉の控え>` のあと、上の手順で公開し直す
   - 実験ページの元は `page.html`。`press.py` が操作試験
   - `parts.css`・`parts.js` は2枚で共有する見た目と部品。`runs/numbers.cache` は計算ずみの数字の控え（消してよい）

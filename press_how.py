@@ -292,11 +292,12 @@ def press(job):
         n = layout(g, w)
         low = g.evaluate(RATIO)[0]
         assert low[0] >= 7, f'ボタンの文字の比が足りない: {low}'
+        assert not req, req  # 説明のページは、外に何も取りに行かない（お話のページは受け口を読むので、移る前に数える）
         g.locator('a[href="story.html"]').click()  # お話のページへ行って戻る
         g.wait_for_url('**/story.html')
         g.go_back()
         g.wait_for_selector('#toy svg')
-        assert not errs and not req, (errs, req)
+        assert not errs, errs
         done = f'{w} {"dark" if dark else "light"} OK 図{g.locator("figure").count()} 手計算{g.locator(".calc").count()} 上下の式{g.locator(".pair").count()}（横に動かす式 {n}） ボタンの文字の比は最小 {low[0]}'
         b.close()
     return done
