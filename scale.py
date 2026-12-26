@@ -1,8 +1,8 @@
 """大きさを変えると「止まるべき時」を見分ける力は上がるか。組を m 個見せて、最後の文字の数字を聞く。
 
-python scale.py hard                 真ん中の大きさ(幅32)で、組の数ごとの決まる問題の正解率を見る
-python scale.py train --m 8          全部の大きさを練習する（runs/scale_m8.pt / .json）
-python scale.py score --m 8          runs/scale_yosoku.json に全員の予想があるときだけ、候補が2つの問題を採点する
+python scale.py hard  --size small --m 2,4,8   真ん中の大きさで、組の数ごとの決まる問題の正解率と、かかる時間を見る
+python scale.py train --size small --m 4       全部の大きさを練習する（runs/scale_small_m4.pt / .json）
+python scale.py score --size small --m 4       予想がそろっているときだけ、候補が2つの問題を採点する
 """
 import argparse
 import json
@@ -11,11 +11,34 @@ import time
 
 import torch
 
-from pairs import KEYS, ROOT, VALS, held_pairs
+from pairs import ROOT
 
 DEV = 'cuda' if torch.cuda.is_available() else 'cpu'
-WIDTHS, SEEDS, HEADS, LAYERS = (8, 16, 32, 64, 128), (0, 1, 2, 3, 4), 4, 2
-SNAPS = (500, 1000, 2000, 3000)  # 残す練習回数。主役は 1000
+LAYERS = 2
+# 文字の種類, 数字の種類, ヘッドの数, 比べる幅, 体数, 暗記でないことの確かめ方
+# 組: 「文字と数字の組」の2割を練習から外す / 列: 列の2割を練習から外す（数字が少ないと、組を外すこと自体が「A に3は来ない」と教えてしまう）
+SIZES = dict(big=(26, 10, 4, (8, 16, 32, 64, 128), 5, '組'), small=(8, 4, 1, (2, 4, 8, 16, 32), 20, '列'))
+SNAPS = (500, 1000, 2000, 3000, 5000, 10000)  # 残す練習回数。主役は 1000
+
+
+def use(size):
+    global KEYS, VALS, HEADS, WIDTHS, SEEDS, HOLD
+    KEYS, VALS, HEADS, WIDTHS, n, HOLD = SIZES[size]
+    SEEDS = tuple(range(n))
+
+
+use('big')
+
+
+def held_pairs(seed):
+    """練習に一度も出さない「文字と数字の組」。組の2割。どの文字にも、出してよい数字を3つ以上残す。"""
+    if HOLD == '列':
+        return torch.zeros(KEYS, VALS, dtype=torch.bool)
+    g = torch.Generator().manual_seed(500 + seed)
+    while True:
+        out = (torch.randperm(KEYS * VALS, generator=g) < KEYS * VALS // 5).view(KEYS, VALS)
+        if (~out).sum(1).min() >= 3:
+            return out
 
 
 def held_all(seeds):
@@ -51,6 +74,23 @@ def make(held, n, m, g, kind='one'):
     return torch.cat([s, at(key, i)[..., None]], -1), at(val, i), at(val, j)
 
 
+def hidden(s):
+    """この列は練習に出さない、という印。列の中身だけで決まり、だいたい2割。"""
+    w = torch.randint(1, 10 ** 6, (s.shape[-1],), generator=torch.Generator().manual_seed(7)).to(s.device)
+    return (s * w).sum(-1) % 1000003 % 5 == 0
+
+
+def ask(held, n, m, g, train):
+    """決まる問題を n 問。列を隠す版では、練習なら隠していない列だけ、確かめなら隠した列だけにする。"""
+    if HOLD == '組':
+        return make(held, n, m, g)
+    s, y, z = make(held, n * 3 // 2 + 50 if train else 7 * n, m, g)
+    good = hidden(s) != train
+    assert good.sum(1).min() >= n
+    i = good.byte().topk(n, dim=1).indices
+    return s.gather(1, i[..., None].expand(-1, -1, s.shape[-1])), y.gather(1, i), z.gather(1, i)
+
+
 def init(seeds, d, m):
     out = []
     for seed in seeds:
@@ -82,27 +122,28 @@ def net(p, s):
 @torch.no_grad()
 def right(p, held, m, kind='one', n=4000, seed=1):
     g = torch.Generator(DEV).manual_seed(seed)
-    s, y, _ = make(held, n, m, g, kind)
+    s, y, _ = ask(held, n, m, g, False) if kind == 'one' else make(held, n, m, g, kind)
     return (net(p, s).argmax(-1) == y).double().mean(1).tolist()
 
 
-def train(seeds, d, m, steps, batch=512, every=500):
+def train(seeds, d, m, steps, batch=512, every=100):
     held, p, g = held_all(seeds), init(seeds, d, m), torch.Generator(DEV).manual_seed(99)
     opt = torch.optim.AdamW(p.values(), lr=1e-3, weight_decay=0.1)
     log, snaps, t0 = [], {}, time.time()
     for t in range(steps + 1):
         if t % every == 0:
-            log.append(dict(step=t, right=right(p, held, m)))
+            log.append(dict(step=t, right=right(p, held, m, n=1000)))
         if t in SNAPS:
             snaps[t] = {k: v.detach().cpu().clone() for k, v in p.items()}
-        s, y, _ = make(held, batch, m, g)
+        s, y, _ = ask(held, batch, m, g, True)
         loss = torch.nn.functional.cross_entropy(net(p, s).flatten(0, 1), y.flatten(), reduction='sum') / batch
         opt.zero_grad()
         loss.backward()
         opt.step()
     n = sum(v[0].numel() for v in p.values())
-    print(f'm={m} 幅{d} {n:,}個 {time.time() - t0:.0f}s 決まる問題', [round(a, 3) for a in log[-1]['right']], flush=True)
-    return snaps, dict(params=n, log=log, new=right(p, held, m, 'new'))
+    new, avg = right(p, held, m, 'new') if HOLD == '組' else None, lambda x: round(sum(x) / len(x), 3)
+    print(f'm={m} 幅{d} {n:,}個 {time.time() - t0:.0f}s 決まる問題', {x['step']: avg(x['right']) for x in log}, '外した組', new and avg(new), flush=True)
+    return snaps, dict(params=n, log=log, new=new)
 
 
 @torch.no_grad()
@@ -113,7 +154,7 @@ def score(p, held, m, n=20000):
         g = torch.Generator(DEV).manual_seed(1000 + i)
         t, ok, rest = [], [], []
         for _ in range(n // 4000):
-            s, y, z = make(held, 4000, m, g, kind)
+            s, y, z = ask(held, 4000, m, g, False) if kind == 'one' else make(held, 4000, m, g, kind)
             q = net(p, s).double().softmax(-1)
             t.append(q.amax(-1))
             ok.append(q.argmax(-1) == y)
@@ -134,24 +175,30 @@ if __name__ == '__main__':
     z.add_argument('what', choices=['hard', 'train', 'score'])
     z.add_argument('--m', default='2,4,8')
     z.add_argument('--steps', type=int, default=3000)
-    z.add_argument('--widths', default=','.join(map(str, WIDTHS)))
+    z.add_argument('--widths', help='比べる幅を替える。例 6,8,10')
+    z.add_argument('--tag', default='', help='保存する名前の後ろに付ける')
+    z.add_argument('--size', choices=list(SIZES), default='small')
     z = z.parse_args()
-    ms, widths = [int(x) for x in z.m.split(',')], [int(x) for x in z.widths.split(',')]
+    use(z.size)
+    if z.widths:
+        WIDTHS = tuple(int(x) for x in z.widths.split(','))
+    ms = [int(x) for x in z.m.split(',')]
+    out = ROOT / f"runs/scale_{'small_' if z.size == 'small' else ''}m{ms[0]}{z.tag}"
     if z.what == 'hard':
         for m in ms:
-            train(SEEDS[:3], 32, m, z.steps)
+            train(SEEDS, WIDTHS[2], m, z.steps)
     elif z.what == 'train':
         nets, logs = {}, {}
-        for d in widths:
+        for d in WIDTHS:
             nets[d], logs[d] = train(SEEDS, d, ms[0], z.steps)
-        torch.save(nets, ROOT / f'runs/scale_m{ms[0]}.pt')
-        (ROOT / f'runs/scale_m{ms[0]}.json').write_text(json.dumps(logs), encoding='utf-8')
+        torch.save(nets, f'{out}.pt')
+        out.with_suffix('.json').write_text(json.dumps(logs), encoding='utf-8')
     else:
-        guess = json.loads((ROOT / 'runs/scale_yosoku.json').read_text(encoding='utf-8'))
+        guess = json.loads((ROOT / f"runs/scale_{'small_' if z.size == 'small' else ''}yosoku.json").read_text(encoding='utf-8'))
         assert all(guess['yosoku'].values()), '予想がそろうまで採点しない'
         res = {d: {t: score({k: v.to(DEV) for k, v in p.items()}, held_all(SEEDS), ms[0]) for t, p in snaps.items()}
-               for d, snaps in torch.load(ROOT / f'runs/scale_m{ms[0]}.pt').items()}
-        (ROOT / f'runs/scale_m{ms[0]}_score.json').write_text(json.dumps(res), encoding='utf-8')
+               for d, snaps in torch.load(f'{out}.pt').items()}
+        out.with_name(out.name + '_score.json').write_text(json.dumps(res), encoding='utf-8')
         for d, by in res.items():
             for t, r in by.items():
                 print(d, t, {k: [round(x, 3) for x in v] for k, v in r.items()})
