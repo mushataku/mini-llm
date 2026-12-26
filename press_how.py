@@ -292,8 +292,8 @@ def press(job):
         n = layout(g, w)
         low = g.evaluate(RATIO)[0]
         assert low[0] >= 7, f'ボタンの文字の比が足りない: {low}'
-        g.locator('a[href="clock-1.html#guess"]').click()  # 実験ページへ行って戻る
-        g.wait_for_url('**/clock-1.html#guess')
+        g.locator('a[href="story.html"]').click()  # お話のページへ行って戻る
+        g.wait_for_url('**/story.html')
         g.go_back()
         g.wait_for_selector('#toy svg')
         assert not errs and not req, (errs, req)
@@ -303,16 +303,16 @@ def press(job):
 
 
 def cover(url):
-    """表紙から解説へ。解説が先、実験ページが後。"""
+    """表紙からお話へ。お話・数式・実験の順に並ぶ。"""
     with sync_playwright() as p:
         b = p.chromium.launch()
         g = b.new_page()
         g.goto(url.rsplit('/', 1)[0] + '/index.html')
         links = g.locator('article a.open')
-        assert [links.nth(i).get_attribute('href') for i in range(links.count())] == ['how-it-works.html', 'clock-1.html']
+        assert [links.nth(i).get_attribute('href') for i in range(links.count())] == ['story.html', 'how-it-works.html', 'clock-1.html']
         links.first.focus()
         g.keyboard.press('Enter')
-        g.wait_for_url('**/how-it-works.html')
+        g.wait_for_url('**/story.html')
         b.close()
     return '表紙 OK'
 

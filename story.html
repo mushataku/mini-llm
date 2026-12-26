@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AIは、分かっているのか。丸暗記しているだけなのか。</title>
+<style>
+/*CSS*/
+main{max-width:672px}
+p,main ul{max-width:36em}
+figure{margin:24px 0 28px}
+.ft{font-weight:700;line-height:1.5;margin:0 0 12px}
+.ask{border-left:4px solid var(--btn);padding:4px 0 4px 16px;margin:28px 0;font-size:1.125rem;font-weight:700;line-height:1.7}
+.why{margin:0 0 1.1em;padding:0;list-style:none}.why li{margin:0 0 1em}.why b{display:block}
+.dial{max-width:280px;margin:0 auto}svg text{font-size:13px}svg .b{font-weight:700;fill:var(--ink)}
+.cells{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px;margin:0 auto 12px}.cells i{aspect-ratio:1;border-radius:2px;background:var(--line)}.cells i.on{background:var(--s1)}
+.key{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;line-height:1.5;font-size:.9375rem}.key i{display:inline-block;width:14px;height:14px;border-radius:2px;margin-right:8px;vertical-align:-2px;background:var(--line)}.key i.on{background:var(--s1)}
+.bars{display:grid;gap:16px}.bars p{margin:0 0 4px;line-height:1.5}.bars div div{display:grid;grid-template-columns:1fr 3.5em;gap:10px;align-items:center;font-variant-numeric:tabular-nums;font-weight:700}
+.bars i{display:block;height:22px;min-width:3px;border-radius:0 4px 4px 0;background:var(--s2)}.bars i.on{background:var(--s1)}
+#ring{max-width:340px;margin:0 auto}
+.yours{font-weight:700}
+.sum{width:100%;font-size:1rem}.sum th{font-weight:700}.sum td,.sum th{padding:10px 12px 10px 0;vertical-align:top}
+.links{display:flex;flex-wrap:wrap;gap:12px}.links a{display:inline-block;min-height:44px;padding:10px 16px;line-height:1.4;border:1px solid var(--btn);border-radius:8px;font-weight:700;text-decoration:none}
+a:focus-visible,h2:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+.small{font-size:.875rem;line-height:1.7;color:var(--sub)}
+</style>
+<noscript><style>figure:has(.js),.quiz{display:none}</style></noscript>
+</head>
+<body>
+<div class="bar" data-chrome><b>AIは、分かっているのか</b><span id="sec"></span></div>
+<main>
+<h1>AIは、<wbr>分かっているのか。<wbr>丸暗記している<wbr>だけなのか。</h1>
+<p>テスト前に、過去問の答えを丸暗記したことはありませんか。同じ問題が出れば満点です。でも、数字を1つ変えられたら、もう解けません。</p>
+<p>AIにも、同じ疑いがあります。ChatGPTのようなAIは、大量の文章を例として見て、賢くなりました。質問に答えられるのは、分かっているからでしょうか。それとも、とんでもない量を丸暗記しているだけでしょうか。</p>
+<p>答えを見るだけでは、区別がつきません。どちらでも正解は出せるからです。確かめるには中をのぞくしかありませんが、ChatGPTは大きすぎて、とても全部は追えません。</p>
+<p>そこで、<b>中を全部のぞけるくらい小さいAI</b>を、一から作りました。知りたかったのは、これです。</p>
+<p class="ask">丸暗記していたAIが、途中から「分かる」ようになることはあるのか。あるなら、そのとき中で何が変わるのか。</p>
+
+<h2>選んだのは、<wbr>時計の足し算</h2>
+<p>10時の5時間後は、15時ではなく3時です。1周したら0に戻る、この足し算をAIに解かせます。</p>
+<figure><p class="ft">10時から5時間進むと、3時</p><div class="dial js" id="dial"></div></figure>
+<p>言葉ではなく、わざわざこんな地味な問題にしたのには、理由が2つあります。</p>
+<ul class="why">
+<li><b>「見たことのない問題」を、はっきり決められる</b>実験では1周を{{P}}時間にしたので、問題は全部で{{n_all}}問です。どれを見せて、どれを見せていないかが、1問残らず分かります。言葉だと、「似た文をどこかで見たのでは」という疑いを消せません。</li>
+<li><b>正しい解き方を、人間が知っている</b>AIの中で何かを見つけたとき、それがちゃんとした解き方なのか、答え合わせができます。</li>
+</ul>
+
+<h2>3割だけ見せて、<wbr>7割は隠した</h2>
+<p>練習に使ったのと同じ問題でテストをしたら、丸暗記でも満点になります。それでは見分けられません。</p>
+<p>だから、AIに見せるのは全体の3割だけにして、残りの7割は隠しておきます。<b>隠した問題まで解けたら、丸暗記では説明がつきません。</b></p>
+<figure><p class="ft">問題の分け方（イメージ）</p><div class="cells js" id="cells" aria-hidden="true"></div><div class="key"><span><i class="on"></i>練習に使う 3割</span><span><i></i>テスト用に隠す 7割</span></div></figure>
+<p>足し算のやり方は、いっさい教えません。同じ練習問題をくり返し解かせて、正解に近づくように、AIの中の数字を少しずつ直していきます。</p>
+<p>そのとき、もう1つだけ決まりを付けました。<b>「中の数字は、なるべく小さくしておく」</b>という決まりです。地味ですが、あとで大事な役目をします。</p>
+
+<h2>{{memo}}回で満点。<wbr>でも、丸暗記だった</h2>
+<p>練習問題をひと通り解くのを1回と数えます。{{memo}}回くり返すと、練習問題は全問正解になりました。では、隠しておいた問題はどうでしょう。</p>
+<figure><p class="ft">{{memo}}回練習したときの正解率</p><div class="bars"><div><p>練習した問題</p><div><i class="on" style="width:100%"></i><span>100%</span></div></div><div><p>初めて見る問題</p><div><i style="width:{{te200}}"></i><span>{{te200}}</span></div></div></div></figure>
+<p>ほぼ全滅です。でたらめに答えても{{chance}}は当たるので、何も分かっていないのとほとんど同じです。過去問の答えだけを覚えた生徒と、同じ状態でした。</p>
+
+<h2>ここで予想。<wbr>このまま<wbr>続けたら？</h2>
+<p>練習問題は、もう満点です。間違いは1つもありません。新しい問題も、ヒントも足しません。練習のしかたも変えません。<b>すでに満点の問題を、1万回までひたすら解かせ続けます。</b></p>
+<p>初めて見る問題の正解率は、どうなると思いますか。</p>
+<figure><p class="ft" id="gt">1,000回までの正解率</p><div class="js" id="grow"></div></figure>
+<div class="quiz choices" id="quiz"><button type="button">ほぼ0%のまま変わらない</button><button type="button">練習した分だけ、少しずつ上がる</button><button type="button">ずっとあとになって、急に上がる</button></div>
+
+<div id="rest">
+<h2 id="answer" tabindex="-1">満点のずっとあとで、<wbr>急に解けた</h2>
+<p class="yours" id="yours" hidden></p>
+<p>しばらくは、ほとんど伸びません。5,000回でも{{te5000}}です。ところが、そこから急に上がって、<b>{{full}}回で、初めて見る問題も全問正解</b>になりました。</p>
+<p>人間に置きかえると、この変さが分かります。</p>
+<p>過去問を丸暗記して、満点を取った生徒がいます。初めて見る問題は解けません。先生は新しいことを何も教えず、もう満点の過去問を解かせ続けました。ふつうは、時間のむだだと思うはずです。それなのに、丸暗記にかかった回数の{{times}}倍まで続けたころ、<b>初めて見る問題まで、全部解けるようになっていた</b>のです。</p>
+<p>たまたまではないか、とも考えました。そこで、中の数字の始まり方と、見せる3割の選び方を変えて、あと2体作りました。{{others}}回と時期はずれましたが、2体とも、初めて見る問題をほぼ全部解けるようになりました。</p>
+<p>では、満点のあと、AIの中では何が起きていたのでしょうか。</p>
+
+<h2>中をのぞいたら、<wbr>輪ができていた</h2>
+<p>このAIは、0から{{last}}までの数字を、1つずつ「点」として中に置いています。その並び方を、練習の回数ごとに見てみます。</p>
+<figure><p class="ft">AIの中での、数字の並び方</p><canvas class="js" id="ring" role="img" aria-label="はじめはばらばらだった点が、練習を続けると輪に並ぶ"></canvas>
+<p class="now" id="now" aria-live="off" style="text-align:center;margin-top:12px"></p>
+<div class="ctl"><button type="button" class="main" id="play">再生</button><input type="range" id="t" min="0" value="0" aria-label="練習した回数"></div>
+<figcaption>点1つが、数字1つ。オレンジは0。線は、輪が完成したときに隣どうしになる点を、先に結んでおいたもの</figcaption></figure>
+<p>はじめはばらばらだった点が、最後は<b>輪に並びます</b>。「輪にしろ」とは、一度も教えていません。見せたのは、問題と答えだけです。</p>
+<p>これは、時計とよく似たしくみです。時計の針は、1時間ごとに同じ角度だけ回り、ひと回りすると0に戻ります。この輪でも、数字が1つ増えるたびに、ほぼ同じ角度だけ回ります。答えを1つずつ覚えなくても、<b>回せば解ける形</b>になっているのです。</p>
+<p>時計と違うのは、回る速さです。時計の針は0から11まででひと回りしますが、この輪は0から{{last}}までに{{k}}周します。回る速さの違う輪が、ほかにも2つ見つかりました。</p>
+
+<h2>その輪は、<wbr>ただの飾りでは<wbr>ないのか</h2>
+<p>輪が見えたからといって、それを使って解いているとは限りません。そこで、点の置き場所のうち、3つの輪を作っている分だけを取りのぞいてみました。逆に、輪を作っている分だけを残して、それ以外を取りのぞくことも試しました。</p>
+<figure><p class="ft">初めて見る問題の正解率</p><div class="bars"><div><p>そのまま</p><div><i style="width:{{whole}}"></i><span>{{whole}}</span></div></div><div><p>3つの輪を消す</p><div><i style="width:{{cut}}"></i><span>{{cut}}</span></div></div><div><p>3つの輪だけを残す</p><div><i style="width:{{keep}}"></i><span>{{keep}}</span></div></div></div></figure>
+<p>輪を消すと、でたらめに答えるのと同じになりました。輪さえ残せば、満点のままです。輪は飾りではなく、<b>このAIが問題を解くのに欠かせないもの</b>でした。</p>
+
+<h2>なぜ、満点のあとも<wbr>変わり続けたのか</h2>
+<p>間違いがないなら、もう直す所はなさそうです。ここで思い出してほしいのが、はじめに付けた<b>「中の数字は、なるべく小さくしておく」</b>という決まりです。満点を取ったあとも、AIは数字を小さくしようとし続けます。</p>
+<p>丸暗記は、問題ごとに答えを覚えるので、大きな数字がたくさん要ります。輪なら1つの仕組みで全部解けるので、小さい数字で済みます。だから、数字を小さくしていくうちに、丸暗記から輪へ少しずつ乗りかわった。これが、<a href="https://arxiv.org/abs/2309.02390">2023年の論文</a>などが挙げる、有力な説明です。</p>
+<p>では、この決まりだけをなくしたら、どうなるでしょうか。</p>
+<figure><p class="ft">初めて見る問題の正解率</p><div class="js" id="force"></div></figure>
+<p>1万回続けても{{nowd}}でした。<b>決まりをなくしたAIは、丸暗記のまま</b>だったのです。</p>
+
+<h2>満点は、<wbr>分かった証拠に<wbr>ならない</h2>
+<p>最初の疑問に戻ります。丸暗記していたAIが、途中から「分かる」ようになることは、ありました。ただし、数字を小さくする決まりを付けたときの話です。そのとき中では、教えてもいない輪ができていました。</p>
+<p>いちばんおもしろいのは、ここです。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="{{memo}}回と{{full}}回の比べ"><table class="sum"><tr><th></th><th>{{memo}}回</th><th>{{full}}回</th></tr><tr><th>練習問題</th><td>100%</td><td>100%</td></tr><tr><th>初めて見る問題</th><td>{{te200}}</td><td>100%</td></tr><tr><th>中身</th><td>丸暗記</td><td>輪で解く</td></tr></table></div>
+<p style="margin-top:1.1em">練習問題の点数だけを見ていたら、この2つは同じ「満点のAI」です。{{memo}}回で「もう伸びない」とやめていたら、輪ができることにも気づけませんでした。<b>同じ満点でも、中身はまったくの別物だった。</b>だから、中をのぞく意味があります。</p>
+<h2>まだ<wbr>言えないこと</h2>
+<ul>
+<li>これは、とても小さいAIに、1種類の問題だけを解かせた結果です。ChatGPTの中でも同じことが起きているとは、まだ言えません。</li>
+<li>輪がないと解けないことは確かめましたが、輪をどう使って足し算しているのか、途中の計算までは確かめていません。</li>
+<li>輪を消す実験と、決まりをなくす実験は、1体だけで試しました。あとの2体は、正解率だけを見ています。</li>
+</ul>
+
+<h2>もっと知りたい人へ</h2>
+<p>この現象は、<a href="https://arxiv.org/abs/2201.02177">2022年の論文</a>で報告され、グロッキングと呼ばれています。同じ足し算をするAIの中を調べた<a href="https://arxiv.org/abs/2301.05217">2023年の論文</a>もあります。今回は、それを自分たちの手で起こして、中を確かめました。</p>
+<p class="links"><a href="how-it-works.html">数式で確かめる</a><a href="clock-1.html">実験のデータを見る</a></p>
+<p class="small">実験のコードも、この文章も、AIのClaudeが作りました。</p>
+</div>
+</main>
+<script>
+const D=/*DATA*/null,$=s=>document.querySelector(s),num=x=>x.toLocaleString('ja-JP'),pct=x=>(x*100).toFixed(x>0&&x<.1?1:0)+'%';
+function el(p,n,a,t){const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.append(e);return e}
+const HALO='paint-order:stroke;stroke:var(--card);stroke-width:5px';
+
+function dial(){const b=$('#dial');b.textContent='';const s=el(b,'svg',{viewBox:'0 0 280 270',role:'img','aria-label':'文字盤。10時から右回りに5時間進むと3時に着く'}),X=(h,r)=>140+r*Math.sin(h*Math.PI/6),Y=(h,r)=>135-r*Math.cos(h*Math.PI/6);
+  el(s,'circle',{cx:140,cy:135,r:104,fill:'none',stroke:'var(--ctl)'});
+  for(let h=0;h<12;h++)el(s,'text',{x:X(h,120),y:Y(h,120)+5,'text-anchor':'middle',...(h===10||h===3?{class:'b'}:{})},h);
+  el(s,'path',{d:`M${X(10,78)} ${Y(10,78)}A78 78 0 0 1 ${X(3,78)} ${Y(3,78)}`,fill:'none',stroke:'var(--s2)','stroke-width':4});
+  el(s,'path',{d:`M${X(3,78)-8} ${Y(3,78)-9}L${X(3,78)} ${Y(3,78)}L${X(3,78)+8} ${Y(3,78)-9}`,fill:'none',stroke:'var(--s2)','stroke-width':4});
+  for(const h of[10,3])el(s,'line',{x1:140,y1:135,x2:X(h,96),y2:Y(h,96),stroke:'var(--s1)','stroke-width':4,'stroke-linecap':'round'});
+  el(s,'text',{x:148,y:98,'text-anchor':'middle',class:'b'},'5時間')}
+
+// 折れ線。upto までの線だけを描き、線の名前はそばに直接書く
+function chart(b,series,upto,label){b.textContent='';const W=Math.max(b.clientWidth,220),H=270,L=44,R=14,T=14,B=44,X=v=>L+(W-L-R)*v/1e4,Y=v=>T+(H-T-B)*(1-v),s=el(b,'svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'img','aria-label':label}),xs=D.step.filter(v=>v<=upto);
+  for(const f of[0,.5,1]){el(s,'line',{x1:L,x2:W-R,y1:Y(f),y2:Y(f),stroke:'var(--line)'});el(s,'text',{x:L-8,y:Y(f)+5,'text-anchor':'end'},f*100+'%')}
+  for(const v of[0,5000,10000])el(s,'text',{x:X(v),y:H-24,'text-anchor':v?v>9e3?'end':'middle':'start'},num(v));
+  el(s,'text',{x:(L+W-R)/2,y:H-4,'text-anchor':'middle'},'練習した回数');
+  if(upto<1e4){el(s,'rect',{x:X(upto),y:Y(1),width:X(1e4)-X(upto),height:Y(0)-Y(1),fill:'var(--line)',opacity:.45});el(s,'text',{x:X((upto+1e4)/2),y:Y(.5)+14,'text-anchor':'middle',style:'font-size:40px;font-weight:700'},'？')}
+  for(const q of series){el(s,'polyline',{points:xs.map((v,i)=>X(v)+','+Y(q.y[i])).join(' '),fill:'none',stroke:q.c,'stroke-width':3,'stroke-linejoin':'round'});el(s,'text',{x:X(q.at[0]),y:Y(q.at[1]),'text-anchor':q.at[2]||'start',class:'b',style:HALO},q.n)}}
+
+let told=!$('#quiz');
+function growth(){chart($('#grow'),[{y:D.train,c:'var(--s1)',n:'練習した問題',at:told?[700,.9]:[1300,.9]},{y:D.test,c:'var(--s2)',n:'初めて見る問題',at:told?[5000,.42,'end']:[1300,.06]}],told?1e4:1000,told?'練習した問題は200回で100%。初めて見る問題は5000回で17%、そこから急に上がり、7200回で100%':'1000回までの正解率。練習した問題は100%、初めて見る問題は3%ほど')}
+function force(){chart($('#force'),[{y:D.test,c:'var(--s2)',n:'決まりあり',at:[5700,.6,'end']},{y:D.nowd,c:'var(--s1)',n:'決まりなし',at:[9800,.07,'end']}],1e4,'決まりを付けたAIは7200回で100%。決まりをなくしたAIは1万回でも2%ほど')}
+
+// 輪。向きは学習後に決めた物を全部の回で使う
+const N=D.P,inv=[...Array(N).keys()].find(i=>i*D.k%N===1),order=[...Array(N).keys()].map(j=>j*inv%N),lim=Math.max(...D.ring.flat(2).map(Math.abs))*1.08;
+let pos=0,raf=0,last=0;
+function ring(){const c=$('#ring'),S=c.clientWidth;if(!S)return;const r=devicePixelRatio||1,css=getComputedStyle(document.documentElement),g=c.getContext('2d');c.width=c.height=Math.round(S*r);g.setTransform(r,0,0,r,0,0);
+  const a=Math.floor(pos),b=Math.min(a+1,D.steps.length-1),w=pos-a,p=D.ring[a].map((q,i)=>q.map((v,j)=>S/2+(v*(1-w)+D.ring[b][i][j]*w)/lim*S/2));
+  g.strokeStyle=g.fillStyle=css.getPropertyValue('--s1');g.globalAlpha=.4;g.beginPath();order.forEach((n,j)=>g[j?'lineTo':'moveTo'](...p[n]));g.closePath();g.stroke();g.globalAlpha=1;
+  for(const q of p){g.beginPath();g.arc(...q,2.6,0,7);g.fill()}g.fillStyle=css.getPropertyValue('--s2');g.beginPath();g.arc(...p[0],6,0,7);g.fill();
+  const st=D.steps[Math.round(pos)];$('#now').textContent=`${num(st)}回　初めて見る問題の正解率 ${pct(D.test[D.step.indexOf(st)])}`;$('#t').value=Math.round(pos);$('#t').setAttribute('aria-valuetext',num(st)+'回')}
+const END=D.steps.length-1;$('#t').max=END;
+function stop(){cancelAnimationFrame(raf);raf=0;$('#play').textContent=pos>=END?'もう一度':'再生'}
+function tick(t){pos=Math.min(END,pos+Math.min(200,t-last)/1000*8);last=t;ring();if(pos>=END)return stop();raf=requestAnimationFrame(tick)}
+$('#play').onclick=()=>{if(raf)return stop();if(pos>=END)pos=0;$('#play').textContent='止める';last=performance.now();raf=requestAnimationFrame(tick)};
+$('#t').oninput=e=>{pos=+e.target.value;stop();ring()};
+
+{const c=$('#cells');let x=7;const pick=new Set;while(pick.size<60){x=(x*1103515245+12345)%2147483648;pick.add(Math.floor(x/2147483648*200))}for(let i=0;i<200;i++){const e=document.createElement('i');if(pick.has(i))e.className='on';c.append(e)}}
+function draw(){dial();growth();if(told){force();ring()}}
+
+// 予想を選ぶまで、続きを隠す
+$('#rest').hidden=true;
+$('#quiz').onclick=e=>{const b=e.target.closest('button');if(!b)return;const first=!told;told=true;for(const x of $('#quiz').children)x.setAttribute('aria-pressed',x===b);
+  const hit=b===$('#quiz').lastElementChild;$('#yours').textContent=`あなたの予想は「${b.textContent}」。${hit?'当たりです。':'結果は、違いました。'}`;$('#yours').hidden=false;$('#gt').textContent='1万回までの正解率';$('#rest').hidden=false;draw();
+  if(first)$('#grow').closest('figure').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+draw();
+let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;draw()}});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',draw);
+addEventListener('beforeprint',()=>{told=true;$('#rest').hidden=false;$('#gt').textContent='1万回までの正解率';draw()});
+addEventListener('scroll',()=>{let n='';document.querySelectorAll('h2').forEach(h=>{if(h.offsetParent&&h.getBoundingClientRect().top<80)n=h.textContent});$('#sec').textContent=n?'｜'+n:''},{passive:true});
+</script>
+</body>
+</html>

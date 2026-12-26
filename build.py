@@ -1,7 +1,7 @@
-"""runs/ の結果を雛形に流し込み、1枚で完結する HTML を2つ作る。数字は全部 runs/ から計算する。
+"""runs/ の結果を雛形に流し込み、1枚で完結する HTML を3つ作る。数字は全部 runs/ から計算する。
 
 python build.py [出力先のフォルダ。既定は docs]
-  page.html -> clock-1.html（実験ページ） / how.html（枠）・how/*.txt（原稿）・how.js・gofun.js（図）・fold.js（章の開け閉め） -> how-it-works.html（解説ページ）
+  story.html -> story.html（はじめに読むお話） / page.html -> clock-1.html（実験ページ） / how.html（枠）・how/*.txt（原稿）・how.js・gofun.js（図）・fold.js（章の開け閉め） -> how-it-works.html（解説ページ）
   parts.css・parts.js は両方のページに入る
 """
 import glob
@@ -20,7 +20,9 @@ import mathml
 import steps
 
 HERO = 2  # 主役にする種(runs/main の3番目)
-CLOCK_URL = 'https://mushataku.github.io/pub/mini-llm-clock-d14531f345fe.html'  # 公開した実験ページ
+PUB = 'https://mushataku.github.io/pub/'
+PUBLIC = {'clock-1.html': PUB + 'mini-llm-clock-d14531f345fe.html', 'story.html': PUB + 'mini-llm-how-c9fc75e5b000.html',
+          'how-it-works.html': PUB + 'mini-llm-math-7b41e0d95c26.html'}  # 公開先ではページの名前が違う
 
 
 def rnd(xs, n=4):
@@ -109,6 +111,26 @@ def manuscript(facts):
     return page.replace('/*FIGURES*/', '\n'.join(text(p).rstrip() for p in ('how.js', 'gofun.js', 'fold.js')))
 
 
+def story(n):
+    """お話のページ: 文に数字を入れ、図に使うデータだけを添える。"""
+    d, f = n['data'], n['facts']
+    c = d['curves']
+    others = sorted(q['step'] for q in d['sweep'] if q['frac'] == .3 and q['seed'] != HERO)
+    assert len(others) == 2
+    table = f | dict(P=d['P'], last=d['P'] - 1, k=d['ks'][0], nowd=f"{c['nowd'][-1] * 100:.1f}%", others='回と'.join(f'{s:,}' for s in others),
+                     times=int(f['full'].replace(',', '')) // int(f['memo']))
+    html = re.sub(r'\{\{(\w+)\}\}', lambda m: str(table[m[1]]), text('story.html'))
+    return html, dict(P=d['P'], k=d['ks'][0], step=c['step'], train=c['train'], test=c['test'], nowd=c['nowd'], steps=d['steps'], ring=[x[0] for x in d['frames']])
+
+
+def public_copy(src, out):
+    """公開用の写し。ページどうしのリンクだけ、公開先の名前に替える。"""
+    html = text(src)
+    for name, url in PUBLIC.items():
+        html = html.replace(f'href="{name}', f'href="{url}')
+    out.write_text(html, encoding='utf-8', newline='\n')
+
+
 def fill(html, out, data):
     """部品とデータを入れて書く。"""
     html = html.replace('/*CSS*/', text('parts.css').rstrip()).replace('/*PARTS*/', text('parts.js').rstrip())
@@ -121,8 +143,10 @@ def main(out):
     fill(text('page.html'), out / 'clock-1.html', n['data'])
     how = out / 'how-it-works.html'
     fill(manuscript(n['facts']), how, n['data'] | n['figures'])
-    # 公開先では実験ページの名前が違うので、リンクだけ差し替えた写しも書く
-    (out / 'how-public.html').write_text(text(how).replace('href="clock-1.html', f'href="{CLOCK_URL}'), encoding='utf-8', newline='\n')
+    page, data = story(n)
+    fill(page, out / 'story.html', data)
+    public_copy(how, out / 'how-public.html')
+    public_copy(out / 'story.html', out / 'story-public.html')
 
 
 if __name__ == '__main__':

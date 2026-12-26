@@ -4,7 +4,8 @@
 
 - 1体目: 時計の足し算 `(a + b) mod 113`。1周が113時間の時計で「a時のb時間後は何時?」を解く
 - `clock.py` モデルと学習 / `sweep.sh` 教える量の実験 / `look.py` 頭の中の解析と輪の抜き取り / `test_clock.py` 検算
-- `build.py` 2枚のページを作る。`docs/clock-1.html`（実験ページ）と `docs/how-it-works.html`（最初からの説明）、公開用の写し `docs/how-public.html`（実験ページへのリンクだけ違う）は生成物なので、手で直さない
+- `build.py` 3枚のページを作る。`docs/story.html`（はじめに読むお話。元は `story.html`）・`docs/clock-1.html`（実験ページ）・`docs/how-it-works.html`（数式で確かめる説明）と、公開用の写し `docs/*-public.html`（ページどうしのリンクだけ違う）は生成物なので、手で直さない
+  - お話の試験は `test_story.py`（数字とリンク）と `press_story.py`（実ブラウザ）
   - 実験ページの元は `page.html`。`press.py` が操作試験
   - `parts.css`・`parts.js` は2枚で共有する見た目と部品。`runs/numbers.cache` は計算ずみの数字の控え（消してよい）
 - 説明ページの元と、それぞれの役目
