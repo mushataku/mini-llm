@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>数字6個で見る、ワカルの数式</title>
+<!-- 元は note/six.html。直したら python note/six.py -->
+<style>
+/*CSS*/
+main{max-width:640px}
+h2{margin:48px 0 8px}
+math{font-size:1.15em}
+.eq{overflow-x:auto;overflow-y:hidden;margin:12px 0;padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.eq math{font-size:1.3em;display:block math;width:max-content;min-width:100%;margin:0}
+.eq mtd{padding:.35em 0;text-align:left}.eq mtd:first-child{text-align:right}
+.st{margin:0;padding:0;list-style:none}.st li{margin:0 0 28px}.st b{display:block}
+@media(max-width:374px){.eq{padding:14px 10px}.eq math{font-size:1.02em}}
+.k{color:var(--btn)}.k mi{font-weight:700}
+.small{font-size:.875rem;line-height:1.7;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="bar">数字6個で見る、ワカルの数式</div>
+<main>
+<h1>数字6個で見る、<wbr>ワカルの数式</h1>
+
+<h2>1. 解く問題</h2>
+<p>1周が6時間の時計で、\(a\) と \(b\) を足します。6をこえたら、6を引きます。</p>
+\[ 4 + 5 = 9 \quad \to \quad 9 - 6 = 3 \]
+<p>問題は全部で36問。11問だけ見せて、残りは隠します。</p>
+
+<h2>2. 最小にしたい物</h2>
+<p>つまみ全部をまとめて \(\theta\) と書きます。</p>
+\[ L(\theta) = - \frac{1}{11} \sum_{\text{見せた11問}} \text{log}  p(\text{正解}) \]
+<p>\(p(\text{正解})\) は、ワカルが正解につけた確率。全問で1なら、\(L = 0\)。</p>
+<p>これに「つまみを小さく保つ」を足して、最小にします。</p>
+\[ L(\theta) + \frac{\lambda}{2} \sum_i \theta_i^2 \]
+
+<h2>3. 確率の出し方</h2>
+<p>\(a\) と \(b\) を入れてから、確率が出るまで。<b>青い文字が、つまみ</b>です。</p>
+<ol class="st">
+<li><b>① 数字を、点に置きかえる</b>\[ a \to 《z_a》 \quad b \to 《z_b》 \]</li>
+<li><b>② 2つの点を混ぜる</b>\[ r = 《z_0》 + w_a 《A》 z_a + w_b 《A》 z_b \]\(w_a\) と \(w_b\) は、どちらをどれだけ見るかの割合。</li>
+<li><b>③ 曲げる</b>\[ h = r + 《B》  \max(0,  《C》 r + 《d_1》) + 《d_2》 \]\(\max(0,  x)\) は、\(x\) がマイナスなら0にする計算。</li>
+<li><b>④ 1〜6の答えに、点数をつける</b>\[ s_c = 《u_c》 \cdot h \]</li>
+<li><b>⑤ 点数を、確率に直す</b>\[ p(c) = \frac{e^{s_c}}{e^{s_1} + e^{s_2} + \dots + e^{s_6}} \]</li>
+</ol>
+
+<h2>4. つまみの直し方</h2>
+<p>\(g\) は、つまみを少し上げたときに \(L\) がどれだけ増えるか。増えるなら下げ、減るなら上げます。</p>
+\[ \theta \gets \theta - \eta  g - \eta \lambda \theta \]
+<p>最後の \(\eta \lambda \theta\) が、0へ引き戻す分。<b>学習は、この1行を1万回くり返すだけ</b>です。</p>
+
+<h2>5. おもしろい所</h2>
+<p>どの式にも「角度」や「輪」は出てきません。それなのに、数字113個の本物では、①の点 \(z\) に輪ができました。</p>
+<p class="small">本物も同じ形の式で、数字が113個、つまみが226,688個になります。見やすくするために省いた物: 何番目の数字かの印、②が4組あること、割合 \(w\) の出し方（これもつまみで決まる）、\(g\) の大きさをそろえる工夫。</p>
+</main>
+</body>
+</html>
